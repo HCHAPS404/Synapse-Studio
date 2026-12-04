@@ -471,25 +471,6 @@ button.statusItem:hover:not(:disabled) {
   border-radius: 4px;
   background: var(--color-bg-raised);
 }
-.overlay {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  pointer-events: none;
-}
-.overlay > * {
-  pointer-events: auto;
-}
-.hover {
-  background: var(--color-bg-overlay);
-  border: 1px solid var(--color-border-default);
-  border-radius: 6px;
-  padding: 4px 8px;
-}
 .console {
   font-family: var(--font-code);
   font-size: 12px;

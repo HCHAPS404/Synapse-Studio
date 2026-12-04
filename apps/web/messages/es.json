@@ -27,7 +27,6 @@
     "tabs": {
       "label": "Área de edición",
       "pins": "Configurador de pines",
-      "board3d": "Placa 3D",
       "code": "Código",
       "io": "Monitor de E/S"
     },
@@ -178,11 +177,6 @@
       "runtime": "Runtime",
       "peripherals": "Periféricos",
       "pin": "Pin"
-    },
-    "board3d": {
-      "canvas": "Vista 3D de la placa; pasa el cursor sobre un pin para ver su nombre, arrastra para girar, rueda para acercar",
-      "noLed": "Esta placa no tiene un LED simple integrado.",
-      "ledNotUsed": "El programa aún no maneja ningún pin de salida."
     },
     "bottom": {
       "label": "Panel inferior",
@@ -637,7 +631,6 @@
       "simulated": "Simulado",
       "code": "Código",
       "pins": "Pines",
-      "board3d": "Placa 3D",
       "trace": "Traza de señales",
       "problems": "0 problemas",
       "time": "3,00 s",

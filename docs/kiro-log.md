@@ -1660,3 +1660,15 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Open:** parts do not collide or fall; robot and PLC are generic until Martin's GLBs
   are in the repo; sensors are user-set values, not the engine models; one signal cable
   per part (no power or ground wires).
+## 2026-12-04 · IDE without the 3D board (Martin)
+- **Kiro features:** spec-first (`ide-mcu-workbench` W-R4 v2, W-R6 v2, task W13); the
+  IDE checked in Qt WebEngine (tabs, a run, the pinout).
+- **Change:** the files window (IDE) shows only Code and Pin configurator (plus the I/O
+  monitor of a PLC file). 3D models are now only in the lab bench. Run stays on the open
+  tab. The status bar clock counts the run to 10 s (it used to advance only while the 3D
+  tab was open), then Output says it finished. `Board3D.tsx`, `ModelBoard.tsx`, their
+  styles and the `ide.board3d` messages are removed, and the landing mock no longer
+  shows a 3D tab.
+- **Results:** 131 web tests, typecheck, lint and `next build` green. In the browser:
+  tabs `Code | Pin configurator`, no WebGL canvas on the pinout, and a blink run reports
+  "led changed 21 times" and "Run finished at 10 s".

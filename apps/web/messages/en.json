@@ -27,7 +27,6 @@
     "tabs": {
       "label": "Editor area",
       "pins": "Pin configurator",
-      "board3d": "3D board",
       "code": "Code",
       "io": "I/O monitor"
     },
@@ -178,11 +177,6 @@
       "runtime": "Runtime",
       "peripherals": "Peripherals",
       "pin": "Pin"
-    },
-    "board3d": {
-      "canvas": "3D view of the board; hover a pin to see its name, drag to orbit, scroll to zoom",
-      "noLed": "This board has no plain on-board LED.",
-      "ledNotUsed": "The program does not drive any output pin yet."
     },
     "bottom": {
       "label": "Bottom panel",
@@ -637,7 +631,6 @@
       "simulated": "Simulated",
       "code": "Code",
       "pins": "Pins",
-      "board3d": "3D board",
       "trace": "Signal trace",
       "problems": "0 problems",
       "time": "3.00 s",

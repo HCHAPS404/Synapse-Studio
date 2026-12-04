@@ -1,8 +1,8 @@
 "use client";
 
-// IDE shell (W-R1) with the microcontroller workbench: board picker (W-R2), pin
-// configurator (W-R3), interactive 3D board (W-R4), properties, bottom panel and status
-// bar. Temporary layout; the final design comes from Figma.
+// IDE shell (W-R1) with the microcontroller workbench: board picker (W-R2), code and pin
+// configurator (W-R3), properties, bottom panel and status bar. 3D models live in the
+// lab bench, not here (W-R4 v2).
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -20,9 +20,8 @@ import {
 } from "@/lib/targets";
 import dynamic from "next/dynamic";
 import { run as runProgram, type Diagnostic } from "@/compiler/client";
-import { blinkTemplate, fpgaTemplate, ledIo, outputPins, retarget, type Playback } from "@/lib/program";
+import { blinkTemplate, fpgaTemplate, retarget } from "@/lib/program";
 import { getProject, saveProject, writeFile, type Project } from "@/lib/projects";
-import { Board3D } from "./Board3D";
 import { Explorer } from "./Explorer";
 import { Splitter } from "./Splitter";
 import {
@@ -56,8 +55,8 @@ const STATUS = 24; // status bar height (--layout-status)
 /** Compiler notes shown only with technical details on (NL0402: no timing model for WCET). */
 const EXPERT_NOTES = new Set(["NL0402"]);
 
-type Tab = "code" | "pins" | "board3d" | "io";
-const TAB_ICON = { code: "code", pins: "pin", board3d: "cube", io: "signal" } as const;
+type Tab = "code" | "pins" | "io";
+const TAB_ICON = { code: "code", pins: "pin", io: "signal" } as const;
 type BottomTab = "output" | "problems" | "serial";
 
 function fmtBytes(n: number | null): string {
@@ -93,7 +92,8 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   const [source, setSource] = useState<string | null>(null);
   const [diagnostics, setDiagnostics] = useState<Diagnostic[]>([]);
   const [reveal, setReveal] = useState<{ line: number; col: number; n: number } | null>(null);
-  const [playback, setPlayback] = useState<Playback | null>(null);
+  // The current run, played on the status bar clock until Stop (W-R6 v2).
+  const [playback, setPlayback] = useState<{ endNs: number } | null>(null);
   const [output, setOutput] = useState("");
   const [serial, setSerial] = useState<string[]>([]);
   // Project mode (P-R3): the project, the open file and the autosave state.
@@ -331,14 +331,34 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     }
     setOutput(details ? r.trace : summary(r.events));
     setSerial(r.events.filter((e) => e.kind === "LOG").map((e) => `${(e.t_ns / 1e6).toFixed(3)} ms  ${e.value || e.name}`));
-    setPlayback({
-      events: r.events,
-      ledIo: isMcuFile ? ledIo(code, board, pins) : null,
-      pinOf: isMcuFile ? outputPins(code, pins) : {},
-      endNs: r.end_ns,
-    });
-    if (isMcuFile) setTab("board3d");
+    setPlayback({ endNs: r.end_ns });
   };
+
+  // The run plays in real time on the status bar clock (updated every 100 ms, so the
+  // editor does not re-render every frame), then reports that it finished.
+  useEffect(() => {
+    if (!playback) return;
+    let frame = 0;
+    let last = performance.now();
+    let shown = -Infinity;
+    let ns = 0;
+    const tick = (now: number) => {
+      ns = Math.min(ns + Math.min((now - last) * 1e6, 100_000_000), playback.endNs);
+      last = now;
+      const done = ns >= playback.endNs;
+      if (done || now - shown > 100) {
+        shown = now;
+        setSimNs(ns);
+      }
+      if (done) {
+        setOutput((o) => `${o}\n${t("run.finished", { seconds: playback.endNs / 1e9 })}`);
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playback, t]);
 
   const stop = () => setPlayback(null);
 
@@ -369,7 +389,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   ];
   const errorCount = shownDiagnostics.filter((d) => d.severity === "error").length + conflicts.size;
   const warningCount = shownDiagnostics.length - shownDiagnostics.filter((d) => d.severity === "error").length;
-  const tabs = (["code", "pins", "board3d", "io"] as const).filter((id) => id === "code" || (id === "io" ? isPlcFile : isMcuFile && !isPlcFile));
+  const tabs = (["code", "pins", "io"] as const).filter((id) => id === "code" || (id === "io" ? isPlcFile : isMcuFile && !isPlcFile));
 
   const tp = useTranslations("shell.palette");
   // The palette calls the latest `run` (it reads the program of this render).
@@ -573,18 +593,6 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
               onApply={applyPin}
               onReserve={reservePin}
               onRemove={releasePin}
-            />
-          )}
-          {board && chip && tab === "board3d" && (
-            <Board3D
-              key={board.name}
-              board={board}
-              pins={pins}
-              selected={selected}
-              onSelect={setSelected}
-              playback={playback}
-              onTime={setSimNs}
-              onDone={() => setOutput((o) => `${o}\n${t("run.finished", { seconds: RUN_NS / 1e9 })}`)}
             />
           )}
         </div>

@@ -76,7 +76,7 @@ export function ledIo(source: string, board: Board, pins: BoardPin[]): string | 
   return null;
 }
 
-/** Recorded run of a program, played back in time on the 3D board. */
+/** Recorded run of a program, played back in time (the LED and the output pins). */
 export interface Playback {
   events: TraceEvent[];
   ledIo: string | null;

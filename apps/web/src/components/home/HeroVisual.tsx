@@ -52,7 +52,7 @@ const TICKS = [0, 100, 200, 300, 400, 500];
 export function HeroVisual({
   labels,
 }: {
-  labels: Record<"label" | "project" | "board" | "simulated" | "run" | "pins" | "board3d" | "trace" | "problems" | "time", string>;
+  labels: Record<"label" | "project" | "board" | "simulated" | "run" | "pins" | "trace" | "problems" | "time", string>;
 }) {
   return (
     <figure className={styles.visual} role="img" aria-label={labels.label}>
@@ -82,10 +82,6 @@ export function HeroVisual({
               <span>
                 <Icon name="pin" size={13} />
                 {labels.pins}
-              </span>
-              <span>
-                <Icon name="cube" size={13} />
-                {labels.board3d}
               </span>
               <span className={styles.winRun}>
                 <Icon name="play" size={12} />

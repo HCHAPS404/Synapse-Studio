@@ -47,7 +47,6 @@ export default async function Home() {
     simulated: t("visual.simulated"),
     run: t("visual.run"),
     pins: t("visual.pins"),
-    board3d: t("visual.board3d"),
     trace: t("visual.trace"),
     problems: t("visual.problems"),
     time: t("visual.time"),

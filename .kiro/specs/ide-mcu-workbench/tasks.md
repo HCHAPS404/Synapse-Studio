@@ -16,6 +16,7 @@ Work stays local until Martin asks to push.
 | W10 | Chip descriptions for MSPM0C1104 and the PIC (model to confirm) | — | combine phase (`targets/`, Hell) |
 | W11 | Persist the layout and the pin assignments (local storage, then the project file) | W-R1 | todo |
 | W12 | Martin's Blender board models in the 3D board: import step, hover/select pins, LEDs and output pins driven by the program, procedural fallback | W-R4 | done (local) |
+| W13 | Remove the 3D board from the IDE: tabs are code and pinout (and I/O for PLC files); the run clock moves to the workbench; the board models stay in the lab bench | W-R4 v2, W-R6 v2 | done (2026-12-04) |
 
 ## Results of W1–W5 (2026-11-28, local)
 
