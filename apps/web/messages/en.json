@@ -36,16 +36,16 @@
       "chipPin": "Chip pin",
       "functions": "Functions",
       "use": "Use as",
-      "name": "Signal name",
+      "name": "Name in the program",
       "unused": "Not used",
-      "reserved": "Reserved",
+      "reserved": "Reserved for a bus",
       "conflict": "Conflict: this function or chip pin is used by more than one pin",
       "reservedHint": "Reserved for the crystal or reset",
       "highlight": "Highlight pins with:",
       "diagram": "Pinout diagram of {board}",
       "diagramMissing": "The pinout diagram could not be loaded.",
       "loading": "Loading…",
-      "hint": "Click a pin on the diagram to see what it can do. Click one of its labels to use it for that.",
+      "hint": "Pick a pin on the board to see what it can do and use it in your program.",
       "sameAs": "same pin as {pin}",
       "notAssignable": "This pin cannot be assigned (power, ground or not connected).",
       "namePlaceholder": "e.g. left_motor",
@@ -63,6 +63,106 @@
         "i2c": "I²C bus",
         "reserved": "Reserved",
         "other": "Other"
+      },
+      "toolbar": "Pin tools",
+      "find": "Find a pin",
+      "findPlaceholder": "Find a pin: D9, A0, GPIO4…",
+      "show": "Show pins",
+      "filter": {
+        "all": "All",
+        "digital": "Digital",
+        "analog": "Analog",
+        "pwm": "PWM",
+        "serial": "Serial",
+        "spi": "SPI",
+        "i2c": "I²C"
+      },
+      "usedCount": "{count, plural, =0 {No pins in use} one {# pin in use} other {# pins in use}}",
+      "conflictCount": "{count, plural, =0 {no conflicts} one {# conflict} other {# conflicts}}",
+      "conflictShort": "conflict",
+      "canDo": "Can be:",
+      "inUse": "In use: {name}",
+      "free": "Free",
+      "conflictTitle": "Used twice",
+      "conflictWith": "Also used by {pins}. Change one of them.",
+      "hdlUse": "The port {name} of your program uses this pin.",
+      "hdlHint": "FPGA pins are set in the code: give a port the package pin, for example:",
+      "hdlDir": {
+        "in": "Input port",
+        "out": "Output port",
+        "inout": "Two-way port",
+        "clock": "Clock"
+      },
+      "not": {
+        "power": "A power pin: it supplies voltage and cannot be used by the program.",
+        "ground": "A ground pin (0 V). Connect the ground of your parts here.",
+        "nc": "Not connected to anything on the board.",
+        "control": "A control pin (reset or the analog reference); the program does not use it.",
+        "other": "The program cannot use this pin."
+      },
+      "useAs": "Use this pin as",
+      "current": "now",
+      "role": {
+        "output": {
+          "title": "Digital output",
+          "hint": "LED, relay, buzzer: on or off"
+        },
+        "input": {
+          "title": "Digital input",
+          "hint": "a sensor that gives on/off, with its own resistor"
+        },
+        "input_pullup": {
+          "title": "Input with pull-up",
+          "hint": "a button or switch to GND, no resistor needed"
+        },
+        "analog": {
+          "title": "Analog input",
+          "hint": "potentiometer, light or temperature sensor"
+        },
+        "pwm": {
+          "title": "PWM output",
+          "hint": "dimming, motor speed, a servo"
+        }
+      },
+      "busTitle": "Or keep it for a bus",
+      "busHint": "No io line: the pin stays free for the bus.",
+      "bus": {
+        "tx": "Serial transmit (TX)",
+        "rx": "Serial receive (RX)",
+        "sck": "SPI clock (SCK)",
+        "miso": "SPI data in (MISO)",
+        "mosi": "SPI data out (MOSI)",
+        "ss": "SPI chip select (SS)",
+        "sda": "I²C data (SDA)",
+        "scl": "I²C clock (SCL)"
+      },
+      "nameHint": "Lowercase letters, digits and _.",
+      "nameProblem": {
+        "invalid": "Use lowercase letters, digits and _, starting with a letter (not a Neuron keyword).",
+        "taken": "Another pin already uses this name."
+      },
+      "lineIn": "This line goes into {file}:",
+      "add": "Add to the program",
+      "update": "Update the program",
+      "reserve": "Keep for the bus",
+      "removeIo": "Stop using this pin",
+      "unreserve": "Free this pin",
+      "removeNote": "Stop using deletes its io line from {file}. Code that still uses the name will show an error.",
+      "usedTitle": "Pins in use",
+      "noneUsed": "No pins in use yet. Pick a pin on the board.",
+      "group": {
+        "io": "Digital and analog pins",
+        "bus": "Bus and special pins",
+        "fixed": "Power and other pins"
+      },
+      "cap": {
+        "gpio": "Digital",
+        "pwm": "PWM",
+        "adc": "Analog",
+        "interrupt": "Interrupt",
+        "serial": "Serial",
+        "spi": "SPI",
+        "i2c": "I²C"
       }
     },
     "props": {

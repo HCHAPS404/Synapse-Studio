@@ -36,16 +36,16 @@
       "chipPin": "Pin del chip",
       "functions": "Funciones",
       "use": "Usar como",
-      "name": "Nombre de la señal",
+      "name": "Nombre en el programa",
       "unused": "Sin uso",
-      "reserved": "Reservado",
+      "reserved": "Reservado para un bus",
       "conflict": "Conflicto: esta función o pin del chip se usa en más de un pin",
       "reservedHint": "Reservado para el cristal o el reset",
       "highlight": "Resaltar pines con:",
       "diagram": "Diagrama de pines de {board}",
       "diagramMissing": "No se pudo cargar el diagrama de pines.",
       "loading": "Cargando…",
-      "hint": "Haz clic en un pin del diagrama para ver qué puede hacer. Haz clic en una de sus etiquetas para usarlo para eso.",
+      "hint": "Elige un pin de la placa para ver qué puede hacer y usarlo en tu programa.",
       "sameAs": "mismo pin que {pin}",
       "notAssignable": "Este pin no se puede asignar (alimentación, tierra o sin conexión).",
       "namePlaceholder": "p. ej. motor_izq",
@@ -63,6 +63,106 @@
         "i2c": "Bus I²C",
         "reserved": "Reservado",
         "other": "Otro"
+      },
+      "toolbar": "Herramientas de pines",
+      "find": "Buscar un pin",
+      "findPlaceholder": "Buscar un pin: D9, A0, GPIO4…",
+      "show": "Mostrar pines",
+      "filter": {
+        "all": "Todos",
+        "digital": "Digital",
+        "analog": "Analógico",
+        "pwm": "PWM",
+        "serial": "Serie",
+        "spi": "SPI",
+        "i2c": "I²C"
+      },
+      "usedCount": "{count, plural, =0 {Ningún pin en uso} one {# pin en uso} other {# pines en uso}}",
+      "conflictCount": "{count, plural, =0 {sin conflictos} one {# conflicto} other {# conflictos}}",
+      "conflictShort": "conflicto",
+      "canDo": "Puede ser:",
+      "inUse": "En uso: {name}",
+      "free": "Libre",
+      "conflictTitle": "Usado dos veces",
+      "conflictWith": "También lo usa {pins}. Cambia uno de los dos.",
+      "hdlUse": "El puerto {name} de tu programa usa este pin.",
+      "hdlHint": "Los pines de la FPGA se indican en el código: da al puerto el pin del encapsulado, por ejemplo:",
+      "hdlDir": {
+        "in": "Puerto de entrada",
+        "out": "Puerto de salida",
+        "inout": "Puerto bidireccional",
+        "clock": "Reloj"
+      },
+      "not": {
+        "power": "Un pin de alimentación: da tensión y el programa no puede usarlo.",
+        "ground": "Un pin de tierra (0 V). Conecta aquí la tierra de tus componentes.",
+        "nc": "No está conectado a nada en la placa.",
+        "control": "Un pin de control (reset o la referencia analógica); el programa no lo usa.",
+        "other": "El programa no puede usar este pin."
+      },
+      "useAs": "Usar este pin como",
+      "current": "ahora",
+      "role": {
+        "output": {
+          "title": "Salida digital",
+          "hint": "LED, relé, zumbador: encendido o apagado"
+        },
+        "input": {
+          "title": "Entrada digital",
+          "hint": "un sensor de sí/no, con su propia resistencia"
+        },
+        "input_pullup": {
+          "title": "Entrada con pull-up",
+          "hint": "un botón o interruptor a GND, sin resistencia"
+        },
+        "analog": {
+          "title": "Entrada analógica",
+          "hint": "potenciómetro, sensor de luz o de temperatura"
+        },
+        "pwm": {
+          "title": "Salida PWM",
+          "hint": "regular brillo, velocidad de un motor, un servo"
+        }
+      },
+      "busTitle": "O reservarlo para un bus",
+      "busHint": "Sin línea io: el pin queda libre para el bus.",
+      "bus": {
+        "tx": "Transmisión serie (TX)",
+        "rx": "Recepción serie (RX)",
+        "sck": "Reloj SPI (SCK)",
+        "miso": "Datos de entrada SPI (MISO)",
+        "mosi": "Datos de salida SPI (MOSI)",
+        "ss": "Selección de chip SPI (SS)",
+        "sda": "Datos I²C (SDA)",
+        "scl": "Reloj I²C (SCL)"
+      },
+      "nameHint": "Minúsculas, dígitos y _.",
+      "nameProblem": {
+        "invalid": "Usa minúsculas, dígitos y _, empezando por una letra (no una palabra clave de Neuron).",
+        "taken": "Otro pin ya usa este nombre."
+      },
+      "lineIn": "Esta línea va en {file}:",
+      "add": "Añadir al programa",
+      "update": "Actualizar el programa",
+      "reserve": "Reservar para el bus",
+      "removeIo": "Dejar de usar este pin",
+      "unreserve": "Liberar este pin",
+      "removeNote": "Dejar de usarlo borra su línea io de {file}. El código que aún use el nombre mostrará un error.",
+      "usedTitle": "Pines en uso",
+      "noneUsed": "Aún no hay pines en uso. Elige un pin de la placa.",
+      "group": {
+        "io": "Pines digitales y analógicos",
+        "bus": "Pines de bus y especiales",
+        "fixed": "Alimentación y otros pines"
+      },
+      "cap": {
+        "gpio": "Digital",
+        "pwm": "PWM",
+        "adc": "Analógico",
+        "interrupt": "Interrupción",
+        "serial": "Serie",
+        "spi": "SPI",
+        "i2c": "I²C"
       }
     },
     "props": {

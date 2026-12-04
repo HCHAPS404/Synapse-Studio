@@ -34,8 +34,9 @@ import {
   type PinChoices,
 } from "@/lib/pinChoices";
 import { diagramPins, loadBoardModel, type DiagramPin } from "@/lib/models";
-import { PinDiagram } from "./PinDiagram";
-import { PinView } from "./PinView";
+import { PinConfigurator } from "./PinConfigurator";
+import type { CfgPin, PinUse } from "./PinParts";
+import { ioType, parseHdlPins, parseIo, removeIo, rolesFor, setIo, type IoRole } from "@/lib/pinRoles";
 import { Icon } from "@/components/Icon";
 import { PlcMonitor } from "./PlcMonitor";
 import { isPlc } from "@/lib/plc";
@@ -194,28 +195,114 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
         : scratchPins.board === effectiveBoard
           ? scratchPins
           : readScratchPins(effectiveBoard);
-  const assigned = pinChoices.assigned;
-  const names = pinChoices.names;
-  const savePins = (next: PinChoices) => {
-    if (pinFile && project) {
-      updateProject(writeFile(project, pinFile, pinChoicesText(next)));
-    } else {
-      const withBoard = { ...next, board: effectiveBoard ?? undefined };
+  const diagram = model?.svg ? model : null;
+  // The starting program follows the board until the user edits it.
+  const template = board && chip ? (board.kind === "fpga" ? fpgaTemplate(board) : blinkTemplate(board, pins)) : "";
+  const code = project ? (activeFile ? (project.files[activeFile] ?? "") : "") : (source ?? template);
+
+  // Pin configurator (W-R3 v2). The program's `io` lines (or HDL `@ pin(...)` ports) are
+  // the uses of digital, analog and PWM pins; bus pins are reserved in the pins file.
+  const isFpga = board?.kind === "fpga";
+  const cfgPins = useMemo<CfgPin[]>(() => {
+    const labels = new Set(pins.map((p) => p.label));
+    if (diagram) {
+      return diagram.diagram.map((p) => ({
+        key: p.key,
+        id: p.id,
+        label: p.label,
+        ioPin: labels.has(p.label) ? p.label : p.aliasOf && labels.has(p.aliasOf) ? p.aliasOf : null,
+        chipPin: p.chipPin,
+        functions: p.functions,
+        kind: p.kind,
+        aliasOf: p.aliasOf,
+        names: p.names,
+      }));
+    }
+    return pins.map((p) => ({ key: p.label, id: p.label, label: p.label, ioPin: p.label, chipPin: p.chipPin, functions: p.functions }));
+  }, [diagram, pins]);
+  const ios = useMemo(() => parseIo(code), [code]);
+  const usage = useMemo(() => {
+    const out: Record<string, PinUse> = {};
+    if (isFpga) {
+      for (const port of parseHdlPins(code)) {
+        const p = cfgPins.find((q) => q.chipPin === port.pin || q.label === port.pin);
+        if (p) out[p.key] ??= { kind: "hdl", name: port.name, dir: port.dir };
+      }
+      return out;
+    }
+    for (const l of ios) {
+      // The pin with that label first; an alias (SDA = A4) only when no pin has it.
+      const p = cfgPins.find((q) => q.label === l.pin) ?? cfgPins.find((q) => q.ioPin === l.pin || q.chipPin === l.pin);
+      if (p && !out[p.key]) out[p.key] = { kind: "io", name: l.name, role: l.role, type: l.type };
+    }
+    for (const [key, fn] of Object.entries(pinChoices.assigned)) {
+      // Older choices of gpio/adc/pwm never reached the program; only bus reservations count.
+      if (rolesFor([fn]).some((r) => r.id === "bus") && cfgPins.some((p) => p.key === key)) out[key] ??= { kind: "bus", fn };
+    }
+    return out;
+  }, [isFpga, code, ios, cfgPins, pinChoices.assigned]);
+  // Conflicts: one chip pin used twice (A4 and its alias SDA), or one bus signal twice.
+  const pinFn = (p: CfgPin, u: PinUse): string =>
+    u.kind === "bus" ? u.fn : u.kind === "io" ? (rolesFor(p.functions).find((r) => r.id === u.role)?.fn ?? "gpio") : "gpio";
+  const conflicts = useMemo(() => {
+    const assignedFns: Record<string, string> = {};
+    for (const p of cfgPins) {
+      const u = usage[p.key];
+      if (u) assignedFns[p.key] = pinFn(p, u);
+    }
+    const chipOf = new Map(cfgPins.map((p) => [p.key, p.chipPin]));
+    return findConflicts(assignedFns, (k) => chipOf.get(k));
+  }, [cfgPins, usage]);
+  const partnersOf = (key: string) => {
+    const me = cfgPins.find((p) => p.key === key);
+    const mine = me && usage[key] ? pinFn(me, usage[key]) : null;
+    return cfgPins
+      .filter((p) => p.key !== key && conflicts.has(p.key) && me && (p.chipPin === me.chipPin || (usage[p.key] && pinFn(p, usage[p.key] as PinUse) === mine)))
+      .map((p) => p.label);
+  };
+  const takenNamesFor = (key: string) => {
+    const pin = cfgPins.find((p) => p.key === key)?.ioPin;
+    return ios.filter((l) => l.pin !== pin).map((l) => l.name);
+  };
+  const writeChanges = (nextCode: string | null, nextPins: PinChoices | null) => {
+    if (project) {
+      let next = project;
+      if (nextCode !== null && activeFile) next = writeFile(next, activeFile, nextCode);
+      if (nextPins && pinFile) next = writeFile(next, pinFile, pinChoicesText(nextPins));
+      if (next !== project) updateProject(next);
+      return;
+    }
+    if (nextCode !== null) setSource(nextCode === template ? null : nextCode);
+    if (nextPins) {
+      const withBoard = { ...nextPins, board: effectiveBoard ?? undefined };
       setScratchPins(withBoard);
       writeScratchPins(withBoard);
     }
   };
-  const diagram = model?.svg ? model : null;
-  const conflicts = useMemo(() => {
-    const chipOf = new Map<string, string | null>(
-      diagram ? diagram.diagram.map((p) => [p.key, p.chipPin]) : pins.map((p) => [p.label, p.chipPin]),
-    );
-    return findConflicts(assigned, (k) => chipOf.get(k));
-  }, [assigned, diagram, pins]);
-  const selectedPin = pins.find((p) => p.label === selected) ?? null;
-  // The starting program follows the board until the user edits it.
-  const template = board && chip ? (board.kind === "fpga" ? fpgaTemplate(board) : blinkTemplate(board, pins)) : "";
-  const code = project ? (activeFile ? (project.files[activeFile] ?? "") : "") : (source ?? template);
+  const withoutReservation = (key: string): PinChoices | null => {
+    if (!(key in pinChoices.assigned)) return null;
+    const assigned = { ...pinChoices.assigned };
+    delete assigned[key];
+    return { ...pinChoices, assigned };
+  };
+  const applyPin = (key: string, role: IoRole, name: string) => {
+    const p = cfgPins.find((q) => q.key === key);
+    if (!p?.ioPin || !chip) return;
+    writeChanges(setIo(code, name, ioType(role, chip.name), p.ioPin), withoutReservation(key));
+  };
+  const reservePin = (key: string, fn: string) => {
+    const p = cfgPins.find((q) => q.key === key);
+    const nextCode = p?.ioPin && usage[key]?.kind === "io" ? removeIo(code, p.ioPin) : null;
+    writeChanges(nextCode, { ...pinChoices, assigned: { ...pinChoices.assigned, [key]: fn } });
+  };
+  const releasePin = (key: string) => {
+    const p = cfgPins.find((q) => q.key === key);
+    const u = usage[key];
+    if (u?.kind === "io" && p?.ioPin) writeChanges(removeIo(code, p.ioPin), withoutReservation(key));
+    else writeChanges(null, withoutReservation(key));
+  };
+  const selectedCfg = cfgPins.find((p) => p.key === selected) ?? null;
+  const selectedPin = pins.find((p) => p.label === (selectedCfg?.label ?? selected)) ?? null;
   const isMcuFile = !!board && (!project || activeDevice?.kind === "mcu" || activeDevice?.kind === "fpga");
   const isPlcFile = isPlc(code);
   const hasErrors = diagnostics.some((d) => d.severity === "error");
@@ -270,13 +357,6 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     return [t("run.ranFor", { seconds: RUN_NS / 1e9 }), ...lines].join("\n");
   };
 
-  const assign = (label: string, fn: string | null) => {
-    const next = { ...assigned };
-    if (fn) next[label] = fn;
-    else delete next[label];
-    savePins({ ...pinChoices, assigned: next });
-  };
-
   const visibleBoards = (targets?.boards ?? []).filter(
     (b) => b.name.includes(query.toLowerCase()) || b.chip.includes(query.toLowerCase()),
   );
@@ -285,7 +365,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   const shownDiagnostics = details ? diagnostics : diagnostics.filter((d) => !EXPERT_NOTES.has(d.code));
   const problems = [
     ...shownDiagnostics.map((d) => d.rendered || `${d.code} ${d.file || file}:${d.start.line}:${d.start.col} ${d.message}`),
-    ...[...conflicts].map((label) => `${label}: ${t("pins.conflict")} (${assigned[label]})`),
+    ...[...conflicts].map((key) => `${key}: ${t("pins.conflictWith", { pins: partnersOf(key).join(", ") })}`),
   ];
   const errorCount = shownDiagnostics.filter((d) => d.severity === "error").length + conflicts.size;
   const warningCount = shownDiagnostics.length - shownDiagnostics.filter((d) => d.severity === "error").length;
@@ -475,32 +555,24 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
               ariaLabel={t("run.editor", { file })}
             />
           )}
-          {board && chip && tab === "pins" && diagram?.svg && (
-            <PinDiagram
-              svgUrl={diagram.svg}
-              title={diagram.title}
-              pins={diagram.diagram}
+          {board && chip && tab === "pins" && (
+            <PinConfigurator
+              svgUrl={diagram?.svg}
+              title={diagram?.title ?? friendlyName(board.name)}
+              pins={cfgPins}
+              usage={usage}
+              conflicts={conflicts}
+              partnersOf={partnersOf}
+              takenNamesFor={takenNamesFor}
               selected={selected}
               onSelect={setSelected}
-              assigned={assigned}
-              onAssign={assign}
-              names={names}
-              onName={(key, name) => savePins({ ...pinChoices, names: { ...names, [key]: name } })}
-              conflicts={conflicts}
+              chip={chip.name}
+              fpga={isFpga}
+              file={file}
               details={details}
-            />
-          )}
-          {board && chip && tab === "pins" && !diagram && (
-            <PinView
-              pins={pins}
-              selected={selected}
-              onSelect={setSelected}
-              assigned={assigned}
-              onAssign={assign}
-              names={names}
-              onName={(label, name) => savePins({ ...pinChoices, names: { ...names, [label]: name } })}
-              conflicts={conflicts}
-              details={details}
+              onApply={applyPin}
+              onReserve={reservePin}
+              onRemove={releasePin}
             />
           )}
           {board && chip && tab === "board3d" && (
@@ -669,8 +741,8 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
                           {t("tabs.pins")}
                         </span>
                       </td>
-                      <td className="mono">{label}</td>
-                      <td data-severity="error">{t("pins.conflict")} ({assigned[label]})</td>
+                      <td className="mono">{cfgPins.find((p) => p.key === label)?.label ?? label}</td>
+                      <td data-severity="error">{t("pins.conflictWith", { pins: partnersOf(label).join(", ") })}</td>
                     </tr>
                   ))}
                 </tbody>

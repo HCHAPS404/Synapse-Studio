@@ -1,0 +1,453 @@
+/* Pin configurator (W-R3 v2) on the design tokens. */
+.configurator {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+.find {
+  width: 220px;
+}
+/* The field's label is for screen readers; the icon and placeholder show the purpose. */
+.find > span:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.summary {
+  margin-left: auto;
+  display: inline-flex;
+  gap: var(--space-12);
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+.summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.summary > span[data-bad="true"] {
+  color: var(--color-status-error);
+}
+
+/* ---------- Body ---------- */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+.canvas {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--color-bg-canvas);
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  border-left: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-panel);
+}
+
+/* ---------- Diagram ---------- */
+.svg {
+  padding: var(--space-12);
+}
+.svg :global(svg.pinout) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 220px);
+  border-radius: var(--radius-medium);
+}
+/* Our states win over the defaults in the SVG's own style block. */
+.svg :global(svg.pinout g.pin) {
+  cursor: pointer;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+}
+.svg :global(svg.pinout g.pin:hover .hit),
+.svg :global(svg.pinout g.pin:focus-visible .hit) {
+  stroke: var(--color-focus-ring);
+  stroke-width: 3;
+  fill: transparent;
+}
+.svg :global(svg.pinout g.pin.sel .hit) {
+  stroke: var(--color-focus-ring);
+  stroke-width: 4;
+  fill: transparent;
+}
+.svg :global(svg.pinout g.pin.sel .lead) {
+  stroke: var(--color-focus-ring);
+  stroke-width: 2.5;
+}
+.svg :global(svg.pinout g.pin.sel g.chip rect) {
+  stroke: var(--color-focus-ring);
+  stroke-width: 2;
+}
+.svg :global(svg.pinout g.pin.dim) {
+  opacity: 0.18;
+}
+.svg :global(svg.pinout g.pin.used .lead) {
+  stroke: var(--color-accent-default);
+  stroke-width: 2;
+}
+.svg :global(svg.pinout g.use-tag circle) {
+  fill: var(--color-accent-default);
+  stroke: var(--color-bg-canvas);
+  stroke-width: 2;
+}
+.svg :global(svg.pinout g.use-tag text) {
+  fill: var(--color-text-on-accent);
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.svg :global(svg.pinout g.pin.conflict .lead) {
+  stroke: var(--color-status-error);
+  stroke-dasharray: 4 3;
+}
+.svg :global(svg.pinout g.pin.conflict g.use-tag circle) {
+  fill: var(--color-status-error);
+}
+.svg :global(svg.pinout g.pin:focus) {
+  outline: none;
+}
+
+/* ---------- Grid (boards without a model) ---------- */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-12);
+}
+.grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--space-6);
+}
+.pinButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-6) var(--space-8);
+  text-align: left;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-panel);
+  color: var(--color-text-primary);
+}
+.pinButton:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-default);
+}
+.pinButton[data-used="true"] {
+  border-color: var(--color-accent-muted);
+  background: var(--color-accent-subtle);
+}
+.pinButton[aria-pressed="true"],
+.pinButton[aria-pressed="true"]:hover {
+  border-color: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 1px var(--color-focus-ring);
+}
+.pinButton[data-conflict="true"] {
+  border-color: var(--color-status-error);
+}
+.pinButtonLabel {
+  font-weight: 700;
+  font-size: 13px;
+}
+.pinButtonLabel span {
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+}
+.pinButtonCaps {
+  color: var(--color-text-tertiary);
+  font-size: 11px;
+  line-height: 14px;
+}
+.pinButtonUse {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11px;
+}
+.pinButtonRole {
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.letter {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.pinButton[data-conflict="true"] .letter {
+  background: var(--color-status-error);
+}
+
+/* ---------- Inspector ---------- */
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-32) var(--space-20);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+.empty p {
+  margin: 0;
+  max-width: 24em;
+}
+.pinHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.pinLabel {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.facts,
+.can,
+.note {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  line-height: 17px;
+}
+.can {
+  color: var(--color-text-secondary);
+}
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.roles legend {
+  margin-bottom: var(--space-6);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: var(--space-6) 10px;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-panel);
+  cursor: pointer;
+}
+.role[data-compact="true"] {
+  min-height: 34px;
+}
+.role:hover {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-hover);
+}
+.role:focus-within {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+.role[data-checked="true"] {
+  border-color: var(--color-accent-default);
+  background: var(--color-accent-subtle);
+}
+.roleIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-bg-raised);
+  color: var(--color-text-secondary);
+}
+.role[data-checked="true"] .roleIcon {
+  background: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+}
+.roleText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 17px;
+}
+.roleText strong {
+  font-weight: 600;
+}
+.roleText span {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+.roleNow {
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-raised);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.busGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.busTitle {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+}
+.previewBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+.preview {
+  display: block;
+  padding: var(--space-8) 10px;
+  border-radius: var(--radius-medium);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-inset);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.hdl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* ---------- Used pins ---------- */
+.used {
+  padding: var(--space-12) var(--space-16) var(--space-16);
+}
+.sectionTitle {
+  margin: 0 0 var(--space-8);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+.used ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.used button {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: 30px;
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  text-align: left;
+}
+.used button:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+.used button[aria-pressed="true"] {
+  background: var(--color-accent-subtle);
+}
+.used button[data-conflict="true"] .usedRole {
+  color: var(--color-status-error);
+}
+.usedPin {
+  font-weight: 700;
+}
+.usedName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+.usedRole {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(260px, 1fr) auto;
+  }
+  .side {
+    border-left: 0;
+    border-top: var(--border-width) solid var(--color-border-subtle);
+  }
+}
