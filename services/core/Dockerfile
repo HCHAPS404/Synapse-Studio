@@ -20,13 +20,15 @@ COPY devices ./devices
 COPY spec ./spec
 COPY conformance ./conformance
 COPY examples ./examples
-# Release build of just the CLI. If this ever gets too slow or large on Render, the
-# fallback (design) is to drop this stage and ship a check/emit-only image; the compile
-# runner already degrades to "binary not found" without crashing.
-RUN --mount=type=cache,target=/usr/local/cargo/registry \
-    --mount=type=cache,target=/src/target \
-    cargo build --release -p neuron-cli \
-    && cp /src/target/release/neuron /usr/local/bin/neuron
+# Release build of just the CLI. No BuildKit cache mounts: Render's Docker builder does
+# not always enable BuildKit, and a `--mount=type=cache` line fails hard there. Cap the
+# parallel jobs so the build does not exhaust memory on a small instance. If this stage is
+# ever too heavy for the plan, the fallback (design) is to drop it and ship a
+# check/emit-only image; the compile runner degrades to "binary not found" without crashing.
+ENV CARGO_BUILD_JOBS=2 CARGO_NET_RETRY=5
+RUN cargo build --release -p neuron-cli \
+    && cp /src/target/release/neuron /usr/local/bin/neuron \
+    && rm -rf /src/target /usr/local/cargo/registry
 
 # ---- Stage 2: the Python service ---------------------------------------------------
 FROM python:3.12-slim-bookworm AS api
