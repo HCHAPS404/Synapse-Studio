@@ -93,11 +93,21 @@ def test_unhandled_error_is_generic() -> None:
 
 def test_every_code_has_a_status_and_is_documented() -> None:
     root = Path(__file__).resolve().parents[3]
-    docs = (root / "docs/errors/services.md").read_text(encoding="utf-8")
+    services_docs = (root / "docs/errors/services.md").read_text(encoding="utf-8")
+    ai_docs = (root / "docs/errors/ai.md").read_text(encoding="utf-8")
     catalogue = (root / "spec/language/10-diagnostics.md").read_text(encoding="utf-8")
-    assert [c.value for c in ErrorCode] == [f"NE11{n:02d}" for n in range(1, 13)]
+    # The services API owns the NE11xx block; the AI assistant owns the NE13xx block.
+    # Each block is contiguous from 01 and documented in its own errors page.
+    services_codes = sorted(c.value for c in ErrorCode if c.value.startswith("NE11"))
+    ai_codes = sorted(c.value for c in ErrorCode if c.value.startswith("NE13"))
+    assert services_codes == [f"NE11{n:02d}" for n in range(1, len(services_codes) + 1)]
+    assert ai_codes == [f"NE13{n:02d}" for n in range(1, len(ai_codes) + 1)]
+    assert services_codes + ai_codes == sorted(c.value for c in ErrorCode), (
+        "every ErrorCode is either an NE11xx service code or an NE13xx AI code"
+    )
     for code in ErrorCode:
         assert code in DEFAULT_STATUS
+        docs = ai_docs if code.value.startswith("NE13") else services_docs
         assert f"### {code.value} " in docs
         assert f"| {code.value} |" in catalogue
 
