@@ -1,0 +1,2266 @@
+{
+ "format": "synapse-pinout",
+ "version": 1,
+ "board": "nexys_a7_100t",
+ "title": "Digilent Nexys A7-100T",
+ "subtitle": "Artix-7 XC7A100T-1CSG324C",
+ "chip": "xc7a100tcsg324-1",
+ "size_mm": [
+  121.92,
+  109.22,
+  1.6
+ ],
+ "model": {
+  "glb": "nexys_a7_100t.glb",
+  "units": "m",
+  "up": "Y",
+  "origin": "board centre, top face of the PCB at y = 0",
+  "pin_node_prefix": "pin_",
+  "led_node_prefix": "led_"
+ },
+ "image": {
+  "file": "board_top.png",
+  "px_per_mm": 20,
+  "margin_mm": 10
+ },
+ "view": {
+  "rotate": 0
+ },
+ "headers": [],
+ "pins": [
+  {
+   "id": "JXADC1",
+   "label": "JXADC1",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "A13",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 1",
+    "AD3P"
+   ],
+   "header": "JXADC",
+   "index": 0,
+   "pos_mm": [
+    112.63,
+    83.95
+   ],
+   "node": "pin_JXADC1",
+   "side": "r"
+  },
+  {
+   "id": "JXADC2",
+   "label": "JXADC2",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "A15",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 2",
+    "AD10P"
+   ],
+   "header": "JXADC",
+   "index": 1,
+   "pos_mm": [
+    112.63,
+    81.41
+   ],
+   "node": "pin_JXADC2",
+   "side": "r"
+  },
+  {
+   "id": "JXADC3",
+   "label": "JXADC3",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "B16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 3",
+    "AD2P"
+   ],
+   "header": "JXADC",
+   "index": 2,
+   "pos_mm": [
+    112.63,
+    78.87
+   ],
+   "node": "pin_JXADC3",
+   "side": "r"
+  },
+  {
+   "id": "JXADC4",
+   "label": "JXADC4",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "B18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 4",
+    "AD11P"
+   ],
+   "header": "JXADC",
+   "index": 3,
+   "pos_mm": [
+    112.63,
+    76.33
+   ],
+   "node": "pin_JXADC4",
+   "side": "r"
+  },
+  {
+   "id": "JXADC_GND_5",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JXADC pin 5"
+   ],
+   "header": "JXADC",
+   "index": 4,
+   "pos_mm": [
+    112.63,
+    73.79
+   ],
+   "node": "pin_JXADC_GND_5",
+   "side": "r"
+  },
+  {
+   "id": "JXADC_3V3_6",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JXADC pin 6"
+   ],
+   "header": "JXADC",
+   "index": 5,
+   "pos_mm": [
+    112.63,
+    71.25
+   ],
+   "node": "pin_JXADC_3V3_6",
+   "side": "r"
+  },
+  {
+   "id": "JXADC7",
+   "label": "JXADC7",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "A14",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 7",
+    "AD3N"
+   ],
+   "header": "JXADC",
+   "index": 6,
+   "pos_mm": [
+    115.17,
+    83.95
+   ],
+   "node": "pin_JXADC7",
+   "side": "r"
+  },
+  {
+   "id": "JXADC8",
+   "label": "JXADC8",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "A16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 8",
+    "AD10N"
+   ],
+   "header": "JXADC",
+   "index": 7,
+   "pos_mm": [
+    115.17,
+    81.41
+   ],
+   "node": "pin_JXADC8",
+   "side": "r"
+  },
+  {
+   "id": "JXADC9",
+   "label": "JXADC9",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "B17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 9",
+    "AD2N"
+   ],
+   "header": "JXADC",
+   "index": 8,
+   "pos_mm": [
+    115.17,
+    78.87
+   ],
+   "node": "pin_JXADC9",
+   "side": "r"
+  },
+  {
+   "id": "JXADC10",
+   "label": "JXADC10",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "A18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JXADC pin 10",
+    "AD11N"
+   ],
+   "header": "JXADC",
+   "index": 9,
+   "pos_mm": [
+    115.17,
+    76.33
+   ],
+   "node": "pin_JXADC10",
+   "side": "r"
+  },
+  {
+   "id": "JXADC_GND_11",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JXADC pin 11"
+   ],
+   "header": "JXADC",
+   "index": 10,
+   "pos_mm": [
+    115.17,
+    73.79
+   ],
+   "node": "pin_JXADC_GND_11",
+   "side": "r"
+  },
+  {
+   "id": "JXADC_3V3_12",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JXADC pin 12"
+   ],
+   "header": "JXADC",
+   "index": 11,
+   "pos_mm": [
+    115.17,
+    71.25
+   ],
+   "node": "pin_JXADC_3V3_12",
+   "side": "r"
+  },
+  {
+   "id": "JA1",
+   "label": "JA1",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "C17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 1"
+   ],
+   "header": "JA",
+   "index": 0,
+   "pos_mm": [
+    112.63,
+    60.65
+   ],
+   "node": "pin_JA1",
+   "side": "r"
+  },
+  {
+   "id": "JA2",
+   "label": "JA2",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "D18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 2"
+   ],
+   "header": "JA",
+   "index": 1,
+   "pos_mm": [
+    112.63,
+    58.11
+   ],
+   "node": "pin_JA2",
+   "side": "r"
+  },
+  {
+   "id": "JA3",
+   "label": "JA3",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "E18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 3"
+   ],
+   "header": "JA",
+   "index": 2,
+   "pos_mm": [
+    112.63,
+    55.57
+   ],
+   "node": "pin_JA3",
+   "side": "r"
+  },
+  {
+   "id": "JA4",
+   "label": "JA4",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 4"
+   ],
+   "header": "JA",
+   "index": 3,
+   "pos_mm": [
+    112.63,
+    53.03
+   ],
+   "node": "pin_JA4",
+   "side": "r"
+  },
+  {
+   "id": "JA_GND_5",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JA pin 5"
+   ],
+   "header": "JA",
+   "index": 4,
+   "pos_mm": [
+    112.63,
+    50.49
+   ],
+   "node": "pin_JA_GND_5",
+   "side": "r"
+  },
+  {
+   "id": "JA_3V3_6",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JA pin 6"
+   ],
+   "header": "JA",
+   "index": 5,
+   "pos_mm": [
+    112.63,
+    47.95
+   ],
+   "node": "pin_JA_3V3_6",
+   "side": "r"
+  },
+  {
+   "id": "JA7",
+   "label": "JA7",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "D17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 7"
+   ],
+   "header": "JA",
+   "index": 6,
+   "pos_mm": [
+    115.17,
+    60.65
+   ],
+   "node": "pin_JA7",
+   "side": "r"
+  },
+  {
+   "id": "JA8",
+   "label": "JA8",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "E17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 8"
+   ],
+   "header": "JA",
+   "index": 7,
+   "pos_mm": [
+    115.17,
+    58.11
+   ],
+   "node": "pin_JA8",
+   "side": "r"
+  },
+  {
+   "id": "JA9",
+   "label": "JA9",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "F18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 9"
+   ],
+   "header": "JA",
+   "index": 8,
+   "pos_mm": [
+    115.17,
+    55.57
+   ],
+   "node": "pin_JA9",
+   "side": "r"
+  },
+  {
+   "id": "JA10",
+   "label": "JA10",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JA pin 10"
+   ],
+   "header": "JA",
+   "index": 9,
+   "pos_mm": [
+    115.17,
+    53.03
+   ],
+   "node": "pin_JA10",
+   "side": "r"
+  },
+  {
+   "id": "JA_GND_11",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JA pin 11"
+   ],
+   "header": "JA",
+   "index": 10,
+   "pos_mm": [
+    115.17,
+    50.49
+   ],
+   "node": "pin_JA_GND_11",
+   "side": "r"
+  },
+  {
+   "id": "JA_3V3_12",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JA pin 12"
+   ],
+   "header": "JA",
+   "index": 11,
+   "pos_mm": [
+    115.17,
+    47.95
+   ],
+   "node": "pin_JA_3V3_12",
+   "side": "r"
+  },
+  {
+   "id": "JB1",
+   "label": "JB1",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "D14",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 1"
+   ],
+   "header": "JB",
+   "index": 0,
+   "pos_mm": [
+    112.63,
+    36.95
+   ],
+   "node": "pin_JB1",
+   "side": "r"
+  },
+  {
+   "id": "JB2",
+   "label": "JB2",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "F16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 2"
+   ],
+   "header": "JB",
+   "index": 1,
+   "pos_mm": [
+    112.63,
+    34.41
+   ],
+   "node": "pin_JB2",
+   "side": "r"
+  },
+  {
+   "id": "JB3",
+   "label": "JB3",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 3"
+   ],
+   "header": "JB",
+   "index": 2,
+   "pos_mm": [
+    112.63,
+    31.87
+   ],
+   "node": "pin_JB3",
+   "side": "r"
+  },
+  {
+   "id": "JB4",
+   "label": "JB4",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "H14",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 4"
+   ],
+   "header": "JB",
+   "index": 3,
+   "pos_mm": [
+    112.63,
+    29.33
+   ],
+   "node": "pin_JB4",
+   "side": "r"
+  },
+  {
+   "id": "JB_GND_5",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JB pin 5"
+   ],
+   "header": "JB",
+   "index": 4,
+   "pos_mm": [
+    112.63,
+    26.79
+   ],
+   "node": "pin_JB_GND_5",
+   "side": "r"
+  },
+  {
+   "id": "JB_3V3_6",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JB pin 6"
+   ],
+   "header": "JB",
+   "index": 5,
+   "pos_mm": [
+    112.63,
+    24.25
+   ],
+   "node": "pin_JB_3V3_6",
+   "side": "r"
+  },
+  {
+   "id": "JB7",
+   "label": "JB7",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "E16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 7"
+   ],
+   "header": "JB",
+   "index": 6,
+   "pos_mm": [
+    115.17,
+    36.95
+   ],
+   "node": "pin_JB7",
+   "side": "r"
+  },
+  {
+   "id": "JB8",
+   "label": "JB8",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "F13",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 8"
+   ],
+   "header": "JB",
+   "index": 7,
+   "pos_mm": [
+    115.17,
+    34.41
+   ],
+   "node": "pin_JB8",
+   "side": "r"
+  },
+  {
+   "id": "JB9",
+   "label": "JB9",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G13",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 9"
+   ],
+   "header": "JB",
+   "index": 8,
+   "pos_mm": [
+    115.17,
+    31.87
+   ],
+   "node": "pin_JB9",
+   "side": "r"
+  },
+  {
+   "id": "JB10",
+   "label": "JB10",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "H16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JB pin 10"
+   ],
+   "header": "JB",
+   "index": 9,
+   "pos_mm": [
+    115.17,
+    29.33
+   ],
+   "node": "pin_JB10",
+   "side": "r"
+  },
+  {
+   "id": "JB_GND_11",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JB pin 11"
+   ],
+   "header": "JB",
+   "index": 10,
+   "pos_mm": [
+    115.17,
+    26.79
+   ],
+   "node": "pin_JB_GND_11",
+   "side": "r"
+  },
+  {
+   "id": "JB_3V3_12",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JB pin 12"
+   ],
+   "header": "JB",
+   "index": 11,
+   "pos_mm": [
+    115.17,
+    24.25
+   ],
+   "node": "pin_JB_3V3_12",
+   "side": "r"
+  },
+  {
+   "id": "JD1",
+   "label": "JD1",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "H4",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 1"
+   ],
+   "header": "JD",
+   "index": 0,
+   "pos_mm": [
+    9.29,
+    47.95
+   ],
+   "node": "pin_JD1",
+   "side": "l"
+  },
+  {
+   "id": "JD2",
+   "label": "JD2",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "H1",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 2"
+   ],
+   "header": "JD",
+   "index": 1,
+   "pos_mm": [
+    9.29,
+    50.49
+   ],
+   "node": "pin_JD2",
+   "side": "l"
+  },
+  {
+   "id": "JD3",
+   "label": "JD3",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G1",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 3"
+   ],
+   "header": "JD",
+   "index": 2,
+   "pos_mm": [
+    9.29,
+    53.03
+   ],
+   "node": "pin_JD3",
+   "side": "l"
+  },
+  {
+   "id": "JD4",
+   "label": "JD4",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G3",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 4"
+   ],
+   "header": "JD",
+   "index": 3,
+   "pos_mm": [
+    9.29,
+    55.57
+   ],
+   "node": "pin_JD4",
+   "side": "l"
+  },
+  {
+   "id": "JD_GND_5",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JD pin 5"
+   ],
+   "header": "JD",
+   "index": 4,
+   "pos_mm": [
+    9.29,
+    58.11
+   ],
+   "node": "pin_JD_GND_5",
+   "side": "l"
+  },
+  {
+   "id": "JD_3V3_6",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JD pin 6"
+   ],
+   "header": "JD",
+   "index": 5,
+   "pos_mm": [
+    9.29,
+    60.65
+   ],
+   "node": "pin_JD_3V3_6",
+   "side": "l"
+  },
+  {
+   "id": "JD7",
+   "label": "JD7",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "H2",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 7"
+   ],
+   "header": "JD",
+   "index": 6,
+   "pos_mm": [
+    6.75,
+    47.95
+   ],
+   "node": "pin_JD7",
+   "side": "l"
+  },
+  {
+   "id": "JD8",
+   "label": "JD8",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G4",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 8"
+   ],
+   "header": "JD",
+   "index": 7,
+   "pos_mm": [
+    6.75,
+    50.49
+   ],
+   "node": "pin_JD8",
+   "side": "l"
+  },
+  {
+   "id": "JD9",
+   "label": "JD9",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G2",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 9"
+   ],
+   "header": "JD",
+   "index": 8,
+   "pos_mm": [
+    6.75,
+    53.03
+   ],
+   "node": "pin_JD9",
+   "side": "l"
+  },
+  {
+   "id": "JD10",
+   "label": "JD10",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "F3",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JD pin 10"
+   ],
+   "header": "JD",
+   "index": 9,
+   "pos_mm": [
+    6.75,
+    55.57
+   ],
+   "node": "pin_JD10",
+   "side": "l"
+  },
+  {
+   "id": "JD_GND_11",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JD pin 11"
+   ],
+   "header": "JD",
+   "index": 10,
+   "pos_mm": [
+    6.75,
+    58.11
+   ],
+   "node": "pin_JD_GND_11",
+   "side": "l"
+  },
+  {
+   "id": "JD_3V3_12",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JD pin 12"
+   ],
+   "header": "JD",
+   "index": 11,
+   "pos_mm": [
+    6.75,
+    60.65
+   ],
+   "node": "pin_JD_3V3_12",
+   "side": "l"
+  },
+  {
+   "id": "JC1",
+   "label": "JC1",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "K1",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 1"
+   ],
+   "header": "JC",
+   "index": 0,
+   "pos_mm": [
+    9.29,
+    24.25
+   ],
+   "node": "pin_JC1",
+   "side": "l"
+  },
+  {
+   "id": "JC2",
+   "label": "JC2",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "F6",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 2"
+   ],
+   "header": "JC",
+   "index": 1,
+   "pos_mm": [
+    9.29,
+    26.79
+   ],
+   "node": "pin_JC2",
+   "side": "l"
+  },
+  {
+   "id": "JC3",
+   "label": "JC3",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "J2",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 3"
+   ],
+   "header": "JC",
+   "index": 2,
+   "pos_mm": [
+    9.29,
+    29.33
+   ],
+   "node": "pin_JC3",
+   "side": "l"
+  },
+  {
+   "id": "JC4",
+   "label": "JC4",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "G6",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 4"
+   ],
+   "header": "JC",
+   "index": 3,
+   "pos_mm": [
+    9.29,
+    31.87
+   ],
+   "node": "pin_JC4",
+   "side": "l"
+  },
+  {
+   "id": "JC_GND_5",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JC pin 5"
+   ],
+   "header": "JC",
+   "index": 4,
+   "pos_mm": [
+    9.29,
+    34.41
+   ],
+   "node": "pin_JC_GND_5",
+   "side": "l"
+  },
+  {
+   "id": "JC_3V3_6",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JC pin 6"
+   ],
+   "header": "JC",
+   "index": 5,
+   "pos_mm": [
+    9.29,
+    36.95
+   ],
+   "node": "pin_JC_3V3_6",
+   "side": "l"
+  },
+  {
+   "id": "JC7",
+   "label": "JC7",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "E7",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 7"
+   ],
+   "header": "JC",
+   "index": 6,
+   "pos_mm": [
+    6.75,
+    24.25
+   ],
+   "node": "pin_JC7",
+   "side": "l"
+  },
+  {
+   "id": "JC8",
+   "label": "JC8",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "J3",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 8"
+   ],
+   "header": "JC",
+   "index": 7,
+   "pos_mm": [
+    6.75,
+    26.79
+   ],
+   "node": "pin_JC8",
+   "side": "l"
+  },
+  {
+   "id": "JC9",
+   "label": "JC9",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "J4",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 9"
+   ],
+   "header": "JC",
+   "index": 8,
+   "pos_mm": [
+    6.75,
+    29.33
+   ],
+   "node": "pin_JC9",
+   "side": "l"
+  },
+  {
+   "id": "JC10",
+   "label": "JC10",
+   "silk": "",
+   "kind": "fpga",
+   "chipPin": "E6",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "JC pin 10"
+   ],
+   "header": "JC",
+   "index": 9,
+   "pos_mm": [
+    6.75,
+    31.87
+   ],
+   "node": "pin_JC10",
+   "side": "l"
+  },
+  {
+   "id": "JC_GND_11",
+   "label": "GND",
+   "silk": "",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND",
+    "JC pin 11"
+   ],
+   "header": "JC",
+   "index": 10,
+   "pos_mm": [
+    6.75,
+    34.41
+   ],
+   "node": "pin_JC_GND_11",
+   "side": "l"
+  },
+  {
+   "id": "JC_3V3_12",
+   "label": "3V3",
+   "silk": "",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3",
+    "JC pin 12"
+   ],
+   "header": "JC",
+   "index": 11,
+   "pos_mm": [
+    6.75,
+    36.95
+   ],
+   "node": "pin_JC_3V3_12",
+   "side": "l"
+  },
+  {
+   "id": "LD0",
+   "label": "LD0",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "H17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 0"
+   ],
+   "header": "LED",
+   "index": 0,
+   "pos_mm": [
+    110.495,
+    17.8
+   ],
+   "node": "led_LD0",
+   "side": "b"
+  },
+  {
+   "id": "SW0",
+   "label": "SW0",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "J15",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 0"
+   ],
+   "header": "SW",
+   "index": 0,
+   "pos_mm": [
+    110.495,
+    6.2
+   ],
+   "node": "sw_SW0",
+   "side": "b"
+  },
+  {
+   "id": "LD1",
+   "label": "LD1",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "K15",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 1"
+   ],
+   "header": "LED",
+   "index": 1,
+   "pos_mm": [
+    103.902,
+    17.8
+   ],
+   "node": "led_LD1",
+   "side": "b"
+  },
+  {
+   "id": "SW1",
+   "label": "SW1",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "L16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 1"
+   ],
+   "header": "SW",
+   "index": 1,
+   "pos_mm": [
+    103.902,
+    6.2
+   ],
+   "node": "sw_SW1",
+   "side": "b"
+  },
+  {
+   "id": "LD2",
+   "label": "LD2",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "J13",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 2"
+   ],
+   "header": "LED",
+   "index": 2,
+   "pos_mm": [
+    97.309,
+    17.8
+   ],
+   "node": "led_LD2",
+   "side": "b"
+  },
+  {
+   "id": "SW2",
+   "label": "SW2",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "M13",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 2"
+   ],
+   "header": "SW",
+   "index": 2,
+   "pos_mm": [
+    97.309,
+    6.2
+   ],
+   "node": "sw_SW2",
+   "side": "b"
+  },
+  {
+   "id": "LD3",
+   "label": "LD3",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "N14",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 3"
+   ],
+   "header": "LED",
+   "index": 3,
+   "pos_mm": [
+    90.716,
+    17.8
+   ],
+   "node": "led_LD3",
+   "side": "b"
+  },
+  {
+   "id": "SW3",
+   "label": "SW3",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "R15",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 3"
+   ],
+   "header": "SW",
+   "index": 3,
+   "pos_mm": [
+    90.716,
+    6.2
+   ],
+   "node": "sw_SW3",
+   "side": "b"
+  },
+  {
+   "id": "LD4",
+   "label": "LD4",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "R18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 4"
+   ],
+   "header": "LED",
+   "index": 4,
+   "pos_mm": [
+    84.123,
+    17.8
+   ],
+   "node": "led_LD4",
+   "side": "b"
+  },
+  {
+   "id": "SW4",
+   "label": "SW4",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "R17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 4"
+   ],
+   "header": "SW",
+   "index": 4,
+   "pos_mm": [
+    84.123,
+    6.2
+   ],
+   "node": "sw_SW4",
+   "side": "b"
+  },
+  {
+   "id": "LD5",
+   "label": "LD5",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "V17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 5"
+   ],
+   "header": "LED",
+   "index": 5,
+   "pos_mm": [
+    77.53,
+    17.8
+   ],
+   "node": "led_LD5",
+   "side": "b"
+  },
+  {
+   "id": "SW5",
+   "label": "SW5",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "T18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 5"
+   ],
+   "header": "SW",
+   "index": 5,
+   "pos_mm": [
+    77.53,
+    6.2
+   ],
+   "node": "sw_SW5",
+   "side": "b"
+  },
+  {
+   "id": "LD6",
+   "label": "LD6",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "U17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 6"
+   ],
+   "header": "LED",
+   "index": 6,
+   "pos_mm": [
+    70.937,
+    17.8
+   ],
+   "node": "led_LD6",
+   "side": "b"
+  },
+  {
+   "id": "SW6",
+   "label": "SW6",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "U18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 6"
+   ],
+   "header": "SW",
+   "index": 6,
+   "pos_mm": [
+    70.937,
+    6.2
+   ],
+   "node": "sw_SW6",
+   "side": "b"
+  },
+  {
+   "id": "LD7",
+   "label": "LD7",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "U16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 7"
+   ],
+   "header": "LED",
+   "index": 7,
+   "pos_mm": [
+    64.344,
+    17.8
+   ],
+   "node": "led_LD7",
+   "side": "b"
+  },
+  {
+   "id": "SW7",
+   "label": "SW7",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "R13",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 7"
+   ],
+   "header": "SW",
+   "index": 7,
+   "pos_mm": [
+    64.344,
+    6.2
+   ],
+   "node": "sw_SW7",
+   "side": "b"
+  },
+  {
+   "id": "LD8",
+   "label": "LD8",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "V16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 8"
+   ],
+   "header": "LED",
+   "index": 8,
+   "pos_mm": [
+    57.751,
+    17.8
+   ],
+   "node": "led_LD8",
+   "side": "b"
+  },
+  {
+   "id": "SW8",
+   "label": "SW8",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "T8",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 8"
+   ],
+   "header": "SW",
+   "index": 8,
+   "pos_mm": [
+    57.751,
+    6.2
+   ],
+   "node": "sw_SW8",
+   "side": "b"
+  },
+  {
+   "id": "LD9",
+   "label": "LD9",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "T15",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 9"
+   ],
+   "header": "LED",
+   "index": 9,
+   "pos_mm": [
+    51.158,
+    17.8
+   ],
+   "node": "led_LD9",
+   "side": "b"
+  },
+  {
+   "id": "SW9",
+   "label": "SW9",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "U8",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 9"
+   ],
+   "header": "SW",
+   "index": 9,
+   "pos_mm": [
+    51.158,
+    6.2
+   ],
+   "node": "sw_SW9",
+   "side": "b"
+  },
+  {
+   "id": "LD10",
+   "label": "LD10",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "U14",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 10"
+   ],
+   "header": "LED",
+   "index": 10,
+   "pos_mm": [
+    44.565,
+    17.8
+   ],
+   "node": "led_LD10",
+   "side": "b"
+  },
+  {
+   "id": "SW10",
+   "label": "SW10",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "R16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 10"
+   ],
+   "header": "SW",
+   "index": 10,
+   "pos_mm": [
+    44.565,
+    6.2
+   ],
+   "node": "sw_SW10",
+   "side": "b"
+  },
+  {
+   "id": "LD11",
+   "label": "LD11",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "T16",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 11"
+   ],
+   "header": "LED",
+   "index": 11,
+   "pos_mm": [
+    37.972,
+    17.8
+   ],
+   "node": "led_LD11",
+   "side": "b"
+  },
+  {
+   "id": "SW11",
+   "label": "SW11",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "T13",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 11"
+   ],
+   "header": "SW",
+   "index": 11,
+   "pos_mm": [
+    37.972,
+    6.2
+   ],
+   "node": "sw_SW11",
+   "side": "b"
+  },
+  {
+   "id": "LD12",
+   "label": "LD12",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "V15",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 12"
+   ],
+   "header": "LED",
+   "index": 12,
+   "pos_mm": [
+    31.379,
+    17.8
+   ],
+   "node": "led_LD12",
+   "side": "b"
+  },
+  {
+   "id": "SW12",
+   "label": "SW12",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "H6",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 12"
+   ],
+   "header": "SW",
+   "index": 12,
+   "pos_mm": [
+    31.379,
+    6.2
+   ],
+   "node": "sw_SW12",
+   "side": "b"
+  },
+  {
+   "id": "LD13",
+   "label": "LD13",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "V14",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 13"
+   ],
+   "header": "LED",
+   "index": 13,
+   "pos_mm": [
+    24.786,
+    17.8
+   ],
+   "node": "led_LD13",
+   "side": "b"
+  },
+  {
+   "id": "SW13",
+   "label": "SW13",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "U12",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 13"
+   ],
+   "header": "SW",
+   "index": 13,
+   "pos_mm": [
+    24.786,
+    6.2
+   ],
+   "node": "sw_SW13",
+   "side": "b"
+  },
+  {
+   "id": "LD14",
+   "label": "LD14",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "V12",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 14"
+   ],
+   "header": "LED",
+   "index": 14,
+   "pos_mm": [
+    18.193,
+    17.8
+   ],
+   "node": "led_LD14",
+   "side": "b"
+  },
+  {
+   "id": "SW14",
+   "label": "SW14",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "U11",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 14"
+   ],
+   "header": "SW",
+   "index": 14,
+   "pos_mm": [
+    18.193,
+    6.2
+   ],
+   "node": "sw_SW14",
+   "side": "b"
+  },
+  {
+   "id": "LD15",
+   "label": "LD15",
+   "silk": "",
+   "kind": "led",
+   "chipPin": "V11",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "LED 15"
+   ],
+   "header": "LED",
+   "index": 15,
+   "pos_mm": [
+    11.6,
+    17.8
+   ],
+   "node": "led_LD15",
+   "side": "b"
+  },
+  {
+   "id": "SW15",
+   "label": "SW15",
+   "silk": "",
+   "kind": "sw",
+   "chipPin": "V10",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "Interruptor 15"
+   ],
+   "header": "SW",
+   "index": 15,
+   "pos_mm": [
+    11.6,
+    6.2
+   ],
+   "node": "sw_SW15",
+   "side": "b"
+  },
+  {
+   "id": "BTNC",
+   "label": "BTNC",
+   "silk": "",
+   "kind": "btn",
+   "chipPin": "N17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "BTNC"
+   ],
+   "header": "BTN",
+   "index": 92,
+   "pos_mm": [
+    95.5,
+    42
+   ],
+   "node": "btn_BTNC",
+   "side": "o"
+  },
+  {
+   "id": "BTNU",
+   "label": "BTNU",
+   "silk": "",
+   "kind": "btn",
+   "chipPin": "M18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "BTNU"
+   ],
+   "header": "BTN",
+   "index": 93,
+   "pos_mm": [
+    95.5,
+    51.2
+   ],
+   "node": "btn_BTNU",
+   "side": "o"
+  },
+  {
+   "id": "BTNL",
+   "label": "BTNL",
+   "silk": "",
+   "kind": "btn",
+   "chipPin": "P17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "BTNL"
+   ],
+   "header": "BTN",
+   "index": 94,
+   "pos_mm": [
+    86.4,
+    42
+   ],
+   "node": "btn_BTNL",
+   "side": "o"
+  },
+  {
+   "id": "BTNR",
+   "label": "BTNR",
+   "silk": "",
+   "kind": "btn",
+   "chipPin": "M17",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "BTNR"
+   ],
+   "header": "BTN",
+   "index": 95,
+   "pos_mm": [
+    104.5,
+    42
+   ],
+   "node": "btn_BTNR",
+   "side": "o"
+  },
+  {
+   "id": "BTND",
+   "label": "BTND",
+   "silk": "",
+   "kind": "btn",
+   "chipPin": "P18",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "BTND"
+   ],
+   "header": "BTN",
+   "index": 96,
+   "pos_mm": [
+    95.5,
+    32.7
+   ],
+   "node": "btn_BTND",
+   "side": "o"
+  },
+  {
+   "id": "CPU_RESET",
+   "label": "CPU RESET",
+   "silk": "",
+   "kind": "btn",
+   "chipPin": "C12",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "CPU RESET (activo en bajo)"
+   ],
+   "header": "BTN",
+   "index": 97,
+   "pos_mm": [
+    86.1,
+    67.8
+   ],
+   "node": "btn_CPU_RESET",
+   "side": "o"
+  }
+ ],
+ "leds": [
+  {
+   "id": "LD0",
+   "node": "led_LD0",
+   "chipPin": "H17"
+  },
+  {
+   "id": "LD1",
+   "node": "led_LD1",
+   "chipPin": "K15"
+  },
+  {
+   "id": "LD2",
+   "node": "led_LD2",
+   "chipPin": "J13"
+  },
+  {
+   "id": "LD3",
+   "node": "led_LD3",
+   "chipPin": "N14"
+  },
+  {
+   "id": "LD4",
+   "node": "led_LD4",
+   "chipPin": "R18"
+  },
+  {
+   "id": "LD5",
+   "node": "led_LD5",
+   "chipPin": "V17"
+  },
+  {
+   "id": "LD6",
+   "node": "led_LD6",
+   "chipPin": "U17"
+  },
+  {
+   "id": "LD7",
+   "node": "led_LD7",
+   "chipPin": "U16"
+  },
+  {
+   "id": "LD8",
+   "node": "led_LD8",
+   "chipPin": "V16"
+  },
+  {
+   "id": "LD9",
+   "node": "led_LD9",
+   "chipPin": "T15"
+  },
+  {
+   "id": "LD10",
+   "node": "led_LD10",
+   "chipPin": "U14"
+  },
+  {
+   "id": "LD11",
+   "node": "led_LD11",
+   "chipPin": "T16"
+  },
+  {
+   "id": "LD12",
+   "node": "led_LD12",
+   "chipPin": "V15"
+  },
+  {
+   "id": "LD13",
+   "node": "led_LD13",
+   "chipPin": "V14"
+  },
+  {
+   "id": "LD14",
+   "node": "led_LD14",
+   "chipPin": "V12"
+  },
+  {
+   "id": "LD15",
+   "node": "led_LD15",
+   "chipPin": "V11"
+  },
+  {
+   "id": "LD16",
+   "node": "led_LD16",
+   "chipPin": "N15/M16/R12"
+  },
+  {
+   "id": "LD17",
+   "node": "led_LD17",
+   "chipPin": "N16/R11/G14"
+  },
+  {
+   "id": "DONE",
+   "node": "led_DONE",
+   "chipPin": null
+  },
+  {
+   "id": "BUSY",
+   "node": "led_BUSY",
+   "chipPin": null
+  },
+  {
+   "id": "TX",
+   "node": "led_TX",
+   "chipPin": null
+  },
+  {
+   "id": "RX",
+   "node": "led_RX",
+   "chipPin": null
+  },
+  {
+   "id": "LD22",
+   "node": "led_LD22",
+   "chipPin": null
+  },
+  {
+   "id": "LD23",
+   "node": "led_LD23",
+   "chipPin": null
+  },
+  {
+   "id": "LD24",
+   "node": "led_LD24",
+   "chipPin": null
+  }
+ ],
+ "resources": {
+  "clock_100mhz": "E3",
+  "uart": {
+   "fpga_tx_to_host": "D4",
+   "fpga_rx_from_host": "C4"
+  },
+  "seg7_cathodes": {
+   "CA": "T10",
+   "CB": "R10",
+   "CC": "K16",
+   "CD": "K13",
+   "CE": "P15",
+   "CF": "T11",
+   "CG": "L18",
+   "DP": "H15"
+  },
+  "seg7_anodes": [
+   "J17",
+   "J18",
+   "T9",
+   "J14",
+   "P14",
+   "T14",
+   "K2",
+   "U13"
+  ],
+  "rgb_leds": {
+   "LD16": {
+    "R": "N15",
+    "G": "M16",
+    "B": "R12"
+   },
+   "LD17": {
+    "R": "N16",
+    "G": "R11",
+    "B": "G14"
+   }
+  },
+  "vga": {
+   "R": [
+    "A3",
+    "B4",
+    "C5",
+    "A4"
+   ],
+   "G": [
+    "C6",
+    "A5",
+    "B6",
+    "A6"
+   ],
+   "B": [
+    "B7",
+    "C7",
+    "D7",
+    "D8"
+   ],
+   "HS": "B11",
+   "VS": "B12"
+  }
+ }
+}

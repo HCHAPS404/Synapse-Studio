@@ -7,7 +7,7 @@
 //   -> public/models/index.json           board -> files
 // Node names, geometry and materials are not changed. The source folder comes from
 // SYNAPSE_MODELS_DIR or from apps/web/.env.local (git-ignored); without it the step is
-// skipped and the IDE uses its simple procedural boards. Outputs are git-ignored.
+// skipped and the committed public/models/ is used as it is (CI, Vercel).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -128,6 +128,21 @@ if (!src || !existsSync(src)) {
   process.exit(0);
 }
 mkdirSync(out, { recursive: true });
+// Boards whose model and picture carry no third-party logo (product rule: no trademarks
+// in demo assets). Only these are listed in the committed index.json; any other board
+// stays in index.local.json (git-ignored) for local work until its logos are removed.
+// 2026-12-04: logos, maker names and certification IDs were removed from the board specs
+// of Martin's pipeline and every board below was rebuilt and checked by eye.
+const LOGO_FREE = new Set([
+  "arduino_uno_r3",
+  "arduino_nano",
+  "arduino_mega_2560",
+  "esp32_s3_devkit",
+  "raspberry_pi_5",
+  "raspberry_pi_pico",
+  "raspberry_pi_pico_2w",
+  "nexys_a7_100t",
+]);
 const index = {};
 for (const pinoutPath of findAll(src, (f) => f === "pinout.json")) {
   const pinout = JSON.parse(readFileSync(pinoutPath, "utf8"));
@@ -150,5 +165,7 @@ for (const pinoutPath of findAll(src, (f) => f === "pinout.json")) {
   const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
   console.log(`models: ${board}: ${kb(statSync(glb).size)} -> ${kb(statSync(dest).size)}`);
 }
-writeFileSync(path.join(out, "index.json"), `${JSON.stringify(index, null, 1)}\n`);
-console.log(`models ready: ${Object.keys(index).length}`);
+const published = Object.fromEntries(Object.entries(index).filter(([b]) => LOGO_FREE.has(b)));
+writeFileSync(path.join(out, "index.json"), `${JSON.stringify(published, null, 1)}\n`);
+writeFileSync(path.join(out, "index.local.json"), `${JSON.stringify(index, null, 1)}\n`);
+console.log(`models ready: ${Object.keys(index).length} (${Object.keys(published).length} published)`);

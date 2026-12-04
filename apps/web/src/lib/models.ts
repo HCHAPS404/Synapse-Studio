@@ -38,9 +38,14 @@ export interface BoardModel {
 
 let index: Promise<Record<string, { glb: string; pinout: string; svg?: string }>> | null = null;
 
+// `index.local.json` (git-ignored) lists every model built on this PC; the committed
+// `index.json` lists only the boards cleared for publishing (see build-models.mjs).
 function loadIndex() {
-  index ??= fetch("/models/index.json")
-    .then((r) => (r.ok ? r.json() : {}))
+  const get = (url: string) => fetch(url).then((r) => (r.ok ? r.json() : null));
+  index ??= get("/models/index.local.json")
+    .catch(() => null)
+    .then((local) => local ?? get("/models/index.json"))
+    .then((i) => i ?? {})
     .catch(() => ({}));
   return index;
 }

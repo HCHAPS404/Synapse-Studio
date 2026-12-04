@@ -1,0 +1,526 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1921 1402" class="pinout" data-board="nexys_a7_100t" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif">
+<style>
+.pinout text{font-size:11.5px;text-anchor:middle;font-weight:600}
+.pinout .title{font-size:26px;font-weight:700;text-anchor:start;fill:#e9ecef}
+.pinout .sub{font-size:14px;font-weight:400;text-anchor:start;fill:#9aa4ad}
+.pinout .lead{stroke:#6c757d;stroke-width:1.2;fill:none}
+.pinout .hit{fill:transparent;stroke:transparent;stroke-width:2.5}
+.pinout .pin{cursor:pointer}
+.pinout .pin:hover .hit,.pinout .pin:focus .hit{stroke:#ffffff}
+.pinout .pin.sel .hit{stroke:#56b4e9;fill:rgba(86,180,233,.35)}
+.pinout .pin.sel .lead{stroke:#56b4e9;stroke-width:2}
+.pinout .pin.dim{opacity:.22}
+.pinout .pin.conflict .hit{stroke:#ff4d4d;fill:rgba(255,77,77,.35)}
+.pinout .chip.assigned rect{stroke:#ffffff;stroke-width:2.5}
+.pinout .legend text{text-anchor:start;font-weight:400;fill:#c9d1d9;font-size:12px}
+.pinout .pin:focus{outline:none}
+</style>
+<rect width="1921" height="1402" fill="#0b0d10"/>
+<text class="title" x="32" y="46">Digilent Nexys A7-100T</text>
+<text class="sub" x="32" y="70">Artix-7 XC7A100T-1CSG324C · 121.92 × 109.22 mm</text>
+<text class="sub" x="32" y="90">Pmod: top row pins 1–6, bottom row 7–12. Below: LED (top) and switch (bottom) of each column.</text>
+<g transform="matrix(9 0 0 9 329.00 1166.98)"><image href="/models/nexys_a7_100t/board_top.webp" xlink:href="/models/nexys_a7_100t/board_top.webp" x="-10.00" y="-119.22" width="141.92" height="129.22" preserveAspectRatio="none"/></g>
+<path class="lead" d="M1323.5 1006.8 V1192.0"/>
+<path class="lead" d="M1323.5 1111.2 V1215.0"/>
+<path class="lead" d="M1264.1 1006.8 V1192.0"/>
+<path class="lead" d="M1264.1 1111.2 V1215.0"/>
+<path class="lead" d="M1204.8 1006.8 V1192.0"/>
+<path class="lead" d="M1204.8 1111.2 V1215.0"/>
+<path class="lead" d="M1145.4 1006.8 V1192.0"/>
+<path class="lead" d="M1145.4 1111.2 V1215.0"/>
+<path class="lead" d="M1086.1 1006.8 V1192.0"/>
+<path class="lead" d="M1086.1 1111.2 V1215.0"/>
+<path class="lead" d="M1026.8 1006.8 V1192.0"/>
+<path class="lead" d="M1026.8 1111.2 V1215.0"/>
+<path class="lead" d="M967.4 1006.8 V1192.0"/>
+<path class="lead" d="M967.4 1111.2 V1215.0"/>
+<path class="lead" d="M908.1 1006.8 V1192.0"/>
+<path class="lead" d="M908.1 1111.2 V1215.0"/>
+<path class="lead" d="M848.8 1006.8 V1192.0"/>
+<path class="lead" d="M848.8 1111.2 V1215.0"/>
+<path class="lead" d="M789.4 1006.8 V1192.0"/>
+<path class="lead" d="M789.4 1111.2 V1215.0"/>
+<path class="lead" d="M730.1 1006.8 V1192.0"/>
+<path class="lead" d="M730.1 1111.2 V1215.0"/>
+<path class="lead" d="M670.7 1006.8 V1192.0"/>
+<path class="lead" d="M670.7 1111.2 V1215.0"/>
+<path class="lead" d="M611.4 1006.8 V1192.0"/>
+<path class="lead" d="M611.4 1111.2 V1215.0"/>
+<path class="lead" d="M552.1 1006.8 V1192.0"/>
+<path class="lead" d="M552.1 1111.2 V1215.0"/>
+<path class="lead" d="M492.7 1006.8 V1192.0"/>
+<path class="lead" d="M492.7 1111.2 V1215.0"/>
+<path class="lead" d="M433.4 1006.8 V1192.0"/>
+<path class="lead" d="M433.4 1111.2 V1215.0"/>
+<g class="pin k-led" data-pin="LD0" tabindex="0"><title>LD0 — LED 0</title>
+<circle class="hit" cx="1323.5" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="1305.5" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="1323.5" y="1205.3" fill="#111111">H17</text></g></g>
+<g class="pin k-sw" data-pin="SW0" tabindex="0"><title>SW0 — Interruptor 0</title>
+<circle class="hit" cx="1323.5" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="1305.5" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="1323.5" y="1228.3" fill="#111111">J15</text></g></g>
+<g class="pin k-led" data-pin="LD1" tabindex="0"><title>LD1 — LED 1</title>
+<circle class="hit" cx="1264.1" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="1246.1" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="1264.1" y="1205.3" fill="#111111">K15</text></g></g>
+<g class="pin k-sw" data-pin="SW1" tabindex="0"><title>SW1 — Interruptor 1</title>
+<circle class="hit" cx="1264.1" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="1246.1" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="1264.1" y="1228.3" fill="#111111">L16</text></g></g>
+<g class="pin k-led" data-pin="LD2" tabindex="0"><title>LD2 — LED 2</title>
+<circle class="hit" cx="1204.8" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="1186.8" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="1204.8" y="1205.3" fill="#111111">J13</text></g></g>
+<g class="pin k-sw" data-pin="SW2" tabindex="0"><title>SW2 — Interruptor 2</title>
+<circle class="hit" cx="1204.8" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="1186.8" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="1204.8" y="1228.3" fill="#111111">M13</text></g></g>
+<g class="pin k-led" data-pin="LD3" tabindex="0"><title>LD3 — LED 3</title>
+<circle class="hit" cx="1145.4" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="1127.4" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="1145.4" y="1205.3" fill="#111111">N14</text></g></g>
+<g class="pin k-sw" data-pin="SW3" tabindex="0"><title>SW3 — Interruptor 3</title>
+<circle class="hit" cx="1145.4" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="1127.4" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="1145.4" y="1228.3" fill="#111111">R15</text></g></g>
+<g class="pin k-led" data-pin="LD4" tabindex="0"><title>LD4 — LED 4</title>
+<circle class="hit" cx="1086.1" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="1068.1" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="1086.1" y="1205.3" fill="#111111">R18</text></g></g>
+<g class="pin k-sw" data-pin="SW4" tabindex="0"><title>SW4 — Interruptor 4</title>
+<circle class="hit" cx="1086.1" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="1068.1" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="1086.1" y="1228.3" fill="#111111">R17</text></g></g>
+<g class="pin k-led" data-pin="LD5" tabindex="0"><title>LD5 — LED 5</title>
+<circle class="hit" cx="1026.8" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="1008.8" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="1026.8" y="1205.3" fill="#111111">V17</text></g></g>
+<g class="pin k-sw" data-pin="SW5" tabindex="0"><title>SW5 — Interruptor 5</title>
+<circle class="hit" cx="1026.8" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="1008.8" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="1026.8" y="1228.3" fill="#111111">T18</text></g></g>
+<g class="pin k-led" data-pin="LD6" tabindex="0"><title>LD6 — LED 6</title>
+<circle class="hit" cx="967.4" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="949.4" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="967.4" y="1205.3" fill="#111111">U17</text></g></g>
+<g class="pin k-sw" data-pin="SW6" tabindex="0"><title>SW6 — Interruptor 6</title>
+<circle class="hit" cx="967.4" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="949.4" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="967.4" y="1228.3" fill="#111111">U18</text></g></g>
+<g class="pin k-led" data-pin="LD7" tabindex="0"><title>LD7 — LED 7</title>
+<circle class="hit" cx="908.1" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="890.1" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="908.1" y="1205.3" fill="#111111">U16</text></g></g>
+<g class="pin k-sw" data-pin="SW7" tabindex="0"><title>SW7 — Interruptor 7</title>
+<circle class="hit" cx="908.1" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="890.1" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="908.1" y="1228.3" fill="#111111">R13</text></g></g>
+<g class="pin k-led" data-pin="LD8" tabindex="0"><title>LD8 — LED 8</title>
+<circle class="hit" cx="848.8" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="830.8" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="848.8" y="1205.3" fill="#111111">V16</text></g></g>
+<g class="pin k-sw" data-pin="SW8" tabindex="0"><title>SW8 — Interruptor 8</title>
+<circle class="hit" cx="848.8" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="833.8" y="1215.0" width="30" height="18" rx="4" fill="#56b4e9"/><text x="848.8" y="1228.3" fill="#111111">T8</text></g></g>
+<g class="pin k-led" data-pin="LD9" tabindex="0"><title>LD9 — LED 9</title>
+<circle class="hit" cx="789.4" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="771.4" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="789.4" y="1205.3" fill="#111111">T15</text></g></g>
+<g class="pin k-sw" data-pin="SW9" tabindex="0"><title>SW9 — Interruptor 9</title>
+<circle class="hit" cx="789.4" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="774.4" y="1215.0" width="30" height="18" rx="4" fill="#56b4e9"/><text x="789.4" y="1228.3" fill="#111111">U8</text></g></g>
+<g class="pin k-led" data-pin="LD10" tabindex="0"><title>LD10 — LED 10</title>
+<circle class="hit" cx="730.1" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="712.1" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="730.1" y="1205.3" fill="#111111">U14</text></g></g>
+<g class="pin k-sw" data-pin="SW10" tabindex="0"><title>SW10 — Interruptor 10</title>
+<circle class="hit" cx="730.1" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="712.1" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="730.1" y="1228.3" fill="#111111">R16</text></g></g>
+<g class="pin k-led" data-pin="LD11" tabindex="0"><title>LD11 — LED 11</title>
+<circle class="hit" cx="670.7" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="652.7" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="670.7" y="1205.3" fill="#111111">T16</text></g></g>
+<g class="pin k-sw" data-pin="SW11" tabindex="0"><title>SW11 — Interruptor 11</title>
+<circle class="hit" cx="670.7" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="652.7" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="670.7" y="1228.3" fill="#111111">T13</text></g></g>
+<g class="pin k-led" data-pin="LD12" tabindex="0"><title>LD12 — LED 12</title>
+<circle class="hit" cx="611.4" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="593.4" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="611.4" y="1205.3" fill="#111111">V15</text></g></g>
+<g class="pin k-sw" data-pin="SW12" tabindex="0"><title>SW12 — Interruptor 12</title>
+<circle class="hit" cx="611.4" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="596.4" y="1215.0" width="30" height="18" rx="4" fill="#56b4e9"/><text x="611.4" y="1228.3" fill="#111111">H6</text></g></g>
+<g class="pin k-led" data-pin="LD13" tabindex="0"><title>LD13 — LED 13</title>
+<circle class="hit" cx="552.1" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="534.1" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="552.1" y="1205.3" fill="#111111">V14</text></g></g>
+<g class="pin k-sw" data-pin="SW13" tabindex="0"><title>SW13 — Interruptor 13</title>
+<circle class="hit" cx="552.1" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="534.1" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="552.1" y="1228.3" fill="#111111">U12</text></g></g>
+<g class="pin k-led" data-pin="LD14" tabindex="0"><title>LD14 — LED 14</title>
+<circle class="hit" cx="492.7" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="474.7" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="492.7" y="1205.3" fill="#111111">V12</text></g></g>
+<g class="pin k-sw" data-pin="SW14" tabindex="0"><title>SW14 — Interruptor 14</title>
+<circle class="hit" cx="492.7" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="474.7" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="492.7" y="1228.3" fill="#111111">U11</text></g></g>
+<g class="pin k-led" data-pin="LD15" tabindex="0"><title>LD15 — LED 15</title>
+<circle class="hit" cx="433.4" cy="1006.8" r="9"/>
+<g class="chip c-led"><rect x="415.4" y="1192.0" width="36" height="18" rx="4" fill="#f0e442"/><text x="433.4" y="1205.3" fill="#111111">V11</text></g></g>
+<g class="pin k-sw" data-pin="SW15" tabindex="0"><title>SW15 — Interruptor 15</title>
+<circle class="hit" cx="433.4" cy="1111.2" r="9"/>
+<g class="chip c-sw"><rect x="415.4" y="1215.0" width="36" height="18" rx="4" fill="#56b4e9"/><text x="433.4" y="1228.3" fill="#111111">V10</text></g></g>
+<g class="pin k-btn" data-pin="BTNC" tabindex="0"><title>BTNC — BTNC</title>
+<circle class="hit" cx="1188.5" cy="789.0" r="9"/>
+<g class="chip c-btn"><rect x="1170.5" y="797.0" width="36" height="18" rx="4" fill="#cc79a7"/><text x="1188.5" y="810.3" fill="#111111">N17</text></g></g>
+<g class="pin k-btn" data-pin="BTNU" tabindex="0"><title>BTNU — BTNU</title>
+<circle class="hit" cx="1188.5" cy="706.2" r="9"/>
+<g class="chip c-btn"><rect x="1170.5" y="714.2" width="36" height="18" rx="4" fill="#cc79a7"/><text x="1188.5" y="727.5" fill="#111111">M18</text></g></g>
+<g class="pin k-btn" data-pin="BTNL" tabindex="0"><title>BTNL — BTNL</title>
+<circle class="hit" cx="1106.6" cy="789.0" r="9"/>
+<g class="chip c-btn"><rect x="1088.6" y="797.0" width="36" height="18" rx="4" fill="#cc79a7"/><text x="1106.6" y="810.3" fill="#111111">P17</text></g></g>
+<g class="pin k-btn" data-pin="BTNR" tabindex="0"><title>BTNR — BTNR</title>
+<circle class="hit" cx="1269.5" cy="789.0" r="9"/>
+<g class="chip c-btn"><rect x="1251.5" y="797.0" width="36" height="18" rx="4" fill="#cc79a7"/><text x="1269.5" y="810.3" fill="#111111">M17</text></g></g>
+<g class="pin k-btn" data-pin="BTND" tabindex="0"><title>BTND — BTND</title>
+<circle class="hit" cx="1188.5" cy="872.7" r="9"/>
+<g class="chip c-btn"><rect x="1170.5" y="880.7" width="36" height="18" rx="4" fill="#cc79a7"/><text x="1188.5" y="894.0" fill="#111111">P18</text></g></g>
+<g class="pin k-btn" data-pin="CPU_RESET" tabindex="0"><title>CPU RESET — CPU RESET (activo en bajo)</title>
+<circle class="hit" cx="1103.9" cy="556.8" r="9"/>
+<g class="chip c-btn"><rect x="1085.9" y="564.8" width="36" height="18" rx="4" fill="#cc79a7"/><text x="1103.9" y="578.1" fill="#111111">C12</text></g></g>
+<g class="pin k-fpga" data-pin="JD1" tabindex="0"><title>JD1 — JD pin 1</title>
+<path class="lead" d="M412.6 735.4 H295.0"/>
+<circle class="hit" cx="412.6" cy="735.4" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="726.4" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="739.7" fill="#111111">JD1</text></g>
+<g class="chip c-port"><rect x="225.0" y="726.4" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="739.7" fill="#111111">H4</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JD2" tabindex="0"><title>JD2 — JD pin 2</title>
+<path class="lead" d="M412.6 712.6 H295.0"/>
+<circle class="hit" cx="412.6" cy="712.6" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="703.6" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="716.9" fill="#111111">JD2</text></g>
+<g class="chip c-port"><rect x="225.0" y="703.6" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="716.9" fill="#111111">H1</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JD3" tabindex="0"><title>JD3 — JD pin 3</title>
+<path class="lead" d="M412.6 689.7 H295.0"/>
+<circle class="hit" cx="412.6" cy="689.7" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="680.7" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="694.0" fill="#111111">JD3</text></g>
+<g class="chip c-port"><rect x="225.0" y="680.7" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="694.0" fill="#111111">G1</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JD4" tabindex="0"><title>JD4 — JD pin 4</title>
+<path class="lead" d="M412.6 666.8 H295.0"/>
+<circle class="hit" cx="412.6" cy="666.8" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="657.8" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="671.1" fill="#111111">JD4</text></g>
+<g class="chip c-port"><rect x="225.0" y="657.8" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="671.1" fill="#111111">G3</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JD_GND_5" tabindex="0"><title>GND — GND, JD pin 5</title>
+<path class="lead" d="M412.6 644.0 H295.0"/>
+<circle class="hit" cx="412.6" cy="644.0" r="9"/>
+<g class="chip c-gnd"><rect x="259.0" y="635.0" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="277.0" y="648.3" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JD_3V3_6" tabindex="0"><title>3V3 — 3V3, JD pin 6</title>
+<path class="lead" d="M412.6 621.1 H295.0"/>
+<circle class="hit" cx="412.6" cy="621.1" r="9"/>
+<g class="chip c-power"><rect x="259.0" y="612.1" width="36" height="18" rx="4" fill="#d62728"/><text x="277.0" y="625.4" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JD7" tabindex="0"><title>JD7 — JD pin 7</title>
+<path class="lead" d="M389.8 735.4 H295.0"/>
+<circle class="hit" cx="389.8" cy="735.4" r="9"/>
+<g class="chip c-id"><rect x="171.0" y="726.4" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="189.0" y="739.7" fill="#111111">JD7</text></g>
+<g class="chip c-port"><rect x="137.0" y="726.4" width="30" height="18" rx="4" fill="#e69f00"/><text x="152.0" y="739.7" fill="#111111">H2</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JD8" tabindex="0"><title>JD8 — JD pin 8</title>
+<path class="lead" d="M389.8 712.6 H295.0"/>
+<circle class="hit" cx="389.8" cy="712.6" r="9"/>
+<g class="chip c-id"><rect x="171.0" y="703.6" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="189.0" y="716.9" fill="#111111">JD8</text></g>
+<g class="chip c-port"><rect x="137.0" y="703.6" width="30" height="18" rx="4" fill="#e69f00"/><text x="152.0" y="716.9" fill="#111111">G4</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JD9" tabindex="0"><title>JD9 — JD pin 9</title>
+<path class="lead" d="M389.8 689.7 H295.0"/>
+<circle class="hit" cx="389.8" cy="689.7" r="9"/>
+<g class="chip c-id"><rect x="171.0" y="680.7" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="189.0" y="694.0" fill="#111111">JD9</text></g>
+<g class="chip c-port"><rect x="137.0" y="680.7" width="30" height="18" rx="4" fill="#e69f00"/><text x="152.0" y="694.0" fill="#111111">G2</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JD10" tabindex="0"><title>JD10 — JD pin 10</title>
+<path class="lead" d="M389.8 666.8 H295.0"/>
+<circle class="hit" cx="389.8" cy="666.8" r="9"/>
+<g class="chip c-id"><rect x="164.0" y="657.8" width="43" height="18" rx="4" fill="#f2f2f2"/><text x="185.5" y="671.1" fill="#111111">JD10</text></g>
+<g class="chip c-port"><rect x="130.0" y="657.8" width="30" height="18" rx="4" fill="#e69f00"/><text x="145.0" y="671.1" fill="#111111">F3</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JD_GND_11" tabindex="0"><title>GND — GND, JD pin 11</title>
+<path class="lead" d="M389.8 644.0 H295.0"/>
+<circle class="hit" cx="389.8" cy="644.0" r="9"/>
+<g class="chip c-gnd"><rect x="171.0" y="635.0" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="189.0" y="648.3" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JD_3V3_12" tabindex="0"><title>3V3 — 3V3, JD pin 12</title>
+<path class="lead" d="M389.8 621.1 H295.0"/>
+<circle class="hit" cx="389.8" cy="621.1" r="9"/>
+<g class="chip c-power"><rect x="171.0" y="612.1" width="36" height="18" rx="4" fill="#d62728"/><text x="189.0" y="625.4" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC1" tabindex="0"><title>JC1 — JC pin 1</title>
+<path class="lead" d="M412.6 948.7 H295.0"/>
+<circle class="hit" cx="412.6" cy="948.7" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="939.7" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="953.0" fill="#111111">JC1</text></g>
+<g class="chip c-port"><rect x="225.0" y="939.7" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="953.0" fill="#111111">K1</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC2" tabindex="0"><title>JC2 — JC pin 2</title>
+<path class="lead" d="M412.6 925.9 H295.0"/>
+<circle class="hit" cx="412.6" cy="925.9" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="916.9" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="930.2" fill="#111111">JC2</text></g>
+<g class="chip c-port"><rect x="225.0" y="916.9" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="930.2" fill="#111111">F6</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC3" tabindex="0"><title>JC3 — JC pin 3</title>
+<path class="lead" d="M412.6 903.0 H295.0"/>
+<circle class="hit" cx="412.6" cy="903.0" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="894.0" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="907.3" fill="#111111">JC3</text></g>
+<g class="chip c-port"><rect x="225.0" y="894.0" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="907.3" fill="#111111">J2</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC4" tabindex="0"><title>JC4 — JC pin 4</title>
+<path class="lead" d="M412.6 880.1 H295.0"/>
+<circle class="hit" cx="412.6" cy="880.1" r="9"/>
+<g class="chip c-id"><rect x="259.0" y="871.1" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="277.0" y="884.4" fill="#111111">JC4</text></g>
+<g class="chip c-port"><rect x="225.0" y="871.1" width="30" height="18" rx="4" fill="#e69f00"/><text x="240.0" y="884.4" fill="#111111">G6</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JC_GND_5" tabindex="0"><title>GND — GND, JC pin 5</title>
+<path class="lead" d="M412.6 857.3 H295.0"/>
+<circle class="hit" cx="412.6" cy="857.3" r="9"/>
+<g class="chip c-gnd"><rect x="259.0" y="848.3" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="277.0" y="861.6" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JC_3V3_6" tabindex="0"><title>3V3 — 3V3, JC pin 6</title>
+<path class="lead" d="M412.6 834.4 H295.0"/>
+<circle class="hit" cx="412.6" cy="834.4" r="9"/>
+<g class="chip c-power"><rect x="259.0" y="825.4" width="36" height="18" rx="4" fill="#d62728"/><text x="277.0" y="838.7" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC7" tabindex="0"><title>JC7 — JC pin 7</title>
+<path class="lead" d="M389.8 948.7 H295.0"/>
+<circle class="hit" cx="389.8" cy="948.7" r="9"/>
+<g class="chip c-id"><rect x="171.0" y="939.7" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="189.0" y="953.0" fill="#111111">JC7</text></g>
+<g class="chip c-port"><rect x="137.0" y="939.7" width="30" height="18" rx="4" fill="#e69f00"/><text x="152.0" y="953.0" fill="#111111">E7</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC8" tabindex="0"><title>JC8 — JC pin 8</title>
+<path class="lead" d="M389.8 925.9 H295.0"/>
+<circle class="hit" cx="389.8" cy="925.9" r="9"/>
+<g class="chip c-id"><rect x="171.0" y="916.9" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="189.0" y="930.2" fill="#111111">JC8</text></g>
+<g class="chip c-port"><rect x="137.0" y="916.9" width="30" height="18" rx="4" fill="#e69f00"/><text x="152.0" y="930.2" fill="#111111">J3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC9" tabindex="0"><title>JC9 — JC pin 9</title>
+<path class="lead" d="M389.8 903.0 H295.0"/>
+<circle class="hit" cx="389.8" cy="903.0" r="9"/>
+<g class="chip c-id"><rect x="171.0" y="894.0" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="189.0" y="907.3" fill="#111111">JC9</text></g>
+<g class="chip c-port"><rect x="137.0" y="894.0" width="30" height="18" rx="4" fill="#e69f00"/><text x="152.0" y="907.3" fill="#111111">J4</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JC10" tabindex="0"><title>JC10 — JC pin 10</title>
+<path class="lead" d="M389.8 880.1 H295.0"/>
+<circle class="hit" cx="389.8" cy="880.1" r="9"/>
+<g class="chip c-id"><rect x="164.0" y="871.1" width="43" height="18" rx="4" fill="#f2f2f2"/><text x="185.5" y="884.4" fill="#111111">JC10</text></g>
+<g class="chip c-port"><rect x="130.0" y="871.1" width="30" height="18" rx="4" fill="#e69f00"/><text x="145.0" y="884.4" fill="#111111">E6</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JC_GND_11" tabindex="0"><title>GND — GND, JC pin 11</title>
+<path class="lead" d="M389.8 857.3 H295.0"/>
+<circle class="hit" cx="389.8" cy="857.3" r="9"/>
+<g class="chip c-gnd"><rect x="171.0" y="848.3" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="189.0" y="861.6" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JC_3V3_12" tabindex="0"><title>3V3 — 3V3, JC pin 12</title>
+<path class="lead" d="M389.8 834.4 H295.0"/>
+<circle class="hit" cx="389.8" cy="834.4" r="9"/>
+<g class="chip c-power"><rect x="171.0" y="825.4" width="36" height="18" rx="4" fill="#d62728"/><text x="189.0" y="838.7" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC1" tabindex="0"><title>JXADC1 — JXADC pin 1, AD3P</title>
+<path class="lead" d="M1342.7 411.4 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="411.4" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="402.4" width="58" height="18" rx="4" fill="#f2f2f2"/><text x="1489.3" y="415.7" fill="#111111">JXADC1</text></g>
+<g class="chip c-port"><rect x="1522.3" y="402.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="1540.3" y="415.7" fill="#111111">A13</text></g>
+<g class="chip c-adc"><rect x="1562.3" y="402.4" width="43" height="18" rx="4" fill="#cc79a7"/><text x="1583.8" y="415.7" fill="#111111">AD3P</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC2" tabindex="0"><title>JXADC2 — JXADC pin 2, AD10P</title>
+<path class="lead" d="M1342.7 434.3 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="434.3" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="425.3" width="58" height="18" rx="4" fill="#f2f2f2"/><text x="1489.3" y="438.6" fill="#111111">JXADC2</text></g>
+<g class="chip c-port"><rect x="1522.3" y="425.3" width="36" height="18" rx="4" fill="#e69f00"/><text x="1540.3" y="438.6" fill="#111111">A15</text></g>
+<g class="chip c-adc"><rect x="1562.3" y="425.3" width="51" height="18" rx="4" fill="#cc79a7"/><text x="1587.8" y="438.6" fill="#111111">AD10P</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC3" tabindex="0"><title>JXADC3 — JXADC pin 3, AD2P</title>
+<path class="lead" d="M1342.7 457.1 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="457.1" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="448.1" width="58" height="18" rx="4" fill="#f2f2f2"/><text x="1489.3" y="461.4" fill="#111111">JXADC3</text></g>
+<g class="chip c-port"><rect x="1522.3" y="448.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="1540.3" y="461.4" fill="#111111">B16</text></g>
+<g class="chip c-adc"><rect x="1562.3" y="448.1" width="43" height="18" rx="4" fill="#cc79a7"/><text x="1583.8" y="461.4" fill="#111111">AD2P</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC4" tabindex="0"><title>JXADC4 — JXADC pin 4, AD11P</title>
+<path class="lead" d="M1342.7 480.0 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="480.0" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="471.0" width="58" height="18" rx="4" fill="#f2f2f2"/><text x="1489.3" y="484.3" fill="#111111">JXADC4</text></g>
+<g class="chip c-port"><rect x="1522.3" y="471.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="1540.3" y="484.3" fill="#111111">B18</text></g>
+<g class="chip c-adc"><rect x="1562.3" y="471.0" width="51" height="18" rx="4" fill="#cc79a7"/><text x="1587.8" y="484.3" fill="#111111">AD11P</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JXADC_GND_5" tabindex="0"><title>GND — GND, JXADC pin 5</title>
+<path class="lead" d="M1342.7 502.9 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="502.9" r="9"/>
+<g class="chip c-gnd"><rect x="1460.3" y="493.9" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="1478.3" y="507.2" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JXADC_3V3_6" tabindex="0"><title>3V3 — 3V3, JXADC pin 6</title>
+<path class="lead" d="M1342.7 525.7 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="525.7" r="9"/>
+<g class="chip c-power"><rect x="1460.3" y="516.7" width="36" height="18" rx="4" fill="#d62728"/><text x="1478.3" y="530.0" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC7" tabindex="0"><title>JXADC7 — JXADC pin 7, AD3N</title>
+<path class="lead" d="M1365.5 411.4 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="411.4" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="402.4" width="58" height="18" rx="4" fill="#f2f2f2"/><text x="1660.3" y="415.7" fill="#111111">JXADC7</text></g>
+<g class="chip c-port"><rect x="1693.3" y="402.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="1711.3" y="415.7" fill="#111111">A14</text></g>
+<g class="chip c-adc"><rect x="1733.3" y="402.4" width="43" height="18" rx="4" fill="#cc79a7"/><text x="1754.8" y="415.7" fill="#111111">AD3N</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC8" tabindex="0"><title>JXADC8 — JXADC pin 8, AD10N</title>
+<path class="lead" d="M1365.5 434.3 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="434.3" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="425.3" width="58" height="18" rx="4" fill="#f2f2f2"/><text x="1660.3" y="438.6" fill="#111111">JXADC8</text></g>
+<g class="chip c-port"><rect x="1693.3" y="425.3" width="36" height="18" rx="4" fill="#e69f00"/><text x="1711.3" y="438.6" fill="#111111">A16</text></g>
+<g class="chip c-adc"><rect x="1733.3" y="425.3" width="51" height="18" rx="4" fill="#cc79a7"/><text x="1758.8" y="438.6" fill="#111111">AD10N</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC9" tabindex="0"><title>JXADC9 — JXADC pin 9, AD2N</title>
+<path class="lead" d="M1365.5 457.1 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="457.1" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="448.1" width="58" height="18" rx="4" fill="#f2f2f2"/><text x="1660.3" y="461.4" fill="#111111">JXADC9</text></g>
+<g class="chip c-port"><rect x="1693.3" y="448.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="1711.3" y="461.4" fill="#111111">B17</text></g>
+<g class="chip c-adc"><rect x="1733.3" y="448.1" width="43" height="18" rx="4" fill="#cc79a7"/><text x="1754.8" y="461.4" fill="#111111">AD2N</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JXADC10" tabindex="0"><title>JXADC10 — JXADC pin 10, AD11N</title>
+<path class="lead" d="M1365.5 480.0 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="480.0" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="471.0" width="65" height="18" rx="4" fill="#f2f2f2"/><text x="1663.8" y="484.3" fill="#111111">JXADC10</text></g>
+<g class="chip c-port"><rect x="1700.3" y="471.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="1718.3" y="484.3" fill="#111111">A18</text></g>
+<g class="chip c-adc"><rect x="1740.3" y="471.0" width="51" height="18" rx="4" fill="#cc79a7"/><text x="1765.8" y="484.3" fill="#111111">AD11N</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JXADC_GND_11" tabindex="0"><title>GND — GND, JXADC pin 11</title>
+<path class="lead" d="M1365.5 502.9 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="502.9" r="9"/>
+<g class="chip c-gnd"><rect x="1631.3" y="493.9" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="1649.3" y="507.2" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JXADC_3V3_12" tabindex="0"><title>3V3 — 3V3, JXADC pin 12</title>
+<path class="lead" d="M1365.5 525.7 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="525.7" r="9"/>
+<g class="chip c-power"><rect x="1631.3" y="516.7" width="36" height="18" rx="4" fill="#d62728"/><text x="1649.3" y="530.0" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA1" tabindex="0"><title>JA1 — JA pin 1</title>
+<path class="lead" d="M1342.7 621.1 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="621.1" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="612.1" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="625.4" fill="#111111">JA1</text></g>
+<g class="chip c-port"><rect x="1500.3" y="612.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="625.4" fill="#111111">C17</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA2" tabindex="0"><title>JA2 — JA pin 2</title>
+<path class="lead" d="M1342.7 644.0 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="644.0" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="635.0" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="648.3" fill="#111111">JA2</text></g>
+<g class="chip c-port"><rect x="1500.3" y="635.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="648.3" fill="#111111">D18</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA3" tabindex="0"><title>JA3 — JA pin 3</title>
+<path class="lead" d="M1342.7 666.8 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="666.8" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="657.8" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="671.1" fill="#111111">JA3</text></g>
+<g class="chip c-port"><rect x="1500.3" y="657.8" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="671.1" fill="#111111">E18</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA4" tabindex="0"><title>JA4 — JA pin 4</title>
+<path class="lead" d="M1342.7 689.7 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="689.7" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="680.7" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="694.0" fill="#111111">JA4</text></g>
+<g class="chip c-port"><rect x="1500.3" y="680.7" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="694.0" fill="#111111">G17</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JA_GND_5" tabindex="0"><title>GND — GND, JA pin 5</title>
+<path class="lead" d="M1342.7 712.6 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="712.6" r="9"/>
+<g class="chip c-gnd"><rect x="1460.3" y="703.6" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="1478.3" y="716.9" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JA_3V3_6" tabindex="0"><title>3V3 — 3V3, JA pin 6</title>
+<path class="lead" d="M1342.7 735.4 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="735.4" r="9"/>
+<g class="chip c-power"><rect x="1460.3" y="726.4" width="36" height="18" rx="4" fill="#d62728"/><text x="1478.3" y="739.7" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA7" tabindex="0"><title>JA7 — JA pin 7</title>
+<path class="lead" d="M1365.5 621.1 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="621.1" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="612.1" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1649.3" y="625.4" fill="#111111">JA7</text></g>
+<g class="chip c-port"><rect x="1671.3" y="612.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="1689.3" y="625.4" fill="#111111">D17</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA8" tabindex="0"><title>JA8 — JA pin 8</title>
+<path class="lead" d="M1365.5 644.0 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="644.0" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="635.0" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1649.3" y="648.3" fill="#111111">JA8</text></g>
+<g class="chip c-port"><rect x="1671.3" y="635.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="1689.3" y="648.3" fill="#111111">E17</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA9" tabindex="0"><title>JA9 — JA pin 9</title>
+<path class="lead" d="M1365.5 666.8 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="666.8" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="657.8" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1649.3" y="671.1" fill="#111111">JA9</text></g>
+<g class="chip c-port"><rect x="1671.3" y="657.8" width="36" height="18" rx="4" fill="#e69f00"/><text x="1689.3" y="671.1" fill="#111111">F18</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JA10" tabindex="0"><title>JA10 — JA pin 10</title>
+<path class="lead" d="M1365.5 689.7 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="689.7" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="680.7" width="43" height="18" rx="4" fill="#f2f2f2"/><text x="1652.8" y="694.0" fill="#111111">JA10</text></g>
+<g class="chip c-port"><rect x="1678.3" y="680.7" width="36" height="18" rx="4" fill="#e69f00"/><text x="1696.3" y="694.0" fill="#111111">G18</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JA_GND_11" tabindex="0"><title>GND — GND, JA pin 11</title>
+<path class="lead" d="M1365.5 712.6 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="712.6" r="9"/>
+<g class="chip c-gnd"><rect x="1631.3" y="703.6" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="1649.3" y="716.9" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JA_3V3_12" tabindex="0"><title>3V3 — 3V3, JA pin 12</title>
+<path class="lead" d="M1365.5 735.4 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="735.4" r="9"/>
+<g class="chip c-power"><rect x="1631.3" y="726.4" width="36" height="18" rx="4" fill="#d62728"/><text x="1649.3" y="739.7" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB1" tabindex="0"><title>JB1 — JB pin 1</title>
+<path class="lead" d="M1342.7 834.4 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="834.4" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="825.4" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="838.7" fill="#111111">JB1</text></g>
+<g class="chip c-port"><rect x="1500.3" y="825.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="838.7" fill="#111111">D14</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB2" tabindex="0"><title>JB2 — JB pin 2</title>
+<path class="lead" d="M1342.7 857.3 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="857.3" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="848.3" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="861.6" fill="#111111">JB2</text></g>
+<g class="chip c-port"><rect x="1500.3" y="848.3" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="861.6" fill="#111111">F16</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB3" tabindex="0"><title>JB3 — JB pin 3</title>
+<path class="lead" d="M1342.7 880.1 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="880.1" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="871.1" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="884.4" fill="#111111">JB3</text></g>
+<g class="chip c-port"><rect x="1500.3" y="871.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="884.4" fill="#111111">G16</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB4" tabindex="0"><title>JB4 — JB pin 4</title>
+<path class="lead" d="M1342.7 903.0 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="903.0" r="9"/>
+<g class="chip c-id"><rect x="1460.3" y="894.0" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1478.3" y="907.3" fill="#111111">JB4</text></g>
+<g class="chip c-port"><rect x="1500.3" y="894.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="1518.3" y="907.3" fill="#111111">H14</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JB_GND_5" tabindex="0"><title>GND — GND, JB pin 5</title>
+<path class="lead" d="M1342.7 925.9 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="925.9" r="9"/>
+<g class="chip c-gnd"><rect x="1460.3" y="916.9" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="1478.3" y="930.2" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JB_3V3_6" tabindex="0"><title>3V3 — 3V3, JB pin 6</title>
+<path class="lead" d="M1342.7 948.7 H1460.3"/>
+<circle class="hit" cx="1342.7" cy="948.7" r="9"/>
+<g class="chip c-power"><rect x="1460.3" y="939.7" width="36" height="18" rx="4" fill="#d62728"/><text x="1478.3" y="953.0" fill="#ffffff">3V3</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB7" tabindex="0"><title>JB7 — JB pin 7</title>
+<path class="lead" d="M1365.5 834.4 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="834.4" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="825.4" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1649.3" y="838.7" fill="#111111">JB7</text></g>
+<g class="chip c-port"><rect x="1671.3" y="825.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="1689.3" y="838.7" fill="#111111">E16</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB8" tabindex="0"><title>JB8 — JB pin 8</title>
+<path class="lead" d="M1365.5 857.3 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="857.3" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="848.3" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1649.3" y="861.6" fill="#111111">JB8</text></g>
+<g class="chip c-port"><rect x="1671.3" y="848.3" width="36" height="18" rx="4" fill="#e69f00"/><text x="1689.3" y="861.6" fill="#111111">F13</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB9" tabindex="0"><title>JB9 — JB pin 9</title>
+<path class="lead" d="M1365.5 880.1 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="880.1" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="871.1" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="1649.3" y="884.4" fill="#111111">JB9</text></g>
+<g class="chip c-port"><rect x="1671.3" y="871.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="1689.3" y="884.4" fill="#111111">G13</text></g>
+</g>
+<g class="pin k-fpga" data-pin="JB10" tabindex="0"><title>JB10 — JB pin 10</title>
+<path class="lead" d="M1365.5 903.0 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="903.0" r="9"/>
+<g class="chip c-id"><rect x="1631.3" y="894.0" width="43" height="18" rx="4" fill="#f2f2f2"/><text x="1652.8" y="907.3" fill="#111111">JB10</text></g>
+<g class="chip c-port"><rect x="1678.3" y="894.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="1696.3" y="907.3" fill="#111111">H16</text></g>
+</g>
+<g class="pin k-gnd" data-pin="JB_GND_11" tabindex="0"><title>GND — GND, JB pin 11</title>
+<path class="lead" d="M1365.5 925.9 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="925.9" r="9"/>
+<g class="chip c-gnd"><rect x="1631.3" y="916.9" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="1649.3" y="930.2" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="JB_3V3_12" tabindex="0"><title>3V3 — 3V3, JB pin 12</title>
+<path class="lead" d="M1365.5 948.7 H1460.3"/>
+<circle class="hit" cx="1365.5" cy="948.7" r="9"/>
+<g class="chip c-power"><rect x="1631.3" y="939.7" width="36" height="18" rx="4" fill="#d62728"/><text x="1649.3" y="953.0" fill="#ffffff">3V3</text></g>
+</g>
+<g class="legend">
+<rect x="32" y="1276" width="22" height="14" rx="3" fill="#f2f2f2"/><text x="62" y="1288">Board signal</text>
+<rect x="268" y="1276" width="22" height="14" rx="3" fill="#e69f00"/><text x="298" y="1288">FPGA pin (ball)</text>
+<rect x="504" y="1276" width="22" height="14" rx="3" fill="#cc79a7"/><text x="534" y="1288">Analog input (ADC)</text>
+<rect x="740" y="1276" width="22" height="14" rx="3" fill="#f0e442"/><text x="770" y="1288">User LED</text>
+<rect x="976" y="1276" width="22" height="14" rx="3" fill="#56b4e9"/><text x="1006" y="1288">Switch</text>
+<rect x="32" y="1302" width="22" height="14" rx="3" fill="#cc79a7"/><text x="62" y="1314">Button</text>
+<rect x="268" y="1302" width="22" height="14" rx="3" fill="#d62728"/><text x="298" y="1314">Power</text>
+<rect x="504" y="1302" width="22" height="14" rx="3" fill="#111111" stroke="#55595f"/><text x="534" y="1314">GND</text>
+</g></svg>

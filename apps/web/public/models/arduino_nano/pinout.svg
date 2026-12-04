@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 839 790" class="pinout" data-board="arduino_nano" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif">
+<style>
+.pinout text{font-size:11.5px;text-anchor:middle;font-weight:600}
+.pinout .title{font-size:26px;font-weight:700;text-anchor:start;fill:#e9ecef}
+.pinout .sub{font-size:14px;font-weight:400;text-anchor:start;fill:#9aa4ad}
+.pinout .lead{stroke:#6c757d;stroke-width:1.2;fill:none}
+.pinout .hit{fill:transparent;stroke:transparent;stroke-width:2.5}
+.pinout .pin{cursor:pointer}
+.pinout .pin:hover .hit,.pinout .pin:focus .hit{stroke:#ffffff}
+.pinout .pin.sel .hit{stroke:#56b4e9;fill:rgba(86,180,233,.35)}
+.pinout .pin.sel .lead{stroke:#56b4e9;stroke-width:2}
+.pinout .pin.dim{opacity:.22}
+.pinout .pin.conflict .hit{stroke:#ff4d4d;fill:rgba(255,77,77,.35)}
+.pinout .chip.assigned rect{stroke:#ffffff;stroke-width:2.5}
+.pinout .legend text{text-anchor:start;font-weight:400;fill:#c9d1d9;font-size:12px}
+.pinout .pin:focus{outline:none}
+</style>
+<rect width="839" height="790" fill="#0b0d10"/>
+<text class="title" x="32" y="46">Arduino Nano</text>
+<text class="sub" x="32" y="70">ATmega328P · USB-C (compatible) · 18 × 43.2 mm</text>
+<g transform="matrix(9 0 0 9 321.00 572.80)"><image href="/models/arduino_nano/board_top.webp" xlink:href="/models/arduino_nano/board_top.webp" x="-10.00" y="-53.20" width="38.00" height="63.20" preserveAspectRatio="none"/></g>
+<g class="pin k-gpio" data-pin="D13" tabindex="0"><title>D13 — SCK, LED L, PCINT5</title>
+<path class="lead" d="M333.4 218.4 H287.0"/>
+<circle class="hit" cx="333.4" cy="218.4" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="251.0" y="209.4" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="269.0" y="222.7" fill="#111111">D13</text></g>
+<g class="chip c-port"><rect x="211.0" y="209.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="229.0" y="222.7" fill="#111111">PB5</text></g>
+<g class="chip c-spi" data-fn="spi.sck"><rect x="171.0" y="209.4" width="36" height="18" rx="4" fill="#0072b2"/><text x="189.0" y="222.7" fill="#ffffff">SCK</text></g>
+</g>
+<g class="pin k-power" data-pin="3V3" tabindex="0"><title>3V3 — +3V3</title>
+<path class="lead" d="M333.4 241.2 H287.0"/>
+<circle class="hit" cx="333.4" cy="241.2" r="9"/>
+<g class="chip c-power"><rect x="244.0" y="232.2" width="43" height="18" rx="4" fill="#d62728"/><text x="265.5" y="245.5" fill="#ffffff">+3V3</text></g>
+<g class="chip c-other"><rect x="197.0" y="232.2" width="43" height="18" rx="4" fill="#9aa0a6"/><text x="218.5" y="245.5" fill="#111111">3.3V</text></g>
+</g>
+<g class="pin k-analog_ref" data-pin="AREF" tabindex="0"><title>AREF — AREF</title>
+<path class="lead" d="M333.4 264.1 H287.0"/>
+<circle class="hit" cx="333.4" cy="264.1" r="9"/>
+<g class="chip c-control"><rect x="244.0" y="255.1" width="43" height="18" rx="4" fill="#8c6d31"/><text x="265.5" y="268.4" fill="#ffffff">AREF</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A0" tabindex="0"><title>A0 — ADC0, PCINT8</title>
+<path class="lead" d="M333.4 287.0 H287.0"/>
+<circle class="hit" cx="333.4" cy="287.0" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="278.0" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="291.3" fill="#111111">A0</text></g>
+<g class="chip c-port"><rect x="217.0" y="278.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="235.0" y="291.3" fill="#111111">PC0</text></g>
+<g class="chip c-adc" data-fn="adc:0"><rect x="170.0" y="278.0" width="43" height="18" rx="4" fill="#cc79a7"/><text x="191.5" y="291.3" fill="#111111">ADC0</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A1" tabindex="0"><title>A1 — ADC1, PCINT9</title>
+<path class="lead" d="M333.4 309.8 H287.0"/>
+<circle class="hit" cx="333.4" cy="309.8" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="300.8" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="314.1" fill="#111111">A1</text></g>
+<g class="chip c-port"><rect x="217.0" y="300.8" width="36" height="18" rx="4" fill="#e69f00"/><text x="235.0" y="314.1" fill="#111111">PC1</text></g>
+<g class="chip c-adc" data-fn="adc:1"><rect x="170.0" y="300.8" width="43" height="18" rx="4" fill="#cc79a7"/><text x="191.5" y="314.1" fill="#111111">ADC1</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A2" tabindex="0"><title>A2 — ADC2, PCINT10</title>
+<path class="lead" d="M333.4 332.7 H287.0"/>
+<circle class="hit" cx="333.4" cy="332.7" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="323.7" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="337.0" fill="#111111">A2</text></g>
+<g class="chip c-port"><rect x="217.0" y="323.7" width="36" height="18" rx="4" fill="#e69f00"/><text x="235.0" y="337.0" fill="#111111">PC2</text></g>
+<g class="chip c-adc" data-fn="adc:2"><rect x="170.0" y="323.7" width="43" height="18" rx="4" fill="#cc79a7"/><text x="191.5" y="337.0" fill="#111111">ADC2</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A3" tabindex="0"><title>A3 — ADC3, PCINT11</title>
+<path class="lead" d="M333.4 355.5 H287.0"/>
+<circle class="hit" cx="333.4" cy="355.5" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="346.5" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="359.8" fill="#111111">A3</text></g>
+<g class="chip c-port"><rect x="217.0" y="346.5" width="36" height="18" rx="4" fill="#e69f00"/><text x="235.0" y="359.8" fill="#111111">PC3</text></g>
+<g class="chip c-adc" data-fn="adc:3"><rect x="170.0" y="346.5" width="43" height="18" rx="4" fill="#cc79a7"/><text x="191.5" y="359.8" fill="#111111">ADC3</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A4" tabindex="0"><title>A4 — ADC4, SDA, PCINT12</title>
+<path class="lead" d="M333.4 378.4 H287.0"/>
+<circle class="hit" cx="333.4" cy="378.4" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="369.4" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="382.7" fill="#111111">A4</text></g>
+<g class="chip c-port"><rect x="217.0" y="369.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="235.0" y="382.7" fill="#111111">PC4</text></g>
+<g class="chip c-adc" data-fn="adc:4"><rect x="170.0" y="369.4" width="43" height="18" rx="4" fill="#cc79a7"/><text x="191.5" y="382.7" fill="#111111">ADC4</text></g>
+<g class="chip c-i2c" data-fn="i2c.sda"><rect x="130.0" y="369.4" width="36" height="18" rx="4" fill="#56b4e9"/><text x="148.0" y="382.7" fill="#111111">SDA</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A5" tabindex="0"><title>A5 — ADC5, SCL, PCINT13</title>
+<path class="lead" d="M333.4 401.3 H287.0"/>
+<circle class="hit" cx="333.4" cy="401.3" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="392.3" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="405.6" fill="#111111">A5</text></g>
+<g class="chip c-port"><rect x="217.0" y="392.3" width="36" height="18" rx="4" fill="#e69f00"/><text x="235.0" y="405.6" fill="#111111">PC5</text></g>
+<g class="chip c-adc" data-fn="adc:5"><rect x="170.0" y="392.3" width="43" height="18" rx="4" fill="#cc79a7"/><text x="191.5" y="405.6" fill="#111111">ADC5</text></g>
+<g class="chip c-i2c" data-fn="i2c.scl"><rect x="130.0" y="392.3" width="36" height="18" rx="4" fill="#56b4e9"/><text x="148.0" y="405.6" fill="#111111">SCL</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A6" tabindex="0"><title>A6 — ADC6, analog only</title>
+<path class="lead" d="M333.4 424.1 H287.0"/>
+<circle class="hit" cx="333.4" cy="424.1" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="415.1" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="428.4" fill="#111111">A6</text></g>
+<g class="chip c-port"><rect x="210.0" y="415.1" width="43" height="18" rx="4" fill="#e69f00"/><text x="231.5" y="428.4" fill="#111111">ADC6</text></g>
+<g class="chip c-adc" data-fn="adc:6"><rect x="163.0" y="415.1" width="43" height="18" rx="4" fill="#cc79a7"/><text x="184.5" y="428.4" fill="#111111">ADC6</text></g>
+</g>
+<g class="pin k-gpio" data-pin="A7" tabindex="0"><title>A7 — ADC7, analog only</title>
+<path class="lead" d="M333.4 447.0 H287.0"/>
+<circle class="hit" cx="333.4" cy="447.0" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="257.0" y="438.0" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="272.0" y="451.3" fill="#111111">A7</text></g>
+<g class="chip c-port"><rect x="210.0" y="438.0" width="43" height="18" rx="4" fill="#e69f00"/><text x="231.5" y="451.3" fill="#111111">ADC7</text></g>
+<g class="chip c-adc" data-fn="adc:7"><rect x="163.0" y="438.0" width="43" height="18" rx="4" fill="#cc79a7"/><text x="184.5" y="451.3" fill="#111111">ADC7</text></g>
+</g>
+<g class="pin k-power" data-pin="5V" tabindex="0"><title>5V — +5V</title>
+<path class="lead" d="M333.4 469.8 H287.0"/>
+<circle class="hit" cx="333.4" cy="469.8" r="9"/>
+<g class="chip c-power"><rect x="251.0" y="460.8" width="36" height="18" rx="4" fill="#d62728"/><text x="269.0" y="474.1" fill="#ffffff">+5V</text></g>
+</g>
+<g class="pin k-control" data-pin="RESET_1" tabindex="0"><title>RESET_1 — RESET, PCINT14</title>
+<path class="lead" d="M333.4 492.7 H287.0"/>
+<circle class="hit" cx="333.4" cy="492.7" r="9"/>
+<g class="chip c-control"><rect x="236.0" y="483.7" width="51" height="18" rx="4" fill="#8c6d31"/><text x="261.5" y="497.0" fill="#ffffff">RESET</text></g>
+<g class="chip c-port"><rect x="196.0" y="483.7" width="36" height="18" rx="4" fill="#e69f00"/><text x="214.0" y="497.0" fill="#111111">PC6</text></g>
+</g>
+<g class="pin k-gnd" data-pin="GND_1" tabindex="0"><title>GND — GND</title>
+<path class="lead" d="M333.4 515.6 H287.0"/>
+<circle class="hit" cx="333.4" cy="515.6" r="9"/>
+<g class="chip c-gnd"><rect x="251.0" y="506.6" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="269.0" y="519.9" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-power" data-pin="VIN" tabindex="0"><title>VIN — VIN</title>
+<path class="lead" d="M333.4 538.4 H287.0"/>
+<circle class="hit" cx="333.4" cy="538.4" r="9"/>
+<g class="chip c-power"><rect x="251.0" y="529.4" width="36" height="18" rx="4" fill="#d62728"/><text x="269.0" y="542.7" fill="#ffffff">VIN</text></g>
+<g class="chip c-other"><rect x="196.0" y="529.4" width="51" height="18" rx="4" fill="#9aa0a6"/><text x="221.5" y="542.7" fill="#111111">7-12V</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D12" tabindex="0"><title>D12 — MISO, PCINT4</title>
+<path class="lead" d="M470.6 218.4 H517.0"/>
+<circle class="hit" cx="470.6" cy="218.4" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="209.4" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="535.0" y="222.7" fill="#111111">D12</text></g>
+<g class="chip c-port"><rect x="557.0" y="209.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="575.0" y="222.7" fill="#111111">PB4</text></g>
+<g class="chip c-spi" data-fn="spi.miso"><rect x="597.0" y="209.4" width="43" height="18" rx="4" fill="#0072b2"/><text x="618.5" y="222.7" fill="#ffffff">MISO</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D11" tabindex="0"><title>D11 — OC2A, MOSI, PCINT3</title>
+<path class="lead" d="M470.6 241.2 H517.0"/>
+<circle class="hit" cx="470.6" cy="241.2" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="232.2" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="535.0" y="245.5" fill="#111111">D11</text></g>
+<g class="chip c-port"><rect x="557.0" y="232.2" width="36" height="18" rx="4" fill="#e69f00"/><text x="575.0" y="245.5" fill="#111111">PB3</text></g>
+<g class="chip c-pwm" data-fn="pwm:timer2.a"><rect x="597.0" y="232.2" width="65" height="18" rx="4" fill="#d55e00"/><text x="629.5" y="245.5" fill="#ffffff">PWM T2A</text></g>
+<g class="chip c-spi" data-fn="spi.mosi"><rect x="666.0" y="232.2" width="43" height="18" rx="4" fill="#0072b2"/><text x="687.5" y="245.5" fill="#ffffff">MOSI</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D10" tabindex="0"><title>D10 — OC1B, SS, PCINT2</title>
+<path class="lead" d="M470.6 264.1 H517.0"/>
+<circle class="hit" cx="470.6" cy="264.1" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="255.1" width="36" height="18" rx="4" fill="#f2f2f2"/><text x="535.0" y="268.4" fill="#111111">D10</text></g>
+<g class="chip c-port"><rect x="557.0" y="255.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="575.0" y="268.4" fill="#111111">PB2</text></g>
+<g class="chip c-pwm" data-fn="pwm:timer1.b"><rect x="597.0" y="255.1" width="65" height="18" rx="4" fill="#d55e00"/><text x="629.5" y="268.4" fill="#ffffff">PWM T1B</text></g>
+<g class="chip c-spi" data-fn="spi.ss"><rect x="666.0" y="255.1" width="30" height="18" rx="4" fill="#0072b2"/><text x="681.0" y="268.4" fill="#ffffff">SS</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D9" tabindex="0"><title>D9 — OC1A, PCINT1</title>
+<path class="lead" d="M470.6 287.0 H517.0"/>
+<circle class="hit" cx="470.6" cy="287.0" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="278.0" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="291.3" fill="#111111">D9</text></g>
+<g class="chip c-port"><rect x="551.0" y="278.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="291.3" fill="#111111">PB1</text></g>
+<g class="chip c-pwm" data-fn="pwm:timer1.a"><rect x="591.0" y="278.0" width="65" height="18" rx="4" fill="#d55e00"/><text x="623.5" y="291.3" fill="#ffffff">PWM T1A</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D8" tabindex="0"><title>D8 — ICP1, CLKO, PCINT0</title>
+<path class="lead" d="M470.6 309.8 H517.0"/>
+<circle class="hit" cx="470.6" cy="309.8" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="300.8" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="314.1" fill="#111111">D8</text></g>
+<g class="chip c-port"><rect x="551.0" y="300.8" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="314.1" fill="#111111">PB0</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D7" tabindex="0"><title>D7 — AIN1, PCINT23</title>
+<path class="lead" d="M470.6 332.7 H517.0"/>
+<circle class="hit" cx="470.6" cy="332.7" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="323.7" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="337.0" fill="#111111">D7</text></g>
+<g class="chip c-port"><rect x="551.0" y="323.7" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="337.0" fill="#111111">PD7</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D6" tabindex="0"><title>D6 — OC0A, AIN0, PCINT22</title>
+<path class="lead" d="M470.6 355.5 H517.0"/>
+<circle class="hit" cx="470.6" cy="355.5" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="346.5" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="359.8" fill="#111111">D6</text></g>
+<g class="chip c-port"><rect x="551.0" y="346.5" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="359.8" fill="#111111">PD6</text></g>
+<g class="chip c-pwm" data-fn="pwm:timer0.a"><rect x="591.0" y="346.5" width="65" height="18" rx="4" fill="#d55e00"/><text x="623.5" y="359.8" fill="#ffffff">PWM T0A</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D5" tabindex="0"><title>D5 — OC0B, T1, PCINT21</title>
+<path class="lead" d="M470.6 378.4 H517.0"/>
+<circle class="hit" cx="470.6" cy="378.4" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="369.4" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="382.7" fill="#111111">D5</text></g>
+<g class="chip c-port"><rect x="551.0" y="369.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="382.7" fill="#111111">PD5</text></g>
+<g class="chip c-pwm" data-fn="pwm:timer0.b"><rect x="591.0" y="369.4" width="65" height="18" rx="4" fill="#d55e00"/><text x="623.5" y="382.7" fill="#ffffff">PWM T0B</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D4" tabindex="0"><title>D4 — T0, XCK, PCINT20</title>
+<path class="lead" d="M470.6 401.3 H517.0"/>
+<circle class="hit" cx="470.6" cy="401.3" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="392.3" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="405.6" fill="#111111">D4</text></g>
+<g class="chip c-port"><rect x="551.0" y="392.3" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="405.6" fill="#111111">PD4</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D3" tabindex="0"><title>D3 — INT1, OC2B, PCINT19</title>
+<path class="lead" d="M470.6 424.1 H517.0"/>
+<circle class="hit" cx="470.6" cy="424.1" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="415.1" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="428.4" fill="#111111">D3</text></g>
+<g class="chip c-port"><rect x="551.0" y="415.1" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="428.4" fill="#111111">PD3</text></g>
+<g class="chip c-int" data-fn="int:1"><rect x="591.0" y="415.1" width="43" height="18" rx="4" fill="#7f6bd9"/><text x="612.5" y="428.4" fill="#ffffff">INT1</text></g>
+<g class="chip c-pwm" data-fn="pwm:timer2.b"><rect x="638.0" y="415.1" width="65" height="18" rx="4" fill="#d55e00"/><text x="670.5" y="428.4" fill="#ffffff">PWM T2B</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D2" tabindex="0"><title>D2 — INT0, PCINT18</title>
+<path class="lead" d="M470.6 447.0 H517.0"/>
+<circle class="hit" cx="470.6" cy="447.0" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="438.0" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="451.3" fill="#111111">D2</text></g>
+<g class="chip c-port"><rect x="551.0" y="438.0" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="451.3" fill="#111111">PD2</text></g>
+<g class="chip c-int" data-fn="int:0"><rect x="591.0" y="438.0" width="43" height="18" rx="4" fill="#7f6bd9"/><text x="612.5" y="451.3" fill="#ffffff">INT0</text></g>
+</g>
+<g class="pin k-gnd" data-pin="GND_2" tabindex="0"><title>GND — GND</title>
+<path class="lead" d="M470.6 469.8 H517.0"/>
+<circle class="hit" cx="470.6" cy="469.8" r="9"/>
+<g class="chip c-gnd"><rect x="517.0" y="460.8" width="36" height="18" rx="4" fill="#111111" stroke="#55595f"/><text x="535.0" y="474.1" fill="#ffffff">GND</text></g>
+</g>
+<g class="pin k-control" data-pin="RESET_2" tabindex="0"><title>RESET_2 — RESET, PCINT14</title>
+<path class="lead" d="M470.6 492.7 H517.0"/>
+<circle class="hit" cx="470.6" cy="492.7" r="9"/>
+<g class="chip c-control"><rect x="517.0" y="483.7" width="51" height="18" rx="4" fill="#8c6d31"/><text x="542.5" y="497.0" fill="#ffffff">RESET</text></g>
+<g class="chip c-port"><rect x="572.0" y="483.7" width="36" height="18" rx="4" fill="#e69f00"/><text x="590.0" y="497.0" fill="#111111">PC6</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D0" tabindex="0"><title>D0 — RXD, RX0, PCINT16</title>
+<path class="lead" d="M470.6 515.6 H517.0"/>
+<circle class="hit" cx="470.6" cy="515.6" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="506.6" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="519.9" fill="#111111">D0</text></g>
+<g class="chip c-port"><rect x="551.0" y="506.6" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="519.9" fill="#111111">PD0</text></g>
+<g class="chip c-uart" data-fn="uart0.rx"><rect x="591.0" y="506.6" width="73" height="18" rx="4" fill="#009e73"/><text x="627.5" y="519.9" fill="#ffffff">UART0 RX</text></g>
+</g>
+<g class="pin k-gpio" data-pin="D1" tabindex="0"><title>D1 — TXD, TX1, PCINT17</title>
+<path class="lead" d="M470.6 538.4 H517.0"/>
+<circle class="hit" cx="470.6" cy="538.4" r="9"/>
+<g class="chip c-id" data-fn="gpio"><rect x="517.0" y="529.4" width="30" height="18" rx="4" fill="#f2f2f2"/><text x="532.0" y="542.7" fill="#111111">D1</text></g>
+<g class="chip c-port"><rect x="551.0" y="529.4" width="36" height="18" rx="4" fill="#e69f00"/><text x="569.0" y="542.7" fill="#111111">PD1</text></g>
+<g class="chip c-uart" data-fn="uart0.tx"><rect x="591.0" y="529.4" width="73" height="18" rx="4" fill="#009e73"/><text x="627.5" y="542.7" fill="#ffffff">UART0 TX</text></g>
+</g>
+<g class="legend">
+<rect x="32" y="652" width="22" height="14" rx="3" fill="#f2f2f2"/><text x="62" y="664">Pin</text>
+<rect x="268" y="652" width="22" height="14" rx="3" fill="#e69f00"/><text x="298" y="664">Microcontroller pin</text>
+<rect x="504" y="652" width="22" height="14" rx="3" fill="#f0e442"/><text x="534" y="664">Digital GPIO</text>
+<rect x="32" y="678" width="22" height="14" rx="3" fill="#cc79a7"/><text x="62" y="690">Analog input (ADC)</text>
+<rect x="268" y="678" width="22" height="14" rx="3" fill="#d55e00"/><text x="298" y="690">PWM</text>
+<rect x="504" y="678" width="22" height="14" rx="3" fill="#009e73"/><text x="534" y="690">Serial (UART)</text>
+<rect x="32" y="704" width="22" height="14" rx="3" fill="#0072b2"/><text x="62" y="716">SPI</text>
+<rect x="268" y="704" width="22" height="14" rx="3" fill="#56b4e9"/><text x="298" y="716">I2C</text>
+<rect x="504" y="704" width="22" height="14" rx="3" fill="#7f6bd9"/><text x="534" y="716">Interrupt</text>
+<rect x="32" y="730" width="22" height="14" rx="3" fill="#d62728"/><text x="62" y="742">Power</text>
+<rect x="268" y="730" width="22" height="14" rx="3" fill="#111111" stroke="#55595f"/><text x="298" y="742">GND</text>
+<rect x="504" y="730" width="22" height="14" rx="3" fill="#8c6d31"/><text x="534" y="742">Control / reference</text>
+<rect x="32" y="756" width="22" height="14" rx="3" fill="#6b6b6b"/><text x="62" y="768">Not connected</text>
+</g></svg>

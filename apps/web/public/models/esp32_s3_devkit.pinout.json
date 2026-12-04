@@ -1,0 +1,1128 @@
+{
+ "format": "synapse-pinout",
+ "version": 1,
+ "board": "esp32_s3_devkit",
+ "title": "ESP32-S3 DevKitC-1 (YD-ESP32-S3 N16R8)",
+ "subtitle": "ESP32-S3-WROOM-1 N16R8 · 2 × USB-C",
+ "chip": "esp32s3",
+ "size_mm": [
+  27.94,
+  57,
+  1.6
+ ],
+ "model": {
+  "glb": "esp32_s3_devkit.glb",
+  "units": "m",
+  "up": "Y",
+  "origin": "board centre, top face of the PCB at y = 0",
+  "pin_node_prefix": "pin_",
+  "led_node_prefix": "led_"
+ },
+ "image": {
+  "file": "board_top.png",
+  "px_per_mm": 20,
+  "margin_mm": 10
+ },
+ "view": {
+  "rotate": 0
+ },
+ "headers": [
+  {
+   "id": "J1",
+   "kind": "m_down",
+   "pins": [
+    "3V3_1",
+    "3V3_2",
+    "RST",
+    "GPIO4",
+    "GPIO5",
+    "GPIO6",
+    "GPIO7",
+    "GPIO15",
+    "GPIO16",
+    "GPIO17",
+    "GPIO18",
+    "GPIO8",
+    "GPIO3",
+    "GPIO46",
+    "GPIO9",
+    "GPIO10",
+    "GPIO11",
+    "GPIO12",
+    "GPIO13",
+    "GPIO14",
+    "5V",
+    "GND_1"
+   ]
+  },
+  {
+   "id": "J2",
+   "kind": "m_down",
+   "pins": [
+    "GND_2",
+    "GPIO43",
+    "GPIO44",
+    "GPIO1",
+    "GPIO2",
+    "GPIO42",
+    "GPIO41",
+    "GPIO40",
+    "GPIO39",
+    "GPIO38",
+    "GPIO37",
+    "GPIO36",
+    "GPIO35",
+    "GPIO0",
+    "GPIO45",
+    "GPIO48",
+    "GPIO47",
+    "GPIO21",
+    "GPIO20",
+    "GPIO19",
+    "GND_3",
+    "GND_4"
+   ]
+  }
+ ],
+ "pins": [
+  {
+   "id": "3V3_1",
+   "label": "3V3_1",
+   "silk": "3V3",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3"
+   ],
+   "header": "J1",
+   "index": 0,
+   "pos_mm": [
+    1.27,
+    55.24
+   ],
+   "node": "pin_3V3_1",
+   "voltage": "3.3V"
+  },
+  {
+   "id": "3V3_2",
+   "label": "3V3_2",
+   "silk": "3V3",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "3V3"
+   ],
+   "header": "J1",
+   "index": 1,
+   "pos_mm": [
+    1.27,
+    52.7
+   ],
+   "node": "pin_3V3_2",
+   "voltage": "3.3V"
+  },
+  {
+   "id": "RST",
+   "label": "RST",
+   "silk": "RST",
+   "kind": "control",
+   "chipPin": "CHIP_PU",
+   "functions": [
+    "reset"
+   ],
+   "names": [
+    "RST",
+    "EN"
+   ],
+   "header": "J1",
+   "index": 2,
+   "pos_mm": [
+    1.27,
+    50.16
+   ],
+   "node": "pin_RST"
+  },
+  {
+   "id": "GPIO4",
+   "label": "GPIO4",
+   "silk": "4",
+   "kind": "gpio",
+   "chipPin": "GPIO4",
+   "functions": [
+    "gpio",
+    "int:4",
+    "pwm:ledc",
+    "adc:3"
+   ],
+   "names": [
+    "ADC1_CH3",
+    "TOUCH4",
+    "RTC_GPIO4"
+   ],
+   "header": "J1",
+   "index": 3,
+   "pos_mm": [
+    1.27,
+    47.62
+   ],
+   "node": "pin_GPIO4"
+  },
+  {
+   "id": "GPIO5",
+   "label": "GPIO5",
+   "silk": "5",
+   "kind": "gpio",
+   "chipPin": "GPIO5",
+   "functions": [
+    "gpio",
+    "int:5",
+    "pwm:ledc",
+    "adc:4"
+   ],
+   "names": [
+    "ADC1_CH4",
+    "TOUCH5",
+    "RTC_GPIO5"
+   ],
+   "header": "J1",
+   "index": 4,
+   "pos_mm": [
+    1.27,
+    45.08
+   ],
+   "node": "pin_GPIO5"
+  },
+  {
+   "id": "GPIO6",
+   "label": "GPIO6",
+   "silk": "6",
+   "kind": "gpio",
+   "chipPin": "GPIO6",
+   "functions": [
+    "gpio",
+    "int:6",
+    "pwm:ledc",
+    "adc:5"
+   ],
+   "names": [
+    "ADC1_CH5",
+    "TOUCH6",
+    "RTC_GPIO6"
+   ],
+   "header": "J1",
+   "index": 5,
+   "pos_mm": [
+    1.27,
+    42.54
+   ],
+   "node": "pin_GPIO6"
+  },
+  {
+   "id": "GPIO7",
+   "label": "GPIO7",
+   "silk": "7",
+   "kind": "gpio",
+   "chipPin": "GPIO7",
+   "functions": [
+    "gpio",
+    "int:7",
+    "pwm:ledc",
+    "adc:6"
+   ],
+   "names": [
+    "ADC1_CH6",
+    "TOUCH7",
+    "RTC_GPIO7"
+   ],
+   "header": "J1",
+   "index": 6,
+   "pos_mm": [
+    1.27,
+    40
+   ],
+   "node": "pin_GPIO7"
+  },
+  {
+   "id": "GPIO15",
+   "label": "GPIO15",
+   "silk": "15",
+   "kind": "gpio",
+   "chipPin": "GPIO15",
+   "functions": [
+    "gpio",
+    "int:15",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH4",
+    "RTC_GPIO15",
+    "XTAL_32K_P",
+    "U0RTS"
+   ],
+   "header": "J1",
+   "index": 7,
+   "pos_mm": [
+    1.27,
+    37.46
+   ],
+   "node": "pin_GPIO15"
+  },
+  {
+   "id": "GPIO16",
+   "label": "GPIO16",
+   "silk": "16",
+   "kind": "gpio",
+   "chipPin": "GPIO16",
+   "functions": [
+    "gpio",
+    "int:16",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH5",
+    "RTC_GPIO16",
+    "XTAL_32K_N",
+    "U0CTS"
+   ],
+   "header": "J1",
+   "index": 8,
+   "pos_mm": [
+    1.27,
+    34.92
+   ],
+   "node": "pin_GPIO16"
+  },
+  {
+   "id": "GPIO17",
+   "label": "GPIO17",
+   "silk": "17",
+   "kind": "gpio",
+   "chipPin": "GPIO17",
+   "functions": [
+    "gpio",
+    "int:17",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH6",
+    "RTC_GPIO17",
+    "U1TXD"
+   ],
+   "header": "J1",
+   "index": 9,
+   "pos_mm": [
+    1.27,
+    32.38
+   ],
+   "node": "pin_GPIO17"
+  },
+  {
+   "id": "GPIO18",
+   "label": "GPIO18",
+   "silk": "18",
+   "kind": "gpio",
+   "chipPin": "GPIO18",
+   "functions": [
+    "gpio",
+    "int:18",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH7",
+    "RTC_GPIO18",
+    "U1RXD",
+    "CLK_OUT3"
+   ],
+   "header": "J1",
+   "index": 10,
+   "pos_mm": [
+    1.27,
+    29.84
+   ],
+   "node": "pin_GPIO18"
+  },
+  {
+   "id": "GPIO8",
+   "label": "GPIO8",
+   "silk": "8",
+   "kind": "gpio",
+   "chipPin": "GPIO8",
+   "functions": [
+    "gpio",
+    "int:8",
+    "pwm:ledc",
+    "adc:7"
+   ],
+   "names": [
+    "ADC1_CH7",
+    "TOUCH8",
+    "RTC_GPIO8",
+    "SUBSPICS1"
+   ],
+   "header": "J1",
+   "index": 11,
+   "pos_mm": [
+    1.27,
+    27.3
+   ],
+   "node": "pin_GPIO8"
+  },
+  {
+   "id": "GPIO3",
+   "label": "GPIO3",
+   "silk": "3",
+   "kind": "gpio",
+   "chipPin": "GPIO3",
+   "functions": [
+    "gpio",
+    "int:3",
+    "pwm:ledc",
+    "adc:2"
+   ],
+   "names": [
+    "ADC1_CH2",
+    "TOUCH3",
+    "RTC_GPIO3",
+    "JTAG sel",
+    "strapping"
+   ],
+   "header": "J1",
+   "index": 12,
+   "pos_mm": [
+    1.27,
+    24.76
+   ],
+   "node": "pin_GPIO3"
+  },
+  {
+   "id": "GPIO46",
+   "label": "GPIO46",
+   "silk": "46",
+   "kind": "gpio",
+   "chipPin": "GPIO46",
+   "functions": [
+    "gpio",
+    "int:46",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ROM log",
+    "strapping"
+   ],
+   "header": "J1",
+   "index": 13,
+   "pos_mm": [
+    1.27,
+    22.22
+   ],
+   "node": "pin_GPIO46"
+  },
+  {
+   "id": "GPIO9",
+   "label": "GPIO9",
+   "silk": "9",
+   "kind": "gpio",
+   "chipPin": "GPIO9",
+   "functions": [
+    "gpio",
+    "int:9",
+    "pwm:ledc",
+    "adc:8"
+   ],
+   "names": [
+    "ADC1_CH8",
+    "TOUCH9",
+    "RTC_GPIO9",
+    "FSPIHD",
+    "SUBSPIHD"
+   ],
+   "header": "J1",
+   "index": 14,
+   "pos_mm": [
+    1.27,
+    19.68
+   ],
+   "node": "pin_GPIO9"
+  },
+  {
+   "id": "GPIO10",
+   "label": "GPIO10",
+   "silk": "10",
+   "kind": "gpio",
+   "chipPin": "GPIO10",
+   "functions": [
+    "gpio",
+    "int:10",
+    "pwm:ledc",
+    "adc:9"
+   ],
+   "names": [
+    "ADC1_CH9",
+    "TOUCH10",
+    "RTC_GPIO10",
+    "FSPICS0",
+    "FSPIIO4"
+   ],
+   "header": "J1",
+   "index": 15,
+   "pos_mm": [
+    1.27,
+    17.14
+   ],
+   "node": "pin_GPIO10"
+  },
+  {
+   "id": "GPIO11",
+   "label": "GPIO11",
+   "silk": "11",
+   "kind": "gpio",
+   "chipPin": "GPIO11",
+   "functions": [
+    "gpio",
+    "int:11",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH0",
+    "TOUCH11",
+    "RTC_GPIO11",
+    "FSPID",
+    "FSPIIO5"
+   ],
+   "header": "J1",
+   "index": 16,
+   "pos_mm": [
+    1.27,
+    14.6
+   ],
+   "node": "pin_GPIO11"
+  },
+  {
+   "id": "GPIO12",
+   "label": "GPIO12",
+   "silk": "12",
+   "kind": "gpio",
+   "chipPin": "GPIO12",
+   "functions": [
+    "gpio",
+    "int:12",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH1",
+    "TOUCH12",
+    "RTC_GPIO12",
+    "FSPICLK",
+    "FSPIIO6"
+   ],
+   "header": "J1",
+   "index": 17,
+   "pos_mm": [
+    1.27,
+    12.06
+   ],
+   "node": "pin_GPIO12"
+  },
+  {
+   "id": "GPIO13",
+   "label": "GPIO13",
+   "silk": "13",
+   "kind": "gpio",
+   "chipPin": "GPIO13",
+   "functions": [
+    "gpio",
+    "int:13",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH2",
+    "TOUCH13",
+    "RTC_GPIO13",
+    "FSPIQ",
+    "FSPIIO7"
+   ],
+   "header": "J1",
+   "index": 18,
+   "pos_mm": [
+    1.27,
+    9.52
+   ],
+   "node": "pin_GPIO13"
+  },
+  {
+   "id": "GPIO14",
+   "label": "GPIO14",
+   "silk": "14",
+   "kind": "gpio",
+   "chipPin": "GPIO14",
+   "functions": [
+    "gpio",
+    "int:14",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH3",
+    "TOUCH14",
+    "RTC_GPIO14",
+    "FSPIWP",
+    "FSPIDQS"
+   ],
+   "header": "J1",
+   "index": 19,
+   "pos_mm": [
+    1.27,
+    6.98
+   ],
+   "node": "pin_GPIO14"
+  },
+  {
+   "id": "5V",
+   "label": "5V",
+   "silk": "5V",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "5V"
+   ],
+   "header": "J1",
+   "index": 20,
+   "pos_mm": [
+    1.27,
+    4.44
+   ],
+   "node": "pin_5V",
+   "voltage": "5V"
+  },
+  {
+   "id": "GND_1",
+   "label": "GND",
+   "silk": "GND",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "J1",
+   "index": 21,
+   "pos_mm": [
+    1.27,
+    1.9
+   ],
+   "node": "pin_GND_1"
+  },
+  {
+   "id": "GND_2",
+   "label": "GND",
+   "silk": "GND",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "J2",
+   "index": 0,
+   "pos_mm": [
+    26.67,
+    55.24
+   ],
+   "node": "pin_GND_2"
+  },
+  {
+   "id": "GPIO43",
+   "label": "GPIO43",
+   "silk": "TX",
+   "kind": "gpio",
+   "chipPin": "GPIO43",
+   "functions": [
+    "gpio",
+    "int:43",
+    "pwm:ledc",
+    "uart0.tx"
+   ],
+   "names": [
+    "U0TXD",
+    "CLK_OUT1"
+   ],
+   "header": "J2",
+   "index": 1,
+   "pos_mm": [
+    26.67,
+    52.7
+   ],
+   "node": "pin_GPIO43"
+  },
+  {
+   "id": "GPIO44",
+   "label": "GPIO44",
+   "silk": "RX",
+   "kind": "gpio",
+   "chipPin": "GPIO44",
+   "functions": [
+    "gpio",
+    "int:44",
+    "pwm:ledc",
+    "uart0.rx"
+   ],
+   "names": [
+    "U0RXD",
+    "CLK_OUT2"
+   ],
+   "header": "J2",
+   "index": 2,
+   "pos_mm": [
+    26.67,
+    50.16
+   ],
+   "node": "pin_GPIO44"
+  },
+  {
+   "id": "GPIO1",
+   "label": "GPIO1",
+   "silk": "1",
+   "kind": "gpio",
+   "chipPin": "GPIO1",
+   "functions": [
+    "gpio",
+    "int:1",
+    "pwm:ledc",
+    "adc:0"
+   ],
+   "names": [
+    "ADC1_CH0",
+    "TOUCH1",
+    "RTC_GPIO1"
+   ],
+   "header": "J2",
+   "index": 3,
+   "pos_mm": [
+    26.67,
+    47.62
+   ],
+   "node": "pin_GPIO1"
+  },
+  {
+   "id": "GPIO2",
+   "label": "GPIO2",
+   "silk": "2",
+   "kind": "gpio",
+   "chipPin": "GPIO2",
+   "functions": [
+    "gpio",
+    "int:2",
+    "pwm:ledc",
+    "adc:1"
+   ],
+   "names": [
+    "ADC1_CH1",
+    "TOUCH2",
+    "RTC_GPIO2"
+   ],
+   "header": "J2",
+   "index": 4,
+   "pos_mm": [
+    26.67,
+    45.08
+   ],
+   "node": "pin_GPIO2"
+  },
+  {
+   "id": "GPIO42",
+   "label": "GPIO42",
+   "silk": "42",
+   "kind": "gpio",
+   "chipPin": "GPIO42",
+   "functions": [
+    "gpio",
+    "int:42",
+    "pwm:ledc"
+   ],
+   "names": [
+    "MTMS",
+    "JTAG"
+   ],
+   "header": "J2",
+   "index": 5,
+   "pos_mm": [
+    26.67,
+    42.54
+   ],
+   "node": "pin_GPIO42"
+  },
+  {
+   "id": "GPIO41",
+   "label": "GPIO41",
+   "silk": "41",
+   "kind": "gpio",
+   "chipPin": "GPIO41",
+   "functions": [
+    "gpio",
+    "int:41",
+    "pwm:ledc"
+   ],
+   "names": [
+    "MTDI",
+    "JTAG"
+   ],
+   "header": "J2",
+   "index": 6,
+   "pos_mm": [
+    26.67,
+    40
+   ],
+   "node": "pin_GPIO41"
+  },
+  {
+   "id": "GPIO40",
+   "label": "GPIO40",
+   "silk": "40",
+   "kind": "gpio",
+   "chipPin": "GPIO40",
+   "functions": [
+    "gpio",
+    "int:40",
+    "pwm:ledc"
+   ],
+   "names": [
+    "MTDO",
+    "JTAG"
+   ],
+   "header": "J2",
+   "index": 7,
+   "pos_mm": [
+    26.67,
+    37.46
+   ],
+   "node": "pin_GPIO40"
+  },
+  {
+   "id": "GPIO39",
+   "label": "GPIO39",
+   "silk": "39",
+   "kind": "gpio",
+   "chipPin": "GPIO39",
+   "functions": [
+    "gpio",
+    "int:39",
+    "pwm:ledc"
+   ],
+   "names": [
+    "MTCK",
+    "JTAG"
+   ],
+   "header": "J2",
+   "index": 8,
+   "pos_mm": [
+    26.67,
+    34.92
+   ],
+   "node": "pin_GPIO39"
+  },
+  {
+   "id": "GPIO38",
+   "label": "GPIO38",
+   "silk": "38",
+   "kind": "gpio",
+   "chipPin": "GPIO38",
+   "functions": [
+    "gpio",
+    "int:38",
+    "pwm:ledc"
+   ],
+   "names": [],
+   "header": "J2",
+   "index": 9,
+   "pos_mm": [
+    26.67,
+    32.38
+   ],
+   "node": "pin_GPIO38"
+  },
+  {
+   "id": "GPIO37",
+   "label": "GPIO37",
+   "silk": "37",
+   "kind": "reserved",
+   "chipPin": "GPIO37",
+   "functions": [],
+   "names": [
+    "GPIO37",
+    "SPIDQS",
+    "octal flash/PSRAM of the N16R8: do not use"
+   ],
+   "header": "J2",
+   "index": 10,
+   "pos_mm": [
+    26.67,
+    29.84
+   ],
+   "node": "pin_GPIO37"
+  },
+  {
+   "id": "GPIO36",
+   "label": "GPIO36",
+   "silk": "36",
+   "kind": "reserved",
+   "chipPin": "GPIO36",
+   "functions": [],
+   "names": [
+    "GPIO36",
+    "SPIIO7",
+    "octal flash/PSRAM of the N16R8: do not use"
+   ],
+   "header": "J2",
+   "index": 11,
+   "pos_mm": [
+    26.67,
+    27.3
+   ],
+   "node": "pin_GPIO36"
+  },
+  {
+   "id": "GPIO35",
+   "label": "GPIO35",
+   "silk": "35",
+   "kind": "reserved",
+   "chipPin": "GPIO35",
+   "functions": [],
+   "names": [
+    "GPIO35",
+    "SPIIO6",
+    "octal flash/PSRAM of the N16R8: do not use"
+   ],
+   "header": "J2",
+   "index": 12,
+   "pos_mm": [
+    26.67,
+    24.76
+   ],
+   "node": "pin_GPIO35"
+  },
+  {
+   "id": "GPIO0",
+   "label": "GPIO0",
+   "silk": "0",
+   "kind": "gpio",
+   "chipPin": "GPIO0",
+   "functions": [
+    "gpio",
+    "int:0",
+    "pwm:ledc"
+   ],
+   "names": [
+    "RTC_GPIO0",
+    "BOOT",
+    "strapping"
+   ],
+   "header": "J2",
+   "index": 13,
+   "pos_mm": [
+    26.67,
+    22.22
+   ],
+   "node": "pin_GPIO0"
+  },
+  {
+   "id": "GPIO45",
+   "label": "GPIO45",
+   "silk": "45",
+   "kind": "gpio",
+   "chipPin": "GPIO45",
+   "functions": [
+    "gpio",
+    "int:45",
+    "pwm:ledc"
+   ],
+   "names": [
+    "VDD_SPI",
+    "strapping"
+   ],
+   "header": "J2",
+   "index": 14,
+   "pos_mm": [
+    26.67,
+    19.68
+   ],
+   "node": "pin_GPIO45"
+  },
+  {
+   "id": "GPIO48",
+   "label": "GPIO48",
+   "silk": "48",
+   "kind": "gpio",
+   "chipPin": "GPIO48",
+   "functions": [
+    "gpio",
+    "int:48",
+    "pwm:ledc"
+   ],
+   "names": [
+    "SPICLK_N",
+    "RGB LED"
+   ],
+   "header": "J2",
+   "index": 15,
+   "pos_mm": [
+    26.67,
+    17.14
+   ],
+   "node": "pin_GPIO48"
+  },
+  {
+   "id": "GPIO47",
+   "label": "GPIO47",
+   "silk": "47",
+   "kind": "gpio",
+   "chipPin": "GPIO47",
+   "functions": [
+    "gpio",
+    "int:47",
+    "pwm:ledc"
+   ],
+   "names": [
+    "SPICLK_P"
+   ],
+   "header": "J2",
+   "index": 16,
+   "pos_mm": [
+    26.67,
+    14.6
+   ],
+   "node": "pin_GPIO47"
+  },
+  {
+   "id": "GPIO21",
+   "label": "GPIO21",
+   "silk": "21",
+   "kind": "gpio",
+   "chipPin": "GPIO21",
+   "functions": [
+    "gpio",
+    "int:21",
+    "pwm:ledc"
+   ],
+   "names": [
+    "RTC_GPIO21"
+   ],
+   "header": "J2",
+   "index": 17,
+   "pos_mm": [
+    26.67,
+    12.06
+   ],
+   "node": "pin_GPIO21"
+  },
+  {
+   "id": "GPIO20",
+   "label": "GPIO20",
+   "silk": "20",
+   "kind": "gpio",
+   "chipPin": "GPIO20",
+   "functions": [
+    "gpio",
+    "int:20",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH9",
+    "RTC_GPIO20",
+    "USB_D+",
+    "U1CTS"
+   ],
+   "header": "J2",
+   "index": 18,
+   "pos_mm": [
+    26.67,
+    9.52
+   ],
+   "node": "pin_GPIO20"
+  },
+  {
+   "id": "GPIO19",
+   "label": "GPIO19",
+   "silk": "19",
+   "kind": "gpio",
+   "chipPin": "GPIO19",
+   "functions": [
+    "gpio",
+    "int:19",
+    "pwm:ledc"
+   ],
+   "names": [
+    "ADC2_CH8",
+    "RTC_GPIO19",
+    "USB_D-",
+    "U1RTS"
+   ],
+   "header": "J2",
+   "index": 19,
+   "pos_mm": [
+    26.67,
+    6.98
+   ],
+   "node": "pin_GPIO19"
+  },
+  {
+   "id": "GND_3",
+   "label": "GND",
+   "silk": "GND",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "J2",
+   "index": 20,
+   "pos_mm": [
+    26.67,
+    4.44
+   ],
+   "node": "pin_GND_3"
+  },
+  {
+   "id": "GND_4",
+   "label": "GND",
+   "silk": "GND",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "J2",
+   "index": 21,
+   "pos_mm": [
+    26.67,
+    1.9
+   ],
+   "node": "pin_GND_4"
+  }
+ ],
+ "leds": [
+  {
+   "id": "RGB",
+   "node": "led_RGB",
+   "chipPin": "GPIO48"
+  },
+  {
+   "id": "PWR",
+   "node": "led_PWR",
+   "chipPin": null
+  },
+  {
+   "id": "TX",
+   "node": "led_TX",
+   "chipPin": "GPIO43"
+  },
+  {
+   "id": "RX",
+   "node": "led_RX",
+   "chipPin": "GPIO44"
+  }
+ ]
+}

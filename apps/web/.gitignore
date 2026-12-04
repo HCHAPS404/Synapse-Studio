@@ -9,4 +9,8 @@ public/targets/
 src/compiler/pkg/
 public/compiler/
 public/monaco/
-public/models/
+# public/models/ is committed: it is built from Martin's model folders (not in the
+# repository), so CI and Vercel cannot regenerate it. Refresh with `pnpm build:models`.
+# Boards not in LOGO_FREE (build-models.mjs) are listed only in this local index; do not
+# commit their files until their third-party logos are removed.
+public/models/index.local.json
