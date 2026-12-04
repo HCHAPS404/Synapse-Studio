@@ -15,7 +15,6 @@ apps
 packages
 editors
 scenes
-docs
 ltm
 **/.env
 **/.env.*

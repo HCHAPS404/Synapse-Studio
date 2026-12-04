@@ -14,10 +14,12 @@ WORKDIR /src
 # Copy the whole workspace: the CLI depends on most crates by path.
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
+COPY runtime ./runtime
 COPY lib ./lib
 COPY targets ./targets
 COPY devices ./devices
 COPY spec ./spec
+COPY docs ./docs
 COPY conformance ./conformance
 COPY examples ./examples
 # Release build of just the CLI. No BuildKit cache mounts: Render's Docker builder does
