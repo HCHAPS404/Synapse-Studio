@@ -35,7 +35,9 @@ exclude = ["crates/neuron-py"]
 version = "0.0.1"
 edition = "2021"
 license = "Apache-2.0"
-rust-version = "1.82"
+# A transitive dependency pulled in by the engine crates requires Rust edition 2024
+# (stabilized in 1.85). The Docker image for Render pins this exact minimum.
+rust-version = "1.85"
 repository = "https://github.com/HCHAPS404/Synapse-Studio"
 
 [workspace.lints.rust]

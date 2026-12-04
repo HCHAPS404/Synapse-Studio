@@ -9,7 +9,7 @@
 # Render uses this via render.yaml (runtime: docker, dockerfilePath: services/core/Dockerfile).
 
 # ---- Stage 1: the Neuron CLI -------------------------------------------------------
-FROM rust:1.82-slim-bookworm AS neuron
+FROM rust:1.85-slim-bookworm AS neuron
 WORKDIR /src
 # Copy the whole workspace: the CLI depends on most crates by path.
 COPY Cargo.toml Cargo.lock ./
