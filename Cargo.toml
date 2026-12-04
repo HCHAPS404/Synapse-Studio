@@ -22,6 +22,10 @@ members = [
   "crates/synapse-protocol",
   "crates/neuron-wasm",
   "crates/neuron-cell",
+  "crates/synapse-engine-core",
+  "crates/synapse-engine",
+  "crates/synapse-engine-kinematics",
+  "crates/synapse-engine-models",
 ]
 # The Python module needs a Python interpreter at build time (PyO3) and is built with
 # maturin on its own: see crates/neuron-py/README.md. `cargo test --workspace` skips it.
@@ -50,3 +54,4 @@ serde_json = "1"
 roxmltree = "0.20"
 schemars = "1"
 wasm-bindgen = "0.2"
+libm = "0.2"

@@ -1,0 +1,298 @@
+/* Temporary layout of the start page and the wizard; the final look comes from Figma. */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  font-size: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.header > :first-child {
+  flex: 1 1 360px;
+  max-width: 640px;
+}
+.header h1 {
+  margin: 0;
+}
+.crumb {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-decoration: none;
+}
+.crumb:hover {
+  color: var(--color-text-primary);
+}
+.muted {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.empty {
+  margin-top: 48px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+.grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.card {
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  background: var(--color-bg-panel);
+}
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.cardActions {
+  display: flex;
+  gap: 4px;
+  padding: 0 10px 10px;
+  flex-wrap: wrap;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+.button,
+.actions button,
+.cardActions button {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-raised);
+  color: inherit;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.primary {
+  background: var(--color-accent-default) !important;
+  border-color: var(--color-accent-default) !important;
+  color: var(--color-bg-app) !important;
+  font-weight: 500;
+}
+.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.dialog {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  z-index: 10;
+}
+.dialogBody {
+  width: min(900px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+  border: 0;
+  padding: 0;
+}
+.field input {
+  padding: 6px 8px;
+  background: var(--color-bg-app);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  color: inherit;
+}
+.radio {
+  display: block;
+  margin: 4px 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.kinds {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.kinds button {
+  border: 1px solid var(--color-border-default);
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: 14px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.kinds button[aria-selected="true"] {
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+.catalog,
+.chosen {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  max-height: 300px;
+  overflow: auto;
+}
+.catalog button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.catalog button:hover {
+  background: var(--color-bg-raised);
+  border-color: var(--color-border-default);
+}
+.chosen li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+.chosen input {
+  width: 120px;
+  padding: 4px 6px;
+  background: var(--color-bg-app);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  color: inherit;
+}
+.chosen input[aria-invalid="true"] {
+  border-color: var(--color-status-error);
+}
+.chosen button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.dialogHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-panel);
+}
+.steps li[data-state="current"] {
+  background: var(--color-bg-raised);
+  border-color: var(--color-accent-default);
+}
+.stepState {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.steps li[data-state="current"] .stepState {
+  color: var(--color-accent-default);
+}
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  margin: 6px 0;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  cursor: pointer;
+}
+.option[data-selected="true"] {
+  border-color: var(--color-accent-default);
+  background: var(--color-bg-raised);
+}
+.option > span {
+  display: flex;
+  flex-direction: column;
+}
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  max-height: 46vh;
+  overflow: auto;
+}
+.boardCard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 10px 12px 12px !important;
+  position: relative;
+  border-radius: var(--radius-large) !important;
+}
+.boardCard::before {
+  content: "";
+  height: 3px;
+  border-radius: 2px;
+  background: var(--kind);
+}
+.boardCard[data-selected="true"] {
+  border-color: var(--color-accent-default) !important;
+}
+.preview {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  font-size: 22px;
+  background: var(--color-bg-app);
+  border-radius: var(--radius-medium);
+}
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.wizardActions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}

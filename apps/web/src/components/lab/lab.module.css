@@ -1,0 +1,122 @@
+/* Virtual lab (3D twin), after Martin's Figma frame 3F. */
+.side {
+  padding: var(--space-16);
+  border-left: var(--border-width) solid var(--color-border-default);
+  background: var(--color-bg-panel);
+  overflow: auto;
+}
+.muted {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  display: block;
+}
+.controls {
+  display: flex;
+  gap: var(--space-8);
+  margin: var(--space-16) 0 var(--space-8);
+  flex-wrap: wrap;
+}
+.time {
+  font-size: 20px;
+  line-height: 28px;
+  margin: 0;
+}
+.signals {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.signalCard {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border-default);
+  border-left: 4px solid var(--color-signal-off);
+  border-radius: var(--radius-medium);
+}
+.signalCard[data-state="on"] { border-left-color: var(--color-signal-on); }
+.signalCard[data-state="fault"] { border-left-color: var(--color-signal-fault); }
+.signalCard[data-state="forced"] { border-left-color: var(--color-signal-forced); }
+.signalCard[data-state="unknown"] { border-left-color: var(--color-signal-unknown); }
+.signalIcon {
+  font-size: 14px;
+}
+.signalActions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-4);
+}
+.signalActions button {
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--color-status-error);
+}
+.error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.noWebgl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: var(--space-24);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+.noWebgl h2 {
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-primary);
+}
+.scenePicker {
+  position: absolute;
+  top: var(--space-12);
+  left: var(--space-12);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  background: color-mix(in srgb, var(--color-bg-panel) 92%, transparent);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.scenePicker select {
+  padding: 4px 8px;
+}
+.crumbs {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.crumbs a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+.crumbs a:hover {
+  color: var(--color-text-primary);
+}

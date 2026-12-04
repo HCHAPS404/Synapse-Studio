@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "bash scripts/vercel-install.sh",
+  "buildCommand": ". \"$HOME/.cargo/env\" && export PATH=\"$HOME/.wasm-pack/node_modules/.bin:$PATH\" && pnpm build:assets && pnpm build"
+}

@@ -1,0 +1,38 @@
+{
+  "format": "synapse-scene",
+  "version": 1,
+  "name": "blink",
+  "description": "A generic microcontroller board blinks a lamp every 500 ms; the enable switch stops it.",
+  "engine": { "dt_ns": 1000000, "seed": 0, "snapshot_every": 100, "snapshot_capacity": 64 },
+  "signals": [
+    { "name": "enable", "kind": "bool", "initial": true },
+    { "name": "lamp", "kind": "bool" }
+  ],
+  "entities": [
+    {
+      "id": "board",
+      "name": "MCU board",
+      "transform": { "position": [0.0, 0.01, 0.0] },
+      "visual": { "shape": { "type": "box", "size": [0.07, 0.015, 0.055] }, "color": "#1f6f5c" }
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp",
+      "transform": { "position": [0.0, 0.05, 0.0] },
+      "visual": { "shape": { "type": "sphere", "radius": 0.01 }, "color": "#444444" },
+      "indicator": { "signal": "lamp", "on_color": "#ffd23f", "off_color": "#444444" }
+    }
+  ],
+  "devices": [
+    {
+      "id": "mcu",
+      "kind": "blinker",
+      "params": { "half_period_ns": 500000000 },
+      "inputs": { "enable": "enable" },
+      "outputs": { "led": "lamp" }
+    }
+  ],
+  "inputs": [
+    { "t_ns": 2000000000, "signal": "enable", "value": false }
+  ]
+}

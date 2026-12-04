@@ -1,0 +1,61 @@
+// End to end with the real compiler WASM (built by `pnpm build:engine`; skipped when it
+// is missing): a push button wired to an UNO input toggles the UNO's LED output.
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import type { Project } from "@/lib/projects";
+import { press, scenarios, type PartsFile } from "@/lib/parts";
+import { simulateSystem, valueAt, type Runner } from "@/lib/systemSim";
+
+const wasm = path.resolve(__dirname, "../../public/compiler/neuron_wasm_bg.wasm");
+const glue = path.resolve(__dirname, "../compiler/pkg/neuron_wasm.js");
+
+describe.skipIf(!existsSync(wasm) || !existsSync(glue))("lab with the real compiler", () => {
+  it("each press of the button toggles the LED", async () => {
+    const neuron = await import(/* @vite-ignore */ glue);
+    await neuron.default({ module_or_path: readFileSync(wasm) });
+    const run: Runner = async (files, endNs, scenario) => {
+      const r = JSON.parse(neuron.run(JSON.stringify(files), endNs, scenario || undefined));
+      return r.ok ? { ok: true, events: r.events } : { ok: false, message: r.error.message };
+    };
+    const project: Project = {
+      id: "p",
+      name: "lab",
+      created: 0,
+      updated: 0,
+      devices: [{ id: "uno", kind: "mcu", type: "arduino_uno_r3" }],
+      folders: [],
+      files: {
+        "src/uno.neuron": [
+          "module uno for mcu on arduino_uno_r3",
+          "io led: gpio.output @ D13",
+          "io button: gpio.input @ D2",
+          "on interrupt button.rising (prio 2):",
+          "  led.toggle()",
+          "",
+          "safety:",
+          "  safe_state:",
+          "    led.write(false)",
+          "",
+        ].join("\n"),
+      },
+    };
+    const parts: PartsFile = {
+      version: 1,
+      parts: [
+        { id: "button", kind: "button", x: 0, y: 0 },
+        { id: "led", kind: "led", x: 0, y: 0 },
+      ],
+      wires: [
+        { from: { node: "button", port: "out" }, to: { node: "uno", port: "button" } },
+        { from: { node: "uno", port: "led" }, to: { node: "led", port: "in" } },
+      ],
+    };
+    const actions = [...press("button", 1e9), ...press("button", 2e9)];
+    const r = await simulateSystem(project, 3e9, run, scenarios(parts, actions));
+    expect(r.errors).toEqual([]);
+    expect(valueAt(r.events.uno, "led", 0.5e9)).not.toBe("true");
+    expect(valueAt(r.events.uno, "led", 1.5e9)).toBe("true");
+    expect(valueAt(r.events.uno, "led", 2.5e9)).toBe("false");
+  });
+});

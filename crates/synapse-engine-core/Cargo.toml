@@ -1,0 +1,16 @@
+[package]
+name = "synapse-engine-core"
+description = "Deterministic fixed-step kernel of the Synapse Engine: world, signal bus, devices, snapshots and rewind (task F1)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

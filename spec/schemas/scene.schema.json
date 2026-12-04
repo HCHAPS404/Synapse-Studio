@@ -1,0 +1,945 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene",
+  "description": "A digital-twin scene.",
+  "type": "object",
+  "properties": {
+    "description": {
+      "description": "Free text.",
+      "type": "string",
+      "default": ""
+    },
+    "devices": {
+      "description": "Virtual devices.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/DeviceDecl"
+      }
+    },
+    "engine": {
+      "description": "Engine settings.",
+      "$ref": "#/$defs/EngineSettings",
+      "default": {
+        "dt_ns": 1000000,
+        "seed": 0,
+        "snapshot_capacity": 64,
+        "snapshot_every": 100
+      }
+    },
+    "entities": {
+      "description": "Visible objects.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EntityDecl"
+      }
+    },
+    "format": {
+      "description": "Always `\"synapse-scene\"`.",
+      "type": "string"
+    },
+    "inputs": {
+      "description": "Inputs scheduled before the run starts.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/InputDecl"
+      }
+    },
+    "models": {
+      "description": "Machine models (cylinders, conveyors, drives, sensors), from\n`synapse-engine-models`. Optional, so version 1 files without it stay valid.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ModelDecl"
+      }
+    },
+    "name": {
+      "description": "Scene name shown in the UI.",
+      "type": "string"
+    },
+    "signals": {
+      "description": "Signals with their type and initial value.",
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SignalDecl"
+      }
+    },
+    "version": {
+      "description": "Format version; `1`.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "name"
+  ],
+  "$defs": {
+    "Axis": {
+      "description": "Axis of a motion binding.",
+      "oneOf": [
+        {
+          "description": "x.",
+          "type": "string",
+          "const": "x"
+        },
+        {
+          "description": "y.",
+          "type": "string",
+          "const": "y"
+        },
+        {
+          "description": "z.",
+          "type": "string",
+          "const": "z"
+        }
+      ]
+    },
+    "DeviceDecl": {
+      "description": "A virtual device.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique id.",
+          "type": "string"
+        },
+        "inputs": {
+          "description": "Device input port → bus signal that drives it.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "kind": {
+          "description": "Kind registered in the device registry (`blinker`, later `avr-uno`, ...).",
+          "type": "string"
+        },
+        "outputs": {
+          "description": "Device output port → bus signal it is published as.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "params": {
+          "description": "Kind-specific parameters.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/SceneValue"
+          },
+          "default": {}
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ]
+    },
+    "EngineSettings": {
+      "description": "Engine settings (see `EngineConfig` in `synapse-engine-core`).",
+      "type": "object",
+      "properties": {
+        "dt_ns": {
+          "description": "Step size in nanoseconds.",
+          "type": "integer",
+          "format": "uint64",
+          "default": 1000000,
+          "minimum": 0
+        },
+        "seed": {
+          "description": "Random seed.",
+          "type": "integer",
+          "format": "uint64",
+          "default": 0,
+          "minimum": 0
+        },
+        "snapshot_capacity": {
+          "description": "Snapshots kept.",
+          "type": "integer",
+          "format": "uint",
+          "default": 64,
+          "minimum": 0
+        },
+        "snapshot_every": {
+          "description": "Steps between snapshots.",
+          "type": "integer",
+          "format": "uint64",
+          "default": 100,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "EntityDecl": {
+      "description": "A visible object.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Unique id.",
+          "type": "string"
+        },
+        "indicator": {
+          "description": "Signal-driven colour.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IndicatorDecl"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "motion": {
+          "description": "Signal-driven movement along one axis.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MotionDecl"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "description": "Display name; the id when empty.",
+          "type": "string",
+          "default": ""
+        },
+        "transform": {
+          "description": "Placement.",
+          "$ref": "#/$defs/TransformDecl",
+          "default": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "visual": {
+          "description": "Shape and colour; invisible when absent.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VisualDecl"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "IndicatorDecl": {
+      "description": "Colour driven by a signal: `on_color` while it is true or non-zero.",
+      "type": "object",
+      "properties": {
+        "off_color": {
+          "description": "Colour when off.",
+          "type": "string"
+        },
+        "on_color": {
+          "description": "Colour when on.",
+          "type": "string"
+        },
+        "signal": {
+          "description": "Signal name.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "signal",
+        "on_color",
+        "off_color"
+      ]
+    },
+    "InputDecl": {
+      "description": "A scheduled input.",
+      "type": "object",
+      "properties": {
+        "signal": {
+          "description": "A declared signal.",
+          "type": "string"
+        },
+        "t_ns": {
+          "description": "Time in nanoseconds.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        },
+        "value": {
+          "description": "Value of the signal's type.",
+          "$ref": "#/$defs/SceneValue"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "t_ns",
+        "signal",
+        "value"
+      ]
+    },
+    "ItemDecl": {
+      "description": "An item on a conveyor.",
+      "type": "object",
+      "properties": {
+        "metal": {
+          "description": "Seen by inductive sensors.",
+          "type": "boolean",
+          "default": false
+        },
+        "name": {
+          "description": "Name; its position is published as `<name>.position_um`.",
+          "type": "string"
+        },
+        "pos_um": {
+          "description": "Centre position (µm).",
+          "type": "integer",
+          "format": "int64"
+        },
+        "radius_um": {
+          "description": "Radius along the belt (µm).",
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "pos_um",
+        "radius_um"
+      ]
+    },
+    "ModelDecl": {
+      "description": "A machine model. Output signals are named after `name` (for example\n`<name>.extended`), as in `synapse-engine-models`.",
+      "oneOf": [
+        {
+          "description": "Pneumatic cylinder with a 5/2 monostable valve (`coil`) or a bistable valve\n(`extend_coil` and `retract_coil`), and reed switches.",
+          "type": "object",
+          "properties": {
+            "coil": {
+              "description": "Monostable coil signal (ignored when both bistable coils are given).",
+              "type": "string",
+              "default": ""
+            },
+            "extend_coil": {
+              "description": "Bistable extend coil.",
+              "type": "string",
+              "default": ""
+            },
+            "name": {
+              "description": "Name.",
+              "type": "string"
+            },
+            "reed_band_um": {
+              "description": "Reed sensing band (µm); 2 mm when absent.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64",
+              "default": null
+            },
+            "retract_coil": {
+              "description": "Bistable retract coil.",
+              "type": "string",
+              "default": ""
+            },
+            "speed_um_s": {
+              "description": "Speed in both directions (µm/s).",
+              "type": "integer",
+              "format": "int64"
+            },
+            "stroke_um": {
+              "description": "Stroke (µm).",
+              "type": "integer",
+              "format": "int64"
+            },
+            "type": {
+              "type": "string",
+              "const": "cylinder"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name",
+            "stroke_um",
+            "speed_um_s"
+          ]
+        },
+        {
+          "description": "Belt with items and beam sensors.",
+          "type": "object",
+          "properties": {
+            "items": {
+              "description": "Items on the belt.",
+              "type": "array",
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/ItemDecl"
+              }
+            },
+            "length_um": {
+              "description": "Belt length (µm).",
+              "type": "integer",
+              "format": "int64"
+            },
+            "motor": {
+              "description": "Motor signal.",
+              "type": "string"
+            },
+            "sensors": {
+              "description": "Sensors along the belt.",
+              "type": "array",
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/SensorDecl"
+              }
+            },
+            "speed_um_s": {
+              "description": "Belt speed (µm/s).",
+              "type": "integer",
+              "format": "int64"
+            },
+            "type": {
+              "type": "string",
+              "const": "conveyor"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "motor",
+            "speed_um_s",
+            "length_um"
+          ]
+        },
+        {
+          "description": "Gripper closing in `close_ms`.",
+          "type": "object",
+          "properties": {
+            "close": {
+              "description": "Close command signal.",
+              "type": "string"
+            },
+            "close_ms": {
+              "description": "Closing time (ms).",
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            },
+            "name": {
+              "description": "Name.",
+              "type": "string"
+            },
+            "part": {
+              "description": "Part-present signal.",
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "gripper"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name",
+            "close",
+            "part",
+            "close_ms"
+          ]
+        },
+        {
+          "description": "DC motor.",
+          "type": "object",
+          "properties": {
+            "b": {
+              "description": "Viscous friction (N·m·s/rad).",
+              "type": "number",
+              "format": "double"
+            },
+            "j": {
+              "description": "Inertia (kg·m²).",
+              "type": "number",
+              "format": "double"
+            },
+            "ke": {
+              "description": "Back-EMF constant (V·s/rad).",
+              "type": "number",
+              "format": "double"
+            },
+            "kt": {
+              "description": "Torque constant (N·m/A).",
+              "type": "number",
+              "format": "double"
+            },
+            "name": {
+              "description": "Name.",
+              "type": "string"
+            },
+            "r": {
+              "description": "Resistance (Ω).",
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "const": "dc_motor"
+            },
+            "voltage": {
+              "description": "Armature voltage signal (V).",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name",
+            "voltage",
+            "r",
+            "kt",
+            "ke",
+            "j",
+            "b"
+          ]
+        },
+        {
+          "description": "Stepper with step/dir inputs.",
+          "type": "object",
+          "properties": {
+            "dir": {
+              "description": "Direction signal.",
+              "type": "string"
+            },
+            "max_pps": {
+              "description": "Pull-out rate (pulses/s).",
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            },
+            "name": {
+              "description": "Name.",
+              "type": "string"
+            },
+            "step": {
+              "description": "Step pulse signal.",
+              "type": "string"
+            },
+            "steps_per_rev": {
+              "description": "Full steps per revolution.",
+              "type": "integer",
+              "format": "int64"
+            },
+            "type": {
+              "type": "string",
+              "const": "stepper"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name",
+            "step",
+            "dir",
+            "steps_per_rev",
+            "max_pps"
+          ]
+        },
+        {
+          "description": "Hobby servo.",
+          "type": "object",
+          "properties": {
+            "command": {
+              "description": "Command signal (degrees).",
+              "type": "string"
+            },
+            "max_deg": {
+              "description": "Range (degrees).",
+              "type": "number",
+              "format": "double"
+            },
+            "min_deg": {
+              "description": "Range (degrees).",
+              "type": "number",
+              "format": "double"
+            },
+            "name": {
+              "description": "Name.",
+              "type": "string"
+            },
+            "slew_deg_s": {
+              "description": "Slew rate (degrees/s).",
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "const": "servo"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name",
+            "command",
+            "min_deg",
+            "max_deg",
+            "slew_deg_s"
+          ]
+        },
+        {
+          "description": "Ideal ADC.",
+          "type": "object",
+          "properties": {
+            "bits": {
+              "description": "Bits.",
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            },
+            "input": {
+              "description": "Voltage input signal.",
+              "type": "string"
+            },
+            "output": {
+              "description": "Code output signal.",
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "adc"
+            },
+            "vref": {
+              "description": "Reference (V).",
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "input",
+            "output",
+            "vref",
+            "bits"
+          ]
+        }
+      ]
+    },
+    "MotionDecl": {
+      "description": "Moves an entity along one axis with a signal:\n`position[axis] = transform.position[axis] + scale * signal`.",
+      "type": "object",
+      "properties": {
+        "axis": {
+          "description": "Axis.",
+          "$ref": "#/$defs/Axis"
+        },
+        "scale": {
+          "description": "Metres per signal unit (1e-6 for a `position_um` signal).",
+          "type": "number",
+          "format": "double"
+        },
+        "signal": {
+          "description": "Signal (int or real).",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "signal",
+        "axis",
+        "scale"
+      ]
+    },
+    "SceneValue": {
+      "description": "A value in a scene file: a JSON boolean or number.",
+      "anyOf": [
+        {
+          "description": "Boolean.",
+          "type": "boolean"
+        },
+        {
+          "description": "Integer.",
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "description": "Real.",
+          "type": "number",
+          "format": "double"
+        }
+      ]
+    },
+    "SensorDecl": {
+      "description": "A sensor across the belt.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Type.",
+          "$ref": "#/$defs/SensorKind"
+        },
+        "pos_um": {
+          "description": "Position (µm).",
+          "type": "integer",
+          "format": "int64"
+        },
+        "range_um": {
+          "description": "Sensing range of an inductive sensor (µm).",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "signal": {
+          "description": "Output signal.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "signal",
+        "pos_um",
+        "kind"
+      ]
+    },
+    "SensorKind": {
+      "description": "Type of a conveyor sensor.",
+      "oneOf": [
+        {
+          "description": "Through-beam: any item.",
+          "type": "string",
+          "const": "optical"
+        },
+        {
+          "description": "Proximity: metal items only, within `range_um`.",
+          "type": "string",
+          "const": "inductive"
+        }
+      ]
+    },
+    "Shape": {
+      "description": "A generic primitive shape (no vendor models).",
+      "oneOf": [
+        {
+          "description": "Box with full side lengths.",
+          "type": "object",
+          "properties": {
+            "size": {
+              "description": "Size along x, y, z.",
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              },
+              "maxItems": 3,
+              "minItems": 3
+            },
+            "type": {
+              "type": "string",
+              "const": "box"
+            }
+          },
+          "required": [
+            "type",
+            "size"
+          ]
+        },
+        {
+          "description": "Cylinder along y.",
+          "type": "object",
+          "properties": {
+            "height": {
+              "description": "Height.",
+              "type": "number",
+              "format": "double"
+            },
+            "radius": {
+              "description": "Radius.",
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "const": "cylinder"
+            }
+          },
+          "required": [
+            "type",
+            "radius",
+            "height"
+          ]
+        },
+        {
+          "description": "Sphere.",
+          "type": "object",
+          "properties": {
+            "radius": {
+              "description": "Radius.",
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "const": "sphere"
+            }
+          },
+          "required": [
+            "type",
+            "radius"
+          ]
+        }
+      ]
+    },
+    "SignalDecl": {
+      "description": "A declared signal.",
+      "type": "object",
+      "properties": {
+        "initial": {
+          "description": "Value at `t = 0`; false, 0 or 0.0 when absent.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SceneValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "description": "Type.",
+          "$ref": "#/$defs/SignalKind"
+        },
+        "name": {
+          "description": "Signal name.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "kind"
+      ]
+    },
+    "SignalKind": {
+      "description": "Signal type in a scene file.",
+      "oneOf": [
+        {
+          "description": "Boolean.",
+          "type": "string",
+          "const": "bool"
+        },
+        {
+          "description": "64-bit integer.",
+          "type": "string",
+          "const": "int"
+        },
+        {
+          "description": "64-bit real.",
+          "type": "string",
+          "const": "real"
+        }
+      ]
+    },
+    "TransformDecl": {
+      "description": "Position, orientation (unit quaternion `x, y, z, w`) and scale, in metres.",
+      "type": "object",
+      "properties": {
+        "position": {
+          "description": "Position.",
+          "type": "array",
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "rotation": {
+          "description": "Orientation as a quaternion `[x, y, z, w]`.",
+          "type": "array",
+          "default": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 4,
+          "minItems": 4
+        },
+        "scale": {
+          "description": "Scale per axis.",
+          "type": "array",
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "items": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "VisualDecl": {
+      "description": "How an entity is drawn.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "Colour `#rrggbb`.",
+          "type": "string"
+        },
+        "shape": {
+          "description": "Shape.",
+          "$ref": "#/$defs/Shape"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "color"
+      ]
+    }
+  }
+}
