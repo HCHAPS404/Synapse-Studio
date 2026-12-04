@@ -66,6 +66,8 @@ const PATHS = {
   system: `${RING(6, 7, 2)}${RING(18, 7, 2)}${RING(12, 17.5, 2)}M8 7h8M7 8.8l3.9 6.9M17 8.8l-3.9 6.9`,
   sliders: "M5 7h8M17 7h2M5 12h2M11 12h8M5 17h10M15 5v4M9 10v4",
   fit: "M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15M9 9h6v6H9z",
+  spark: "M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2-5.2-1.9 5.2-1.9zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z",
+  send: "M12 19V5M6 11l6-6 6 6",
 } as const;
 
 export type IconName = keyof typeof PATHS;

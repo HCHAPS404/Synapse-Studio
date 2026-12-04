@@ -58,6 +58,7 @@ export function CommandPalette() {
       { id: "go.projects", group: nav, title: t("cmd.projects"), icon: "grid", run: go("/projects"), keywords: "proyectos open" },
       { id: "go.editor", group: nav, title: t("cmd.editor"), icon: "code", run: go("/ide"), keywords: "ide code editor código" },
       { id: "go.lab", group: nav, title: t("cmd.lab"), icon: "cube", run: go("/lab"), keywords: "twin 3d simulator laboratorio" },
+      { id: "go.assistant", group: nav, title: t("cmd.assistant"), icon: "spark", run: go("/assistant"), keywords: "ai chat model propose ia asistente" },
       { id: "view.theme", group: view, title: t("cmd.theme"), icon: "sun", run: toggleTheme, keywords: "dark light tema" },
       {
         id: "view.details",

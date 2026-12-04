@@ -1733,3 +1733,25 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   code; `docs/kiro-log.md` kept both sides).
 - **Open:** the arm does not move with the program; generic IEC/S7 PLCs and the 6-axis
   robot keep generic models.
+
+## 2026-12-04 · Assistant page in the web app (Martin)
+- **Kiro features:** spec-first (new `.kiro/specs/web-assistant/`, A-R1..A-R8, for
+  `ai-assistant` H2.5), property-based tests (fast-check) for the history and the line
+  diff, scripted browser flows in Qt WebEngine.
+- **Page:** `/assistant` is a new header section and palette command, laid out after
+  Martin's reference: greeting, one prompt box (file or kind of program, Send), three
+  suggestions that fill the prompt, recent conversations (kept in this browser). The
+  three modes are one switch: Classic (default, no AI), Assistant, Your model. The key of
+  your own model lives only in the page and goes with one request.
+- **Proposals:** each answer shows its explanation, the program as a diff against the
+  file, and the compiler's verdict ("Checked by neuron after n tries" or "Has n errors"
+  with the codes). Only a checked program can be inserted into the file; an unchecked one
+  can be copied or sent back with "Ask to fix".
+- **Honest state:** the page reads the Core API's OpenAPI. `POST /v1/ai/propose` (H2.3)
+  is not there yet, so it says "Not connected" and Send stays off. Nothing is invented.
+- **Results:** 141 web tests, typecheck, lint and `next build` green; no hydration errors
+  (stored settings are read after hydration). In the browser: classic default, not
+  connected, and, with two stored test fixtures (not model output), a checked card with
+  Insert (it wrote the file) and an unchecked one with `NE0802` and no Insert.
+- **Open:** no real answer seen until H2.3; `byo_base_url`/`byo_model` proposed to Hell;
+  types move to `sdk-ts` in H2.4; colours stay on the current palette (next step).

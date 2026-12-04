@@ -444,9 +444,11 @@
         "technical": "Mostrar detalles técnicos",
         "login": "Iniciar sesión",
         "register": "Crear una cuenta",
-        "logout": "Cerrar sesión"
+        "logout": "Cerrar sesión",
+        "assistant": "Asistente"
       }
-    }
+    },
+    "assistant": "Asistente"
   },
   "plc": {
     "run": "Ejecutar",
@@ -850,5 +852,135 @@
     "panelRunFirst": "Pulsa Ejecutar para usar los interruptores. Cada puerto del programa está en el interruptor o la lámpara de su dirección.",
     "panelSwitch": "interruptor {n}",
     "panelLamp": "lámpara {n}"
+  },
+  "assistant": {
+    "title": "Asistente",
+    "modeLabel": "Cómo funciona el asistente",
+    "mode": {
+      "classic": "Clásico",
+      "assistant": "Asistente",
+      "byo": "Tu modelo"
+    },
+    "modeNote": {
+      "classic": "Sin IA. Escribes Neuron tú mismo; el editor y el laboratorio funcionan como siempre.",
+      "assistant": "Nuestro modelo propone; neuron check verifica; tú aceptas.",
+      "byo": "Tu propio modelo compatible con OpenAI. La clave se queda en esta pestaña y solo se envía con cada petición."
+    },
+    "status": {
+      "checking": "Comprobando el servicio…",
+      "ready": "Conectado",
+      "missing": "No conectado"
+    },
+    "notConnected": {
+      "title": "El asistente aún no está conectado",
+      "body": "El servidor no ofrece el asistente en este despliegue. El modo clásico funciona sin él: escribe el programa en el editor y compruébalo allí."
+    },
+    "own": {
+      "title": "Tu modelo",
+      "baseUrl": "URL base",
+      "model": "Modelo",
+      "key": "Clave de API",
+      "keyHint": "Nunca se guarda ni se registra.",
+      "show": "Mostrar la clave",
+      "hide": "Ocultar la clave"
+    },
+    "greeting": {
+      "day": "Hola",
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "headline": "¿Qué construimos?",
+    "lead": "Pide un programa, un pin o una corrección con palabras sencillas. El compilador comprueba cada propuesta antes de que puedas insertarla.",
+    "goalLabel": "Lo que quieres",
+    "placeholder": "Por ejemplo: añade un botón de arranque en D2 que alterne el motor",
+    "placeholderClassic": "Modo clásico: elige Asistente o Tu modelo para preguntar.",
+    "fileLabel": "Archivo",
+    "dialectLabel": "Tipo de programa",
+    "dialect": {
+      "mcu": "Microcontrolador",
+      "plc": "PLC",
+      "hdl": "FPGA",
+      "robot": "Robot",
+      "host": "Ordenador",
+      "cell": "Celda"
+    },
+    "checkedBy": "Comprobado con neuron",
+    "send": "Enviar",
+    "suggest": {
+      "explain": {
+        "title": "Explica mi programa",
+        "body": "Qué hace cada parte del archivo",
+        "goal": "Explica qué hace este programa, parte por parte."
+      },
+      "wire": {
+        "title": "Conecta un sensor",
+        "body": "Elige un pin y escribe la línea io",
+        "goal": "Añade un sensor de temperatura en un pin analógico libre y enciende el ventilador por encima de 30 °C."
+      },
+      "fault": {
+        "title": "Por qué falla",
+        "body": "Lee las comprobaciones y el estado seguro",
+        "goal": "¿Por qué podría fallar este programa y cómo lo arreglo?"
+      }
+    },
+    "recent": "Conversaciones recientes",
+    "noRecent": "Aún no hay conversaciones. Se quedan en este navegador.",
+    "newConversation": "Nueva conversación",
+    "conversation": "Conversación",
+    "who": "Asistente",
+    "pending": "Preguntando al modelo y comprobando su respuesta…",
+    "fixGoal": "La última propuesta no pasa neuron check. Corrige estos errores y conserva el resto:\n{errors}",
+    "withoutProject": "Usar el asistente sin proyecto",
+    "safety": "La IA es opcional y nunca está en el camino de seguridad. Una parada de emergencia cableada siempre manda.",
+    "error": {
+      "not_connected": {
+        "title": "El asistente no está conectado",
+        "body": "El servidor no tiene un modelo configurado para el asistente. El modo clásico sigue funcionando."
+      },
+      "failed": {
+        "title": "El modelo no respondió",
+        "body": "La petición falló o tardó demasiado. Vuelve a intentarlo en un momento."
+      },
+      "quota": {
+        "title": "Límite de peticiones alcanzado",
+        "body": "Esta sesión usó su parte del modelo de demostración. Espera unos minutos o usa tu propio modelo."
+      },
+      "unreachable": {
+        "title": "No se puede llegar al servidor",
+        "body": "Revisa la conexión y vuelve a intentarlo."
+      },
+      "auth": {
+        "title": "Sin sesión",
+        "body": "El servidor no abrió una sesión para esta petición. Inicia sesión o vuelve a intentarlo."
+      },
+      "invalid": {
+        "title": "Respuesta inesperada",
+        "body": "El servidor respondió en un formato que esta página no puede leer."
+      }
+    },
+    "card": {
+      "label": "Propuesta",
+      "newProgram": "Programa nuevo",
+      "counts": "{added} líneas añadidas, {removed} quitadas",
+      "verified": "{attempts, plural, one {Comprobado por neuron} other {Comprobado por neuron tras # intentos}}",
+      "errors": "{count, plural, one {Tiene 1 error} other {Tiene # errores}}",
+      "program": "Programa propuesto",
+      "add": "añadida",
+      "del": "quitada",
+      "line": "línea {line}",
+      "model": "modelo {model}",
+      "attempts": "{attempts, plural, one {1 intento} other {# intentos}}",
+      "tokens": "{input} de entrada / {output} de salida",
+      "insert": "Insertar en {file}",
+      "inserted": "Insertado",
+      "openEditor": "Abrir en el editor",
+      "fix": "Pedir que lo corrija",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "noteInsert": "Insertar reemplaza el archivo; el editor lo vuelve a comprobar.",
+      "noteNoProject": "Abre un proyecto para insertarlo en un archivo.",
+      "noteErrors": "No pasa neuron check, así que no se puede insertar."
+    }
   }
 }

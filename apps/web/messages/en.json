@@ -444,9 +444,11 @@
         "technical": "Show technical details",
         "login": "Log in",
         "register": "Create an account",
-        "logout": "Log out"
+        "logout": "Log out",
+        "assistant": "Assistant"
       }
-    }
+    },
+    "assistant": "Assistant"
   },
   "plc": {
     "run": "Run",
@@ -850,5 +852,135 @@
     "panelRunFirst": "Press Run to use the switches. Each port of the program sits on the switch or lamp of its address.",
     "panelSwitch": "switch {n}",
     "panelLamp": "lamp {n}"
+  },
+  "assistant": {
+    "title": "Assistant",
+    "modeLabel": "How the assistant works",
+    "mode": {
+      "classic": "Classic",
+      "assistant": "Assistant",
+      "byo": "Your model"
+    },
+    "modeNote": {
+      "classic": "No AI. You write Neuron yourself; the editor and the lab work as always.",
+      "assistant": "Our model proposes; neuron check verifies; you accept.",
+      "byo": "Your own OpenAI-compatible model. The key stays in this tab and is sent with each request only."
+    },
+    "status": {
+      "checking": "Checking the service…",
+      "ready": "Connected",
+      "missing": "Not connected"
+    },
+    "notConnected": {
+      "title": "The assistant is not connected yet",
+      "body": "The server does not offer the assistant in this deployment. Classic mode works without it: write the program in the editor and check it there."
+    },
+    "own": {
+      "title": "Your model",
+      "baseUrl": "Base URL",
+      "model": "Model",
+      "key": "API key",
+      "keyHint": "Never stored or logged.",
+      "show": "Show the key",
+      "hide": "Hide the key"
+    },
+    "greeting": {
+      "day": "Hello",
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "headline": "What are we building?",
+    "lead": "Ask for a program, a pin or a fix in plain words. Every proposal is checked by the compiler before you can insert it.",
+    "goalLabel": "What you want",
+    "placeholder": "For example: add a start button on D2 that toggles the motor",
+    "placeholderClassic": "Classic mode: choose Assistant or Your model to ask.",
+    "fileLabel": "File",
+    "dialectLabel": "Kind of program",
+    "dialect": {
+      "mcu": "Microcontroller",
+      "plc": "PLC",
+      "hdl": "FPGA",
+      "robot": "Robot",
+      "host": "Host computer",
+      "cell": "Cell"
+    },
+    "checkedBy": "Checked with neuron",
+    "send": "Send",
+    "suggest": {
+      "explain": {
+        "title": "Explain my program",
+        "body": "What each part of the file does",
+        "goal": "Explain what this program does, part by part."
+      },
+      "wire": {
+        "title": "Wire a sensor",
+        "body": "Picks a pin and writes the io line",
+        "goal": "Add a temperature sensor on a free analog pin and switch the fan on above 30 °C."
+      },
+      "fault": {
+        "title": "Find why it faults",
+        "body": "Reads the checks and the safe state",
+        "goal": "Why could this program fault, and how do I fix it?"
+      }
+    },
+    "recent": "Recent conversations",
+    "noRecent": "No conversations yet. They stay in this browser.",
+    "newConversation": "New conversation",
+    "conversation": "Conversation",
+    "who": "Assistant",
+    "pending": "Asking the model and checking its answer…",
+    "fixGoal": "The last proposal does not pass neuron check. Fix these errors and keep the rest:\n{errors}",
+    "withoutProject": "Use the assistant without a project",
+    "safety": "AI is optional and never in the safety path. A hardwired E-STOP is always the authority.",
+    "error": {
+      "not_connected": {
+        "title": "The assistant is not connected",
+        "body": "The server has no model set up for the assistant. Classic mode keeps working."
+      },
+      "failed": {
+        "title": "The model did not answer",
+        "body": "The request failed or took too long. Try again in a moment."
+      },
+      "quota": {
+        "title": "Request limit reached",
+        "body": "This session used its share of the demo model. Wait a few minutes or use your own model."
+      },
+      "unreachable": {
+        "title": "The server is unreachable",
+        "body": "Check the connection and try again."
+      },
+      "auth": {
+        "title": "No session",
+        "body": "The server did not open a session for this request. Log in or try again."
+      },
+      "invalid": {
+        "title": "Unexpected answer",
+        "body": "The server answered in a form this page cannot read."
+      }
+    },
+    "card": {
+      "label": "Proposal",
+      "newProgram": "New program",
+      "counts": "{added} lines added, {removed} removed",
+      "verified": "{attempts, plural, one {Checked by neuron} other {Checked by neuron after # tries}}",
+      "errors": "{count, plural, one {Has 1 error} other {Has # errors}}",
+      "program": "Proposed program",
+      "add": "added",
+      "del": "removed",
+      "line": "line {line}",
+      "model": "model {model}",
+      "attempts": "{attempts, plural, one {1 attempt} other {# attempts}}",
+      "tokens": "{input} in / {output} out tokens",
+      "insert": "Insert into {file}",
+      "inserted": "Inserted",
+      "openEditor": "Open in the editor",
+      "fix": "Ask to fix",
+      "copy": "Copy",
+      "copied": "Copied",
+      "noteInsert": "Inserting replaces the file; the editor checks it again.",
+      "noteNoProject": "Open a project to insert it into a file.",
+      "noteErrors": "It does not pass neuron check, so it cannot be inserted."
+    }
   }
 }

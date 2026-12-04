@@ -1,6 +1,6 @@
 "use client";
 
-// One header for Projects, Editor and Lab (DS-R4): logo, section tabs, breadcrumb,
+// One header for Projects, Editor, Lab and Assistant (DS-R4): logo, section tabs, breadcrumb,
 // page actions, command search, detail level, theme and account.
 import Link from "next/link";
 import { Fragment, useSyncExternalStore, type ReactNode } from "react";
@@ -13,12 +13,13 @@ import { AccountMenu } from "@/components/auth/AccountMenu";
 import { openPalette } from "@/lib/commands";
 import styles from "./shell.module.css";
 
-export type Section = "projects" | "editor" | "lab";
+export type Section = "projects" | "editor" | "lab" | "assistant";
 
 const SECTIONS: { id: Section; icon: IconName; path: string }[] = [
   { id: "projects", icon: "grid", path: "/projects" },
   { id: "editor", icon: "code", path: "/ide" },
   { id: "lab", icon: "cube", path: "/lab" },
+  { id: "assistant", icon: "spark", path: "/assistant" },
 ];
 
 export interface Crumb {
