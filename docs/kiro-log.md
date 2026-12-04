@@ -1464,3 +1464,84 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Pending hardware (future sessions):** Festo PLCs (I5), the Epson arm (I6), and a
   Pixhawk-4 hexacopter (I9, not yet acquired, needs its own spec) — recorded in
   `docs/lab/inventory.md` and the Phase I roadmap.
+
+## 2026-11-27 · F1 engine kernel (Martin, local)
+- **Kiro features:** spec-first (`.kiro/specs/synapse-engine/` requirements, design, tasks), steering (`docs/martin.md` contracts), property-based tests.
+- **Produced:** crate `crates/synapse-engine-core`: fixed-step clock in integer ns, ECS with ordered stores, staged signal bus with change trace, input journal, `VirtualDevice` trait for the F7 simulators, snapshot ring and `rewind_to`, FNV-1a state hash, SplitMix64 RNG. New error range `NE12xx` (`NE1201`-`NE1204`) in the catalogue, `docs/errors/engine.md` and `neuron explain`.
+- **Results:** 32 tests green (19 integration incl. 7 proptests for ENG-1 determinism, ENG-2 rewind, ENG-3 order independence; 4 unit; 9 doctests); clippy `-D warnings` clean; builds for `wasm32-unknown-unknown`; catalogue and explain tests green.
+- **Pending:** review by Hell.
+
+## 2026-11-27 · F2, F4, F5 (subset), F6 and F3 first slice (Martin, local)
+- **Kiro features:** spec-first (`f2-scene-api.md`, `f4-kinematics.md`, `f5-f6-models.md` in `.kiro/specs/synapse-engine/`), steering rules (Rust and web style), property-based tests, hand-computed acceptance values.
+- **Produced:** `crates/synapse-engine` (`.scene.json` v1 + JSON Schema, device registry, JSON/WASM API, `NE1205`, contract `spec/engine/api.md`, `scenes/blink.scene.json`); `crates/synapse-engine-kinematics` (DH arms, LM IK, analytic SCARA, trapezoid, PTP, linear); `crates/synapse-engine-models` (cylinder + valves + reeds, DC motor, stepper, servo, ADC, conveyor with optical/inductive sensors, gripper); `apps/web` `/lab` page rendering the scene with Three.js from the WASM engine.
+- **Results:** F2 11 tests + Node smoke test on the wasm-pack build; F4 13 tests (FK(IK(p)) within 1e-6 on a 6-axis arm); F5/F6 13 tests (bottle stops at 270 250 µm in the same step every run); web typecheck, lint and build green, page and `.wasm` served. Two bugs found by the tests and fixed: PTP end value off by rounding, linear motion through unreachable poses.
+- **Pending:** see `docs/martin-status.md` (overlays, worker, PWA, next-intl, rigid bodies, S-curve/arc, Vercel build of the engine).
+
+## 2026-11-28 · F8 route A bottling cell (Martin, local)
+- **Kiro features:** spec addendum first (`f2-scene-api.md` v1.1, `tasks.md` F8.1), hand-computed acceptance values, steering rules (colour-blind-safe colours, ARIA label on the canvas).
+- **Produced:** `models` and `entities[].motion` in `.scene.json` (optional, version 1), device kind `bottling_controller`, `scenes/bottling.scene.json`, scene picker in `/lab`, example `run_scene`.
+- **Results:** 13 tests in `synapse-engine` green (sensor at 351 ms, stop at 352 ms at 570 200 µm, capper at 1152 ms, three bottles counted); clippy clean natively and for wasm32; web typecheck, lint, build green; same state hash natively and in WASM (`f1f2d973525d38e3` at 6 s).
+- **Pending:** routes B–D with F7; replace the stand-in controller with the real PLC program.
+
+## 2026-11-28 · IDE microcontroller workbench, first slice (Martin, local)
+- **Kiro features:** spec-first (`.kiro/specs/ide-mcu-workbench/` requirements, design with decision D-1, tasks), steering rules (next-intl, accessibility, colour-blind-safe colours, no vendor material).
+- **Produced:** `/ide` page with shell, board picker, pin configurator with conflicts, interactive procedural 3D board with an engine-driven LED, properties, bottom panel, status bar; `pnpm build:targets` turning `targets/` into JSON; `next-intl` with `en` and `es`.
+- **Results:** 14 boards and 12 chips load; typecheck, lint and build green; `/ide` served statically.
+- **Pending:** editor, run, serial monitor, debugger; MSPM0C1104 and PIC chip descriptions in the combine phase.
+
+## 2026-11-28 · IDE code editor and Run (Martin, local)
+- **Kiro features:** spec tasks W6–W8 updated before and after; steering (offline PWA rule: Monaco served locally; generated types kept out of hand-written code where the compiler documents them).
+- **Produced:** Monaco editor with Neuron highlighting, live diagnostics, hover and format through Hell's compiler WASM (unchanged); Run plays the program on the 3D board LED; trace in Output; LOG events in the serial monitor.
+- **Results:** typecheck, lint, build green; compiler web package checked in Node (clean template, `NE0101` on a typo, LED toggles every 500 ms).
+
+## 2026-11-28 · Projects, folders and the system diagram (Martin, local)
+- **Kiro features:** spec-first (`.kiro/specs/projects-and-system/`), compiler checks of every template before coding it, property-based tests (fast-check) for the invariants.
+- **Produced:** `/projects` with the new-project wizard (one or more devices), IndexedDB store, `.zip` export/import, explorer with folders and devices, autosave, `/lab?project=` system diagram writing `link` lines into `system.neuron`; `docs/figma-brief.md`.
+- **Results:** 12 web tests green, typecheck/lint/build green, all pages static.
+- **Pending:** whole-system simulation and link checks with Hell's cell compiler; cloud projects.
+
+## 2026-11-28 · Our own system simulator and simple mode (Martin, local)
+- **Kiro features:** spec updated first (P-R8 interim, P-R10), real-compiler check of the co-simulation in Node before coding it, property-based tests.
+- **Produced:** `systemSim.ts` (link-ordered co-simulation through scenarios), Simulate with live wires and ports in the system diagram, "Show technical details" switch with simple mode across IDE, lab and diagram; PLC starter fixed for beginners.
+- **Results:** 18 web tests, typecheck, lint, build green; UNO → PLC chain verified with the real compiler (motor on 20 ms after the LED).
+
+## 2026-12-03 · Blender board models in the IDE (Martin, local)
+- **Kiro features:** spec task W12 first; scripted checks of every model (naming, scale, sizes) and of every `pinout.json` against `targets/` before coding; property test for the output-to-LED logic.
+- **Produced:** `pnpm build:models` (gltf-transform, 39 MB -> 10.4 MB for 8 models), `ModelBoard.tsx` with pin hover/select and program-driven LEDs and output pins, procedural fallback.
+- **Results:** 21 web tests, typecheck, lint, build green; no chip-pin mismatch between the models and `targets/`.
+
+## 2026-12-03 · Figma design system applied; FPGA boards in the IDE (Martin, local)
+- **Kiro features:** steering rules (tokens from the design source, no hard-coded colours, offline fonts, focus ring and errors never by colour alone); scripted token conversion and colour replacement.
+- **Produced:** `design/tokens/` + `pnpm build:tokens` -> `tokens.css`, `globals.css`, Inter/Roboto Mono via next/font, theme switch, diagram matched to the wiring masters; FPGA boards from `targets/fpga` in the picker and the wizard (the Nexys A7 model now shows).
+- **Results:** 21 web tests, typecheck, lint, build green; no Google font requests at run time; the Nexys model (2.3 MB) is served.
+
+## 2026-12-04 · Lab components, PLC I/O monitor, FPGA labels, Android spec (Martin, local)
+- **Kiro features:** specs updated first (P-R11, P-R12, `android-remote`), compiler probes before design (edge and analog inputs work; HDL circuits produce no events), property-based tests, an end-to-end test with the real compiler WASM.
+- **Produced:** `parts.ts` + `PartNode.tsx` (lab components with live interaction), `plc.ts` + `PlcMonitor.tsx`, FPGA model labels in the pin configurator, Android remote requirements and tasks.
+- **Results:** 28 web tests (button toggles the UNO LED end to end), typecheck, lint, build green.
+
+## 2026-12-04 · Android remote (Martin, local)
+- **Kiro features:** spec-first (`.kiro/specs/android-remote/`), generated types from Hell's relay schema (no hand-written protocol), safety rule turned into a unit test.
+- **Produced:** `apps/mobile` Compose app (cells, telemetry with trends, supplementary E-STOP, settings), relay client, demo cell exported by our engine, theme from the Figma tokens.
+- **Results:** 7 unit tests green, debug APK built and run on the emulator.
+
+## 2026-12-04 · Figma screens, problems, pin choices, offline, worker, S-curve and arc (Martin, local)
+- **Kiro features:** Figma frames 3B, 3C, 3F, 3G as the source; steering rules (next-intl, offline PWA, Web Worker, focus and errors never by colour alone); property-based tests.
+- **Produced:** stepped wizard, IDE rail and splitters, Problems table with jump to line, error-line decorations, empty/not-found states, twin signal cards with force, `pinChoices.ts`, `sw.js` + manifest, compiler Web Worker with fallback, `SCurve` and `Arc` in the kinematics crate.
+- **Results:** 30 web tests, 18 kinematics tests, typecheck, lint, clippy, build green.
+
+## 2026-12-04 · Log in / log out (Martin, local)
+- **Kiro features:** spec-first (`.kiro/specs/web-auth/`), live checks of the deployed API before coding (health ok, auth routes 404), property test for session expiry.
+- **Produced:** `auth.ts` (login, guest, logout, session in session/local storage), `/login`, account menu, `/core` proxy rewrite.
+- **Results:** 33 web tests, typecheck, lint, build green; proxy verified against Render (`/core/health` 200).
+## 2026-12-04 · Qt desktop shell and pinout diagrams (Martin, local)
+- **Kiro features:** spec-first (`.kiro/specs/desktop-qt/`); a headless Qt WebEngine probe (`apps/desktop/tools/snapshot.py`) to click through the IDE and read the DOM; property test for diagram pin keys.
+- **Produced:** `apps/desktop` (PySide6 6.12.1: window with the web IDE, `synapse` QWebChannel bridge with serial ports and `neuron flash`, `run.ps1`); `build-models.mjs` now copies each model folder's `pinout.svg` (scripts stripped, texts in English) and the board picture as WebP (26 MB → 2.2 MB); `PinDiagram.tsx` with the highlight bar, "Use as" panel, signal names and assigned list; conflicts also flag two pins on one chip pin (SDA and A4).
+- **Found:** Chromium's sandboxed renderer crashed (`0xC0000135`) with Qt installed on `D:\`; with the environment under `%LOCALAPPDATA%` it works with the sandbox on.
+- **Results:** 36 web tests, typecheck and lint green; 10 desktop tests and ruff green; the diagram, selection and conflict were checked in the running IDE.
+## 2026-12-04 · Front-end polish and Vercel build (Martin)
+- **Kiro features:** screenshots of every page through the Qt WebEngine probe, then fixes for what they showed; steering rules (next-intl, tokens, focus, signals never by colour alone).
+- **Changed:** start page `/` is now the product page (static; the Core API status is read in the browser through `/core`, so the page never waits on Render); board names as printed on the boards (`NUCLEO-F446RE`, `Raspberry Pi Pico 2 W`); IDE activity rail with icons and labels; problems with error/warning icons and keyboard access; simple mode hides the WCET note `NL0402` on the starter program; plain-language Output line; lab background follows the theme tokens (it was white: Three.js cannot read CSS variables); scene picker and way back from the lab and projects; WebGL-unavailable message instead of a crash; Projects header no longer wraps.
+- **Vercel:** `apps/web/vercel.json` + `scripts/vercel-install.sh` install Rust, `wasm32-unknown-unknown` and wasm-pack so `pnpm build:assets` can build the engine and compiler WASM on Vercel.
+- **Found before pushing:** the six-axis IK property test failed on random seeds (about 4 in 3000 poses, roughly a 30% chance per CI run). Three causes fixed in `synapse-engine-kinematics`: `angle_to` used `acos`, which cannot resolve angles below about 2e-8 rad (now `atan2(sin, cos)`); joints resting on a limit were clamped instead of taken out of the step, so the solver stalled on the limit; 200 iterations and 24 restarts were too few (now 2000 and 64; restarts only run when a start fails). New tests: the two proptest cases pinned, a seeded sample of 500 poses, and tiny-angle measurement. 3000 proptest cases pass.
+- **Results:** 36 web tests, typecheck, lint and `next build` green; engine crates fmt, clippy `-D warnings` and tests green; `neuron-sema` catalogue and `neuron explain` tests green.
