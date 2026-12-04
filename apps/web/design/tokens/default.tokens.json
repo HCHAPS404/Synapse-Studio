@@ -1,0 +1,158 @@
+{
+  "space": {
+    "4": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "4 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:18",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "8": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "8 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:19",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "12": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "12 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:20",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "16": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "16 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:21",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "24": {
+      "$type": "number",
+      "$value": 24,
+      "$description": "24 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:22",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "32": {
+      "$type": "number",
+      "$value": 32,
+      "$description": "32 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:23",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    }
+  },
+  "radius": {
+    "small": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "4 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:24",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "medium": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "8 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:25",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "large": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "12 px",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:26",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "1 px structural border; intentional exception to the 4 px layout grid.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:27",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    }
+  },
+  "icon": {
+    "stroke": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Shared 1.5 px outline stroke at both icon sizes; intentional optical detail, not layout spacing.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3:831",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "size": {
+      "16": {
+        "$type": "number",
+        "$value": 16,
+        "$description": "16 px icon bounding box.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:829",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "20": {
+        "$type": "number",
+        "$value": 20,
+        "$description": "20 px icon bounding box.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:830",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "default"
+  }
+}

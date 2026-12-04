@@ -1,0 +1,445 @@
+{
+  "ide": {
+    "title": "SYNAPSE Studio",
+    "activity": {
+      "label": "Workbenches",
+      "mcu": "Microcontroller",
+      "plc": "PLC (coming soon)",
+      "fpga": "FPGA (coming soon)",
+      "robot": "Robot (coming soon)",
+      "lab": "Lab",
+      "files": "Files",
+      "devices": "Devices"
+    },
+    "side": {
+      "boards": "Boards",
+      "search": "Search boards",
+      "chip": "Chip",
+      "sim": {
+        "cycle": "Firmware simulated",
+        "program": "Program simulated"
+      },
+      "group": {
+        "mcu": "Microcontrollers",
+        "fpga": "FPGA boards"
+      }
+    },
+    "tabs": {
+      "label": "Editor area",
+      "pins": "Pin configurator",
+      "board3d": "3D board",
+      "code": "Code",
+      "io": "I/O monitor"
+    },
+    "pins": {
+      "label": "Label",
+      "chipPin": "Chip pin",
+      "functions": "Functions",
+      "use": "Use as",
+      "name": "Signal name",
+      "unused": "Not used",
+      "reserved": "Reserved",
+      "conflict": "Conflict: this function or chip pin is used by more than one pin",
+      "reservedHint": "Reserved for the crystal or reset",
+      "highlight": "Highlight pins with:",
+      "diagram": "Pinout diagram of {board}",
+      "diagramMissing": "The pinout diagram could not be loaded.",
+      "loading": "Loading…",
+      "hint": "Click a pin on the diagram to see what it can do. Click one of its labels to use it for that.",
+      "sameAs": "same pin as {pin}",
+      "notAssignable": "This pin cannot be assigned (power, ground or not connected).",
+      "namePlaceholder": "e.g. left_motor",
+      "assignedList": "Assigned pins",
+      "noneAssigned": "No pins assigned yet.",
+      "remove": "Remove",
+      "summary": "{assigned} of {total} pins assigned, {conflicts} conflicts",
+      "fn": {
+        "gpio": "Digital in/out",
+        "pwm": "PWM (dimming, motor speed)",
+        "adc": "Analog input",
+        "interrupt": "Interrupt",
+        "serial": "Serial",
+        "spi": "SPI bus",
+        "i2c": "I²C bus",
+        "reserved": "Reserved",
+        "other": "Other"
+      }
+    },
+    "props": {
+      "title": "Properties",
+      "none": "Select a pin or a board.",
+      "board": "Board",
+      "voltage": "Voltage",
+      "clock": "Clock",
+      "flash": "Flash",
+      "ram": "RAM",
+      "trust": "Description trust",
+      "programmer": "Programmer",
+      "runtime": "Runtime",
+      "peripherals": "Peripherals",
+      "pin": "Pin"
+    },
+    "board3d": {
+      "canvas": "3D view of the board; hover a pin to see its name, drag to orbit, scroll to zoom",
+      "noLed": "This board has no plain on-board LED.",
+      "ledNotUsed": "The program does not drive any output pin yet."
+    },
+    "bottom": {
+      "label": "Bottom panel",
+      "output": "Output",
+      "problems": "Problems",
+      "serial": "Serial monitor",
+      "noProblems": "No problems.",
+      "ready": "{board} · {pins} pins · simulated, no hardware needed. Press Run to try the program.",
+      "serialEmpty": "Serial output of the running program appears here.",
+      "serialHint": "Log lines of the program (log, print) appear here while it runs.",
+      "file": "File",
+      "line": "Line",
+      "message": "Message",
+      "error": "Error",
+      "warning": "Warning"
+    },
+    "status": {
+      "board": "Board",
+      "simulated": "Simulated (no hardware)",
+      "time": "Sim time"
+    },
+    "loading": "Loading boards…",
+    "error": "Could not load the boards: {message}",
+    "run": {
+      "run": "Run",
+      "stop": "Stop",
+      "running": "Running in the simulator…",
+      "checkFirst": "Fix the errors in Problems before running.",
+      "finished": "Run finished at {seconds} s.",
+      "failed": "Run failed: {message}",
+      "editor": "Code editor for {file}",
+      "format": "Format (Shift+Alt+F)",
+      "changed": "{name} changed {count} times",
+      "ranFor": "Simulated {seconds} s."
+    },
+    "splitter": {
+      "side": "Resize the explorer",
+      "props": "Resize the properties panel",
+      "bottom": "Resize the bottom panel"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Each project has one or more devices, your files and folders, and the system that connects them. Stored in this browser.",
+    "new": "New project",
+    "import": "Import .zip",
+    "importFailed": "Could not import the file: {message}",
+    "empty": "No projects yet. Create one to start.",
+    "noDevices": "No devices",
+    "updated": "Updated {date}",
+    "rename": "Rename",
+    "renamePrompt": "New name of the project",
+    "duplicate": "Duplicate",
+    "export": "Export .zip",
+    "delete": "Delete",
+    "deleteConfirm": "Delete the project \"{name}\" and all its files? This cannot be undone.",
+    "kinds": {
+      "mcu": "Microcontroller",
+      "plc": "PLC",
+      "fpga": "FPGA",
+      "robot": "Robot",
+      "host": "Host computer"
+    },
+    "wizard": {
+      "title": "New project",
+      "name": "Project name",
+      "template": "Start from",
+      "templates": {
+        "blink": "Starter programs",
+        "blinkHint": "a ready-to-run program for every device",
+        "system": "Multi-device system",
+        "systemHint": "starter programs plus the system file that connects the devices",
+        "blank": "Blank",
+        "blankHint": "only the project manifest and an empty src folder"
+      },
+      "catalog": "Devices",
+      "addDevice": "Add {type}",
+      "noManifest": "cell checks need a manifest (coming)",
+      "chosen": "In this project",
+      "noneChosen": "Add at least one device.",
+      "deviceName": "Name of {type} in the code",
+      "remove": "Remove {id}",
+      "duplicate": "Two devices have the same name.",
+      "systemNote": "With two or more devices the project gets system.neuron, where you connect them.",
+      "cancel": "Cancel",
+      "create": "Create project",
+      "stepOf": "Step {n} of {total}",
+      "steps": {
+        "name": "Name",
+        "template": "Template",
+        "devices": "Devices",
+        "review": "Review"
+      },
+      "completed": "Completed",
+      "current": "Current step",
+      "upcoming": "Upcoming",
+      "next": "Next",
+      "back": "Back",
+      "catalogHint": "Catalogue grouped by kind. Click a card to add the device; {count, plural, =0 {none selected yet} one {# selected} other {# selected}}.",
+      "selected": "Selected ×{count}",
+      "reviewHint": "Check the devices of {name}. Their names are used in the code.",
+      "errors": {
+        "name": "Give the project a name.",
+        "devices": "Add at least one device."
+      },
+      "emptyAction": "New project",
+      "notFoundBack": "Back to projects"
+    }
+  },
+  "explorer": {
+    "title": "Explorer",
+    "devices": "Devices",
+    "newFile": "New file",
+    "newFolder": "New folder",
+    "rename": "Rename",
+    "delete": "Delete",
+    "filePrompt": "Path of the new file (for example src/util.neuron)",
+    "folderPrompt": "Path of the new folder",
+    "renamePrompt": "New path",
+    "deleteConfirm": "Delete \"{path}\"?",
+    "exists": "That path already exists.",
+    "badPath": "Not a valid path.",
+    "addDevice": "Add device",
+    "openSystem": "System diagram",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "projects": "All projects",
+    "noProject": "Project not found.",
+    "moveHint": "Drag a file onto a folder to move it."
+  },
+  "system": {
+    "loading": "Loading the system…",
+    "noProject": "Project not found.",
+    "backToCode": "Code",
+    "hint": "Drag from an output (right) to an input (left) to connect two devices. Select a wire and press Delete to remove it.",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "canvas": "System diagram: devices as blocks and links as wires",
+    "links": "Links",
+    "noLinks": "No links yet.",
+    "remove": "Remove",
+    "noCell": "This project has no system file yet. Add a second device to create it.",
+    "simNote": "Simulate runs every device and their links in your browser with our own simulator.",
+    "newLink": "New link",
+    "medium": "Medium",
+    "noMedium": "These two devices have no medium in common.",
+    "eventDriven": "event-driven",
+    "every": "Period (every)",
+    "within": "Latency budget (within)",
+    "cancel": "Cancel",
+    "add": "Add link",
+    "sim": {
+      "title": "Simulation",
+      "run": "Simulate",
+      "running": "Simulating…",
+      "time": "Simulation time",
+      "deviceFailed": "{device} could not run. Open its code to see the problem.",
+      "slow": "The link {link} took {took} ms; it should take at most {budget} ms.",
+      "loop": "Some devices answer each other in a loop; the loop is simulated in one pass for now.",
+      "allGood": "Every device ran and every link arrived in time."
+    },
+    "speed": {
+      "title": "How fast should it arrive?",
+      "fast": "Fast (within 20 ms)",
+      "normal": "Normal (within 100 ms)",
+      "slow": "Slow (within 400 ms)"
+    },
+    "media": {
+      "modbus_tcp": "Network (Modbus TCP)",
+      "s7": "Network (S7)",
+      "zero_hop": "Direct wire"
+    },
+    "parts": {
+      "title": "Components",
+      "hint": "Add a component, then wire it to a device pin. While the simulation plays, press buttons, flip switches and turn knobs. Select a component and press Delete to remove it.",
+      "idle": "idle",
+      "on": "on",
+      "off": "off",
+      "press": "Press",
+      "beeping": "beeping",
+      "silent": "silent",
+      "kind": {
+        "led": "LED",
+        "button": "Push button",
+        "switch": "Switch",
+        "pot": "Potentiometer",
+        "buzzer": "Buzzer"
+      }
+    },
+    "backToProjects": "Back to projects"
+  },
+  "details": {
+    "show": "Show technical details"
+  },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "plc": {
+    "run": "Run",
+    "stop": "Stop",
+    "idle": "Not running. Press Run to start the PLC program.",
+    "runningAt": "Running · {seconds} s",
+    "scan": "scan {scan}",
+    "failed": "The program could not run: {message}",
+    "noIo": "This program declares no inputs or outputs.",
+    "name": "Name",
+    "address": "Address",
+    "direction": "Direction",
+    "state": "State",
+    "input": "Input",
+    "output": "Output",
+    "on": "ON",
+    "off": "OFF",
+    "unknown": "UNKNOWN",
+    "forced": "FORCED",
+    "switchOn": "Switch on",
+    "switchOff": "Switch off",
+    "force": "Force",
+    "release": "Release",
+    "rungs": "Rungs",
+    "started": "PLC program started.",
+    "stopped": "PLC program stopped.",
+    "forceNote": "Force locks an input at its value, as in online monitoring. Design aid only: the hardwired E-STOP is the authority.",
+    "tab": "I/O monitor"
+  },
+  "lab": {
+    "title": "Virtual lab",
+    "note": "Simulated in your browser. Design aid only, not a safety tool.",
+    "view": "3D view",
+    "crumbs": "Where you are",
+    "canvas": "3D view of the scene. Drag to orbit, scroll to zoom.",
+    "noWebgl": {
+      "title": "The 3D view needs WebGL",
+      "body": "This browser could not start WebGL. Turn on hardware acceleration in the browser settings, or try another browser, then reload the page."
+    },
+    "play": "Play",
+    "pause": "Pause",
+    "rewind": "Rewind 1 s",
+    "restart": "Restart",
+    "time": "Simulation time",
+    "step": "step",
+    "hash": "state hash",
+    "signals": "Signals",
+    "toggle": "Toggle",
+    "toggleName": "Toggle {name}",
+    "force": "Force",
+    "forceName": "Force {name}",
+    "release": "Release",
+    "forceNote": "Force locks a signal at its value. The hardwired E-STOP is the authority.",
+    "scene": "Scene",
+    "state": {
+      "on": "ON",
+      "off": "OFF",
+      "fault": "FAULT",
+      "forced": "FORCED",
+      "unknown": "UNKNOWN"
+    }
+  },
+  "auth": {
+    "title": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "keep": "Keep me signed in on this device",
+    "login": "Log in",
+    "logout": "Log out",
+    "busy": "Logging in…",
+    "guest": "Guest",
+    "guestButton": "Continue without an account",
+    "noSignup": "Accounts are created by an engineer of your team. Without an account you can still use the IDE and the virtual lab; projects stay in this browser.",
+    "note": "Design aid only. Not a certified safety tool.",
+    "signedInAs": "Signed in as {who} ({role}).",
+    "toProjects": "Go to projects",
+    "roleIs": "Role: {role}",
+    "roles": {
+      "engineer": "engineer",
+      "operator": "operator",
+      "viewer": "viewer",
+      "guest": "guest"
+    },
+    "errors": {
+      "credentials": "Wrong email or password.",
+      "rate_limited": "Too many attempts. Wait a minute and try again.",
+      "unreachable": "The server did not answer. Check your connection; the IDE and the lab work offline.",
+      "invalid": "The server answered with something unexpected.",
+      "server": "The server had a problem. Try again later.",
+      "unavailable": "Accounts are not available on this server yet. Continue without an account."
+    }
+  },
+  "home": {
+    "nav": {
+      "label": "Main",
+      "projects": "Projects",
+      "ide": "IDE",
+      "lab": "Virtual lab"
+    },
+    "kicker": "Neuron language · digital twin · multi-target compiler",
+    "title": "Design once. Simulate in 3D. Compile to any machine.",
+    "lead": "Write a control program in Neuron, check it as you type, run it on a virtual board or a simulated cell, then build it for microcontrollers, FPGAs, PLCs and robot controllers.",
+    "cta": {
+      "lab": "Open the virtual lab",
+      "project": "Start a project"
+    },
+    "noAccount": "No account or hardware needed. Projects are saved in this browser.",
+    "sample": {
+      "caption": "The program every new board starts with",
+      "open": "Open it in the IDE and press Run"
+    },
+    "features": {
+      "label": "What you can do",
+      "write": {
+        "title": "Write and check",
+        "body": "Tasks with a period and a priority, typed I/O on named pins, and a safe state the compiler requires. Errors show in the editor as you type.",
+        "detail": "import: ST · SCL · PLCopen XML · SPEL+ · C · Verilog"
+      },
+      "simulate": {
+        "title": "Simulate before wiring",
+        "body": "Run the program on a virtual board and watch its LED, or play the 3D bottling cell. Force a signal, rewind a second, restart.",
+        "detail": "fixed 1 ms step · same result in every run"
+      },
+      "build": {
+        "title": "Build for the target",
+        "body": "One source, the backend each device needs. The fidelity report says what a translation keeps and what it cannot.",
+        "detail": "emit: C · Verilog · ST · SCL · PLCopen XML · SPEL+ · Python"
+      }
+    },
+    "targets": {
+      "label": "Supported targets",
+      "title": "Targets",
+      "mcu": {
+        "kind": "Microcontrollers",
+        "list": "Arduino Uno R3, Mega 2560, Nano · ESP32-S3 · Raspberry Pi Pico, Pico 2 W · NUCLEO-F446RE · Nano 33 BLE Sense, Nano 33 IoT · and more"
+      },
+      "fpga": {
+        "kind": "FPGA boards",
+        "list": "Nexys A7-100T · Artix-7 35T · iCE40 UP5K"
+      },
+      "plc": {
+        "kind": "PLCs",
+        "list": "IEC 61131-3 Structured Text, SCL and PLCopen XML (generic profile)"
+      },
+      "robot": {
+        "kind": "Robot controllers",
+        "list": "SPEL+-style programs for SCARA and six-axis arms"
+      },
+      "note": "Everything here runs in the browser. Writing to a real board needs the desktop app or the neuron CLI."
+    },
+    "api": {
+      "label": "Core API",
+      "checking": "checking…",
+      "online": "online ({version})",
+      "onlineLatency": "online ({version}), database {ms} ms",
+      "degraded": "degraded",
+      "offline": "unreachable (the IDE and the lab still work)"
+    },
+    "footer": {
+      "safety": "Design aid only, not a certified safety tool. A hardwired E-STOP is always the authority."
+    }
+  }
+}

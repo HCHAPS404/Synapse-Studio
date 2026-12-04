@@ -1,0 +1,462 @@
+/* Temporary layout of the IDE shell; the final look comes from Martin's Figma design. */
+.shell {
+  display: grid;
+  grid-template-columns: 60px 260px 1fr 280px;
+  grid-template-rows: 1fr 200px 28px;
+  grid-template-areas:
+    "activity side main props"
+    "activity bottom bottom bottom"
+    "status status status status";
+  height: 100vh;
+  font-size: 13px;
+}
+.activity {
+  grid-area: activity;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 4px;
+  background: var(--color-bg-panel);
+  border-right: 1px solid var(--color-border-default);
+}
+.activityButton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 52px;
+  height: 50px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 10px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+.activityButton:hover {
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-bg-raised) 60%, transparent);
+}
+.activityButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+.activityButton[aria-pressed="true"] {
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+.activityButton[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-accent-default);
+}
+.problemFile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.problemFile svg[data-severity="error"] {
+  color: var(--color-status-error);
+}
+.problemFile svg[data-severity="warning"],
+.problemFile svg[data-severity="info"] {
+  color: var(--color-status-warning);
+}
+.activityButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.side {
+  grid-area: side;
+  overflow: auto;
+  border-right: 1px solid var(--color-border-default);
+  padding: 8px;
+}
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.props {
+  grid-area: props;
+  overflow: auto;
+  border-left: 1px solid var(--color-border-default);
+  padding: 8px 12px;
+}
+.bottom {
+  grid-area: bottom;
+  border-top: 1px solid var(--color-border-default);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.status {
+  grid-area: status;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--color-bg-panel);
+  color: var(--color-text-secondary);
+  border-top: var(--border-width) solid var(--color-border-default);
+  font-size: 12px;
+}
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: 8px 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.tab[aria-selected="true"] {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-accent-default);
+}
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.panel {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  position: relative;
+}
+.heading {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+  margin: 8px 0;
+}
+.boardItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 6px 8px;
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+.boardItem[aria-pressed="true"] {
+  background: var(--color-bg-raised);
+  border-color: var(--color-border-default);
+}
+.muted {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.badgeCycle,
+.badgeProgram {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  margin-top: 2px;
+}
+.badgeCycle {
+  background: color-mix(in srgb, var(--color-status-success) 16%, transparent);
+  color: var(--color-status-success);
+}
+.badgeProgram {
+  background: color-mix(in srgb, var(--color-status-warning) 16%, transparent);
+  color: var(--color-status-warning);
+}
+.search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  color: inherit;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-bg-raised);
+  vertical-align: middle;
+}
+.table tr[aria-selected="true"] td {
+  background: var(--color-bg-raised);
+}
+.conflict td {
+  background: color-mix(in srgb, var(--color-status-error) 16%, transparent);
+}
+.fn {
+  display: inline-block;
+  font-family: var(--font-code);
+  font-size: 11px;
+  padding: 0 4px;
+  margin: 1px 2px;
+  border-radius: 4px;
+  background: var(--color-bg-raised);
+}
+.overlay {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+.overlay > * {
+  pointer-events: auto;
+}
+.hover {
+  background: var(--color-bg-overlay);
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.console {
+  font-family: var(--font-code);
+  font-size: 12px;
+  padding: 8px 12px;
+  white-space: pre-wrap;
+  margin: 0;
+}
+.tree {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.treeItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: inherit;
+}
+.treeItem[aria-pressed="true"] {
+  background: var(--color-bg-raised);
+}
+.treeItem[aria-current="true"] {
+  color: var(--color-accent-default);
+}
+.treeItem[data-drop="true"] {
+  border-color: var(--color-accent-default);
+}
+.explorerBar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.explorerBar button {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.explorerBar button:hover:not(:disabled) {
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+.explorerBar button:disabled {
+  opacity: 0.35;
+}
+.systemLink {
+  display: block;
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 6px;
+  color: var(--color-accent-default);
+  text-decoration: none;
+}
+.signal {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-small);
+  border-left: 3px solid var(--color-signal-off);
+  background: var(--color-bg-raised);
+}
+.signal[data-state="on"] { border-left-color: var(--color-signal-on); }
+.signal[data-state="forced"] { border-left-color: var(--color-signal-forced); }
+.signal[data-state="unknown"] { border-left-color: var(--color-signal-unknown); }
+.signal[data-state="fault"] { border-left-color: var(--color-signal-fault); }
+.rung {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-panel);
+}
+.rung[data-on="true"] { border-color: var(--color-signal-on); }
+.problemRow {
+  cursor: pointer;
+}
+.problemRow:hover td {
+  background: var(--color-bg-raised);
+}
+.problemRow td[data-severity="error"] {
+  color: var(--color-status-error);
+}
+.problemRow td[data-severity="warning"] {
+  color: var(--color-status-warning);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.shell {
+  position: relative;
+}
+.splitterX,
+.splitterY {
+  position: absolute;
+  z-index: 5;
+  background: transparent;
+}
+.splitterX {
+  top: 0;
+  bottom: 26px;
+  width: 6px;
+  cursor: col-resize;
+}
+.splitterY {
+  right: 0;
+  height: 6px;
+  cursor: row-resize;
+}
+.splitterX:hover,
+.splitterY:hover,
+.splitterX:focus-visible,
+.splitterY:focus-visible {
+  background: var(--color-accent-default);
+  opacity: 0.6;
+}
+
+/* Pin configurator on the pinout diagram (PinDiagram.tsx). */
+.pinDiagram {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.pinBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border-bottom: var(--border-width) solid var(--color-border-default);
+}
+.pinBar button {
+  font: inherit;
+  font-size: 12px;
+  padding: 2px var(--space-8);
+  border-radius: var(--radius-small);
+  border: var(--border-width) solid var(--color-border-default);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.pinBar button[aria-pressed="true"] {
+  background: var(--color-accent-default);
+  color: var(--color-bg-app);
+  border-color: var(--color-accent-default);
+}
+.pinBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.pinSvg {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--space-8);
+}
+.pinSvg :global(svg.pinout) {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  display: block;
+  border-radius: var(--radius-medium);
+}
+.pinSvg :global(g.pin:focus-visible .hit) {
+  stroke: var(--color-focus-ring);
+  stroke-width: 3;
+}
+.pinSide {
+  width: 280px;
+  flex-shrink: 0;
+  overflow: auto;
+  padding: var(--space-12);
+  border-left: var(--border-width) solid var(--color-border-default);
+  background: var(--color-bg-panel);
+}
+.pinTitle {
+  margin: 0 0 var(--space-4);
+  font-size: 20px;
+}
+.pinUse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-12) 0;
+  padding: var(--space-8);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-small);
+}
+.pinName {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: 12px;
+}
+.pinWarn {
+  color: var(--color-status-error);
+  font-size: 12px;
+}
+.pinListTitle {
+  margin: var(--space-16) 0 var(--space-4);
+  font-size: 13px;
+}

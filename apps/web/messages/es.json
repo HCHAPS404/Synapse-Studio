@@ -1,0 +1,445 @@
+{
+  "ide": {
+    "title": "SYNAPSE Studio",
+    "activity": {
+      "label": "Entornos",
+      "mcu": "Microcontrolador",
+      "plc": "PLC (próximamente)",
+      "fpga": "FPGA (próximamente)",
+      "robot": "Robot (próximamente)",
+      "lab": "Laboratorio",
+      "files": "Archivos",
+      "devices": "Dispositivos"
+    },
+    "side": {
+      "boards": "Placas",
+      "search": "Buscar placas",
+      "chip": "Chip",
+      "sim": {
+        "cycle": "Firmware simulado",
+        "program": "Programa simulado"
+      },
+      "group": {
+        "mcu": "Microcontroladores",
+        "fpga": "Placas FPGA"
+      }
+    },
+    "tabs": {
+      "label": "Área de edición",
+      "pins": "Configurador de pines",
+      "board3d": "Placa 3D",
+      "code": "Código",
+      "io": "Monitor de E/S"
+    },
+    "pins": {
+      "label": "Etiqueta",
+      "chipPin": "Pin del chip",
+      "functions": "Funciones",
+      "use": "Usar como",
+      "name": "Nombre de la señal",
+      "unused": "Sin uso",
+      "reserved": "Reservado",
+      "conflict": "Conflicto: esta función o pin del chip se usa en más de un pin",
+      "reservedHint": "Reservado para el cristal o el reset",
+      "highlight": "Resaltar pines con:",
+      "diagram": "Diagrama de pines de {board}",
+      "diagramMissing": "No se pudo cargar el diagrama de pines.",
+      "loading": "Cargando…",
+      "hint": "Haz clic en un pin del diagrama para ver qué puede hacer. Haz clic en una de sus etiquetas para usarlo para eso.",
+      "sameAs": "mismo pin que {pin}",
+      "notAssignable": "Este pin no se puede asignar (alimentación, tierra o sin conexión).",
+      "namePlaceholder": "p. ej. motor_izq",
+      "assignedList": "Pines asignados",
+      "noneAssigned": "Aún no hay pines asignados.",
+      "remove": "Quitar",
+      "summary": "{assigned} de {total} pines asignados, {conflicts} conflictos",
+      "fn": {
+        "gpio": "Entrada/salida digital",
+        "pwm": "PWM (brillo, velocidad de motor)",
+        "adc": "Entrada analógica",
+        "interrupt": "Interrupción",
+        "serial": "Serie",
+        "spi": "Bus SPI",
+        "i2c": "Bus I²C",
+        "reserved": "Reservado",
+        "other": "Otro"
+      }
+    },
+    "props": {
+      "title": "Propiedades",
+      "none": "Selecciona un pin o una placa.",
+      "board": "Placa",
+      "voltage": "Tensión",
+      "clock": "Reloj",
+      "flash": "Flash",
+      "ram": "RAM",
+      "trust": "Confianza de la descripción",
+      "programmer": "Programador",
+      "runtime": "Runtime",
+      "peripherals": "Periféricos",
+      "pin": "Pin"
+    },
+    "board3d": {
+      "canvas": "Vista 3D de la placa; pasa el cursor sobre un pin para ver su nombre, arrastra para girar, rueda para acercar",
+      "noLed": "Esta placa no tiene un LED simple integrado.",
+      "ledNotUsed": "El programa aún no maneja ningún pin de salida."
+    },
+    "bottom": {
+      "label": "Panel inferior",
+      "output": "Salida",
+      "problems": "Problemas",
+      "serial": "Monitor serie",
+      "noProblems": "Sin problemas.",
+      "ready": "{board} · {pins} pines · simulada, sin hardware. Pulsa Ejecutar para probar el programa.",
+      "serialEmpty": "Aquí aparece la salida serie del programa en ejecución.",
+      "serialHint": "Aquí aparecen las líneas de registro del programa (log, print) mientras se ejecuta.",
+      "file": "Archivo",
+      "line": "Línea",
+      "message": "Mensaje",
+      "error": "Error",
+      "warning": "Advertencia"
+    },
+    "status": {
+      "board": "Placa",
+      "simulated": "Simulado (sin hardware)",
+      "time": "Tiempo simulado"
+    },
+    "loading": "Cargando placas…",
+    "error": "No se pudieron cargar las placas: {message}",
+    "run": {
+      "run": "Ejecutar",
+      "stop": "Detener",
+      "running": "Ejecutando en el simulador…",
+      "checkFirst": "Corrige los errores de Problemas antes de ejecutar.",
+      "finished": "Ejecución terminada en {seconds} s.",
+      "failed": "La ejecución falló: {message}",
+      "editor": "Editor de código de {file}",
+      "format": "Formatear (Mayús+Alt+F)",
+      "changed": "{name} cambió {count} veces",
+      "ranFor": "Se simularon {seconds} s."
+    },
+    "splitter": {
+      "side": "Cambiar el ancho del explorador",
+      "props": "Cambiar el ancho de propiedades",
+      "bottom": "Cambiar la altura del panel inferior"
+    }
+  },
+  "projects": {
+    "title": "Proyectos",
+    "subtitle": "Cada proyecto tiene uno o más dispositivos, tus archivos y carpetas, y el sistema que los conecta. Se guarda en este navegador.",
+    "new": "Nuevo proyecto",
+    "import": "Importar .zip",
+    "importFailed": "No se pudo importar el archivo: {message}",
+    "empty": "Aún no hay proyectos. Crea uno para empezar.",
+    "noDevices": "Sin dispositivos",
+    "updated": "Actualizado {date}",
+    "rename": "Renombrar",
+    "renamePrompt": "Nuevo nombre del proyecto",
+    "duplicate": "Duplicar",
+    "export": "Exportar .zip",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar el proyecto \"{name}\" y todos sus archivos? No se puede deshacer.",
+    "kinds": {
+      "mcu": "Microcontrolador",
+      "plc": "PLC",
+      "fpga": "FPGA",
+      "robot": "Robot",
+      "host": "Computador"
+    },
+    "wizard": {
+      "title": "Nuevo proyecto",
+      "name": "Nombre del proyecto",
+      "template": "Empezar desde",
+      "templates": {
+        "blink": "Programas de inicio",
+        "blinkHint": "un programa listo para ejecutar en cada dispositivo",
+        "system": "Sistema de varios dispositivos",
+        "systemHint": "programas de inicio y el archivo de sistema que conecta los dispositivos",
+        "blank": "En blanco",
+        "blankHint": "solo el manifiesto del proyecto y una carpeta src vacía"
+      },
+      "catalog": "Dispositivos",
+      "addDevice": "Agregar {type}",
+      "noManifest": "las comprobaciones de celda necesitan un manifiesto (próximamente)",
+      "chosen": "En este proyecto",
+      "noneChosen": "Agrega al menos un dispositivo.",
+      "deviceName": "Nombre de {type} en el código",
+      "remove": "Quitar {id}",
+      "duplicate": "Dos dispositivos tienen el mismo nombre.",
+      "systemNote": "Con dos o más dispositivos el proyecto incluye system.neuron, donde los conectas.",
+      "cancel": "Cancelar",
+      "create": "Crear proyecto",
+      "stepOf": "Paso {n} de {total}",
+      "steps": {
+        "name": "Nombre",
+        "template": "Plantilla",
+        "devices": "Dispositivos",
+        "review": "Revisión"
+      },
+      "completed": "Completado",
+      "current": "Paso actual",
+      "upcoming": "Pendiente",
+      "next": "Siguiente",
+      "back": "Atrás",
+      "catalogHint": "Catálogo agrupado por tipo. Pulsa una tarjeta para agregar el dispositivo; {count, plural, =0 {aún ninguno} one {# elegido} other {# elegidos}}.",
+      "selected": "Elegido ×{count}",
+      "reviewHint": "Revisa los dispositivos de {name}. Sus nombres se usan en el código.",
+      "errors": {
+        "name": "Ponle un nombre al proyecto.",
+        "devices": "Agrega al menos un dispositivo."
+      },
+      "emptyAction": "Nuevo proyecto",
+      "notFoundBack": "Volver a proyectos"
+    }
+  },
+  "explorer": {
+    "title": "Explorador",
+    "devices": "Dispositivos",
+    "newFile": "Nuevo archivo",
+    "newFolder": "Nueva carpeta",
+    "rename": "Renombrar",
+    "delete": "Eliminar",
+    "filePrompt": "Ruta del nuevo archivo (por ejemplo src/util.neuron)",
+    "folderPrompt": "Ruta de la nueva carpeta",
+    "renamePrompt": "Nueva ruta",
+    "deleteConfirm": "¿Eliminar \"{path}\"?",
+    "exists": "Esa ruta ya existe.",
+    "badPath": "No es una ruta válida.",
+    "addDevice": "Agregar dispositivo",
+    "openSystem": "Diagrama del sistema",
+    "saved": "Guardado",
+    "saving": "Guardando…",
+    "projects": "Todos los proyectos",
+    "noProject": "No se encontró el proyecto.",
+    "moveHint": "Arrastra un archivo sobre una carpeta para moverlo."
+  },
+  "system": {
+    "loading": "Cargando el sistema…",
+    "noProject": "No se encontró el proyecto.",
+    "backToCode": "Código",
+    "hint": "Arrastra desde una salida (derecha) a una entrada (izquierda) para conectar dos dispositivos. Selecciona un cable y pulsa Supr para quitarlo.",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "canvas": "Diagrama del sistema: dispositivos como bloques y enlaces como cables",
+    "links": "Enlaces",
+    "noLinks": "Aún no hay enlaces.",
+    "remove": "Quitar",
+    "noCell": "Este proyecto aún no tiene archivo de sistema. Agrega un segundo dispositivo para crearlo.",
+    "simNote": "Simular ejecuta todos los dispositivos y sus enlaces en tu navegador con nuestro propio simulador.",
+    "newLink": "Nuevo enlace",
+    "medium": "Medio",
+    "noMedium": "Estos dos dispositivos no tienen ningún medio en común.",
+    "eventDriven": "por eventos",
+    "every": "Periodo (every)",
+    "within": "Presupuesto de latencia (within)",
+    "cancel": "Cancelar",
+    "add": "Agregar enlace",
+    "sim": {
+      "title": "Simulación",
+      "run": "Simular",
+      "running": "Simulando…",
+      "time": "Tiempo de simulación",
+      "deviceFailed": "{device} no se pudo ejecutar. Abre su código para ver el problema.",
+      "slow": "El enlace {link} tardó {took} ms; debería tardar como máximo {budget} ms.",
+      "loop": "Algunos dispositivos se responden en bucle; por ahora el bucle se simula en una sola pasada.",
+      "allGood": "Todos los dispositivos se ejecutaron y todos los enlaces llegaron a tiempo."
+    },
+    "speed": {
+      "title": "¿Qué tan rápido debe llegar?",
+      "fast": "Rápido (en 20 ms)",
+      "normal": "Normal (en 100 ms)",
+      "slow": "Lento (en 400 ms)"
+    },
+    "media": {
+      "modbus_tcp": "Red (Modbus TCP)",
+      "s7": "Red (S7)",
+      "zero_hop": "Cable directo"
+    },
+    "parts": {
+      "title": "Componentes",
+      "hint": "Agrega un componente y conéctalo a un pin de un dispositivo. Mientras la simulación corre, pulsa botones, cambia interruptores y gira perillas. Selecciona un componente y pulsa Supr para quitarlo.",
+      "idle": "en reposo",
+      "on": "encendido",
+      "off": "apagado",
+      "press": "Pulsar",
+      "beeping": "sonando",
+      "silent": "en silencio",
+      "kind": {
+        "led": "LED",
+        "button": "Pulsador",
+        "switch": "Interruptor",
+        "pot": "Potenciómetro",
+        "buzzer": "Zumbador"
+      }
+    },
+    "backToProjects": "Volver a proyectos"
+  },
+  "details": {
+    "show": "Mostrar detalles técnicos"
+  },
+  "theme": {
+    "light": "Tema claro",
+    "dark": "Tema oscuro"
+  },
+  "plc": {
+    "run": "Ejecutar",
+    "stop": "Detener",
+    "idle": "Sin ejecutar. Pulsa Ejecutar para iniciar el programa del PLC.",
+    "runningAt": "Ejecutando · {seconds} s",
+    "scan": "ciclo {scan}",
+    "failed": "El programa no se pudo ejecutar: {message}",
+    "noIo": "Este programa no declara entradas ni salidas.",
+    "name": "Nombre",
+    "address": "Dirección",
+    "direction": "Sentido",
+    "state": "Estado",
+    "input": "Entrada",
+    "output": "Salida",
+    "on": "ENCENDIDO",
+    "off": "APAGADO",
+    "unknown": "DESCONOCIDO",
+    "forced": "FORZADO",
+    "switchOn": "Encender",
+    "switchOff": "Apagar",
+    "force": "Forzar",
+    "release": "Liberar",
+    "rungs": "Escalones",
+    "started": "Programa del PLC iniciado.",
+    "stopped": "Programa del PLC detenido.",
+    "forceNote": "Forzar bloquea una entrada en su valor, como en el monitoreo en línea. Solo es una ayuda de diseño: el paro de emergencia cableado es la autoridad.",
+    "tab": "Monitor de E/S"
+  },
+  "lab": {
+    "title": "Laboratorio virtual",
+    "note": "Simulado en tu navegador. Solo es una ayuda de diseño, no una herramienta de seguridad.",
+    "view": "Vista 3D",
+    "crumbs": "Dónde estás",
+    "canvas": "Vista 3D de la escena. Arrastra para girar, rueda para acercar.",
+    "noWebgl": {
+      "title": "La vista 3D necesita WebGL",
+      "body": "Este navegador no pudo iniciar WebGL. Activa la aceleración por hardware en la configuración del navegador, o prueba otro navegador, y recarga la página."
+    },
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "rewind": "Retroceder 1 s",
+    "restart": "Reiniciar",
+    "time": "Tiempo de simulación",
+    "step": "paso",
+    "hash": "hash de estado",
+    "signals": "Señales",
+    "toggle": "Cambiar",
+    "toggleName": "Cambiar {name}",
+    "force": "Forzar",
+    "forceName": "Forzar {name}",
+    "release": "Liberar",
+    "forceNote": "Forzar bloquea una señal en su valor. El paro de emergencia cableado es la autoridad.",
+    "scene": "Escena",
+    "state": {
+      "on": "ENCENDIDO",
+      "off": "APAGADO",
+      "fault": "FALLA",
+      "forced": "FORZADO",
+      "unknown": "DESCONOCIDO"
+    }
+  },
+  "auth": {
+    "title": "Iniciar sesión",
+    "email": "Correo",
+    "password": "Contraseña",
+    "keep": "Mantener la sesión en este dispositivo",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "busy": "Iniciando sesión…",
+    "guest": "Invitado",
+    "guestButton": "Continuar sin cuenta",
+    "noSignup": "Las cuentas las crea un ingeniero de tu equipo. Sin cuenta puedes usar el IDE y el laboratorio virtual; los proyectos quedan en este navegador.",
+    "note": "Solo es una ayuda de diseño. No es una herramienta de seguridad certificada.",
+    "signedInAs": "Sesión iniciada como {who} ({role}).",
+    "toProjects": "Ir a proyectos",
+    "roleIs": "Rol: {role}",
+    "roles": {
+      "engineer": "ingeniero",
+      "operator": "operador",
+      "viewer": "observador",
+      "guest": "invitado"
+    },
+    "errors": {
+      "credentials": "Correo o contraseña incorrectos.",
+      "rate_limited": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+      "unreachable": "El servidor no respondió. Revisa tu conexión; el IDE y el laboratorio funcionan sin conexión.",
+      "invalid": "El servidor respondió algo inesperado.",
+      "server": "El servidor tuvo un problema. Inténtalo más tarde.",
+      "unavailable": "Las cuentas aún no están disponibles en este servidor. Continúa sin cuenta."
+    }
+  },
+  "home": {
+    "nav": {
+      "label": "Principal",
+      "projects": "Proyectos",
+      "ide": "IDE",
+      "lab": "Laboratorio virtual"
+    },
+    "kicker": "Lenguaje Neuron · gemelo digital · compilador multiplataforma",
+    "title": "Diseña una vez. Simula en 3D. Compila para cualquier máquina.",
+    "lead": "Escribe un programa de control en Neuron, compruébalo mientras escribes, ejecútalo en una placa virtual o en una celda simulada y compílalo para microcontroladores, FPGA, PLC y controladores de robot.",
+    "cta": {
+      "lab": "Abrir el laboratorio virtual",
+      "project": "Crear un proyecto"
+    },
+    "noAccount": "No hace falta cuenta ni hardware. Los proyectos se guardan en este navegador.",
+    "sample": {
+      "caption": "El programa con el que empieza cada placa nueva",
+      "open": "Ábrelo en el IDE y pulsa Ejecutar"
+    },
+    "features": {
+      "label": "Qué puedes hacer",
+      "write": {
+        "title": "Escribir y comprobar",
+        "body": "Tareas con periodo y prioridad, E/S tipadas en pines con nombre y un estado seguro que el compilador exige. Los errores aparecen en el editor mientras escribes.",
+        "detail": "importar: ST · SCL · PLCopen XML · SPEL+ · C · Verilog"
+      },
+      "simulate": {
+        "title": "Simular antes de cablear",
+        "body": "Ejecuta el programa en una placa virtual y mira su LED, o reproduce la celda de embotellado en 3D. Fuerza una señal, retrocede un segundo, reinicia.",
+        "detail": "paso fijo de 1 ms · mismo resultado en cada ejecución"
+      },
+      "build": {
+        "title": "Compilar para el destino",
+        "body": "Un solo código fuente, el backend que necesita cada dispositivo. El informe de fidelidad dice qué conserva una traducción y qué no.",
+        "detail": "emitir: C · Verilog · ST · SCL · PLCopen XML · SPEL+ · Python"
+      }
+    },
+    "targets": {
+      "label": "Destinos compatibles",
+      "title": "Destinos",
+      "mcu": {
+        "kind": "Microcontroladores",
+        "list": "Arduino Uno R3, Mega 2560, Nano · ESP32-S3 · Raspberry Pi Pico, Pico 2 W · NUCLEO-F446RE · Nano 33 BLE Sense, Nano 33 IoT · y más"
+      },
+      "fpga": {
+        "kind": "Placas FPGA",
+        "list": "Nexys A7-100T · Artix-7 35T · iCE40 UP5K"
+      },
+      "plc": {
+        "kind": "PLC",
+        "list": "IEC 61131-3 Structured Text, SCL y PLCopen XML (perfil genérico)"
+      },
+      "robot": {
+        "kind": "Controladores de robot",
+        "list": "Programas estilo SPEL+ para brazos SCARA y de seis ejes"
+      },
+      "note": "Todo esto funciona en el navegador. Para grabar una placa real hace falta la app de escritorio o la CLI neuron."
+    },
+    "api": {
+      "label": "Core API",
+      "checking": "comprobando…",
+      "online": "en línea ({version})",
+      "onlineLatency": "en línea ({version}), base de datos {ms} ms",
+      "degraded": "degradada",
+      "offline": "no responde (el IDE y el laboratorio siguen funcionando)"
+    },
+    "footer": {
+      "safety": "Solo es una ayuda de diseño, no una herramienta de seguridad certificada. Un paro de emergencia cableado manda siempre."
+    }
+  }
+}

@@ -1,0 +1,559 @@
+{
+  "color": {
+    "bg": {
+      "app": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.062745101749897,
+            0.0784313753247261,
+            0.09803921729326248
+          ],
+          "alpha": 1,
+          "hex": "#101419"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:3",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "panel": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0941176488995552,
+            0.11764705926179886,
+            0.14509804546833038
+          ],
+          "alpha": 1,
+          "hex": "#181E25"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:4",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.13333334028720856,
+            0.16470588743686676,
+            0.20000000298023224
+          ],
+          "alpha": 1,
+          "hex": "#222A33"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:5",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.16862745583057404,
+            0.2078431397676468,
+            0.250980406999588
+          ],
+          "alpha": 1,
+          "hex": "#2B3540"
+        },
+        "$description": "Opaque overlay surface, not a translucent scrim.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:6",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.95686274766922,
+            0.9647058844566345,
+            0.9725490212440491
+          ],
+          "alpha": 1,
+          "hex": "#F4F6F8"
+        },
+        "$description": "Minimum WCAG AA contrast 4.5:1 on all four theme backgrounds.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:7",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7333333492279053,
+            0.772549033164978,
+            0.8156862854957581
+          ],
+          "alpha": 1,
+          "hex": "#BBC5D0"
+        },
+        "$description": "Minimum WCAG AA contrast 4.5:1 on all four theme backgrounds.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:8",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6470588445663452,
+            0.6941176652908325,
+            0.7450980544090271
+          ],
+          "alpha": 1,
+          "hex": "#A5B1BE"
+        },
+        "$description": "Minimum WCAG AA contrast 4.5:1 on all four theme backgrounds.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:9",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3490196168422699,
+            0.40784314274787903,
+            0.4745098054409027
+          ],
+          "alpha": 1,
+          "hex": "#596879"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:10",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "default": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4588235318660736,
+            0.8509804010391235,
+            0.8156862854957581
+          ],
+          "alpha": 1,
+          "hex": "#75D9D0"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:11",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7215686440467834,
+            0.6431372761726379,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#B8A4FF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:12",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "status": {
+      "success": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5215686559677124,
+            0.843137264251709,
+            0.6274510025978088
+          ],
+          "alpha": 1,
+          "hex": "#85D7A0"
+        },
+        "$description": "Pair status colour with a visible text label; never colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:13",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764740943909,
+            0.7921568751335144,
+            0.47058823704719543
+          ],
+          "alpha": 1,
+          "hex": "#F0CA78"
+        },
+        "$description": "Pair status colour with a visible text label; never colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:14",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "error": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.6078431606292725,
+            0.6078431606292725
+          ],
+          "alpha": 1,
+          "hex": "#FF9B9B"
+        },
+        "$description": "Pair status colour with a visible text label; never colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:15",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6117647290229797,
+            0.7803921699523926,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#9CC7FF"
+        },
+        "$description": "Pair status colour with a visible text label; never colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:16",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "signal": {
+      "on": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.6196078658103943,
+            0.45098039507865906
+          ],
+          "alpha": 1,
+          "hex": "#009E73"
+        },
+        "$description": "ON: always pair check icon and written ON label. Dark #009E73 exact Okabe-Ito; light #007555, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:400",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "off": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6274510025978088,
+            0.6274510025978088,
+            0.6274510025978088
+          ],
+          "alpha": 1,
+          "hex": "#A0A0A0"
+        },
+        "$description": "OFF: always pair circle icon and written OFF label. Dark #A0A0A0 neutral grey; light #666666, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:401",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "fault": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8352941274642944,
+            0.3686274588108063,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#D55E00"
+        },
+        "$description": "FAULT: always pair triangle icon and written FAULT label. Dark #D55E00 exact Okabe-Ito; light #A94B00, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:402",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "forced": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.800000011920929,
+            0.4745098054409027,
+            0.6549019813537598
+          ],
+          "alpha": 1,
+          "hex": "#CC79A7"
+        },
+        "$description": "FORCED: always pair lock icon and written FORCED label. Dark #CC79A7 exact Okabe-Ito; light #A9407A, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:403",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "unknown": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764740943909,
+            0.8941176533699036,
+            0.25882354378700256
+          ],
+          "alpha": 1,
+          "hex": "#F0E442"
+        },
+        "$description": "UNKNOWN: always pair question icon and written UNKNOWN label. Dark #F0E442 exact Okabe-Ito; light #706809, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:404",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "device": {
+      "mcu": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.33725491166114807,
+            0.7058823704719543,
+            0.9137254953384399
+          ],
+          "alpha": 1,
+          "hex": "#56B4E9"
+        },
+        "$description": "MCU: always pair chip icon and written MCU label. Dark #56B4E9 exact Okabe-Ito; light #156C9E, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:405",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "plc": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9019607901573181,
+            0.6235294342041016,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#E69F00"
+        },
+        "$description": "PLC: always pair controller icon and written PLC label. Dark #E69F00 exact Okabe-Ito; light #895F00, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:406",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "fpga": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9411764740943909,
+            0.8941176533699036,
+            0.25882354378700256
+          ],
+          "alpha": 1,
+          "hex": "#F0E442"
+        },
+        "$description": "FPGA: always pair grid icon and written FPGA label. Dark #F0E442 exact Okabe-Ito; light #706809, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:407",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "robot": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.800000011920929,
+            0.4745098054409027,
+            0.6549019813537598
+          ],
+          "alpha": 1,
+          "hex": "#CC79A7"
+        },
+        "$description": "ROBOT: always pair robot-arm icon and written ROBOT label. Dark #CC79A7 exact Okabe-Ito; light #A9407A, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:408",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "host": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.4470588266849518,
+            0.6980392336845398
+          ],
+          "alpha": 1,
+          "hex": "#0072B2"
+        },
+        "$description": "HOST: always pair monitor icon and written HOST label. Dark #0072B2 exact Okabe-Ito; light #006BA8, HSL lightness reduced at constant hue/saturation (8-bit rounding) to ≥4.5:1 on every theme background. Use text/primary for mandatory icons and labels in dark mode; hue is supplementary, not universally approved as text or icon foreground. Never infer signal vs device from colour alone.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:409",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "shadow": {
+      "panel": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.3199999928474426,
+          "hex": "#000000"
+        },
+        "$description": "panel shadow ink. Dark black/32%; light black/12%. Colour alpha adapts to theme; use shadow/panel effect style.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:823",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.4000000059604645,
+          "hex": "#000000"
+        },
+        "$description": "raised shadow ink. Dark black/40%; light black/16%. Colour alpha adapts to theme; use shadow/raised effect style.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:825",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.47999998927116394,
+          "hex": "#000000"
+        },
+        "$description": "overlay shadow ink. Dark black/48%; light black/20%. Colour alpha adapts to theme; use shadow/overlay effect style.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:3:827",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "dark"
+  }
+}

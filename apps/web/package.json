@@ -5,23 +5,42 @@
   "license": "Apache-2.0",
   "description": "SYNAPSE Studio web app (placeholder skeleton that reads the Core API health)",
   "scripts": {
+    "build:engine": "node scripts/build-engine.mjs",
+    "build:targets": "node scripts/build-targets.mjs",
+    "build:models": "node scripts/build-models.mjs",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:assets": "node scripts/build-tokens.mjs && node scripts/build-engine.mjs && node scripts/build-targets.mjs && node scripts/build-models.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@react-three/fiber": "^9.8.2",
+    "@xyflow/react": "^13.0.3",
+    "fflate": "^0.8.3",
+    "monaco-editor": "^0.58.0",
     "next": "^16.4.6",
+    "next-intl": "^4.16.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
-    "typescript": "^6.0.3"
+    "fast-check": "^4.11.0",
+    "sharp": "0.35.5",
+    "smol-toml": "^1.9.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

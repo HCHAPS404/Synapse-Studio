@@ -1,0 +1,128 @@
+/* Base styles on top of the design tokens (Martin's Figma design system). */
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* type/ui/* and type/code/* text styles */
+.type-ui-11 { font-size: 11px; line-height: 16px; }
+.type-ui-12 { font-size: 12px; line-height: 16px; }
+.type-ui-13 { font-size: 13px; line-height: 20px; }
+.type-ui-14 { font-size: 14px; line-height: 20px; }
+.type-ui-16 { font-size: 16px; line-height: 24px; }
+.type-ui-20 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.type-ui-24 { font-size: 24px; line-height: 32px; font-weight: 600; }
+
+code,
+pre,
+kbd,
+.mono {
+  font-family: var(--font-code);
+}
+
+h1 { font-size: 24px; line-height: 32px; font-weight: 600; }
+h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+
+a {
+  color: var(--color-accent-default);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Controls follow the core-control masters: secondary by default. */
+button,
+select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea {
+  background: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  padding: 6px 12px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-bg-overlay);
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-bg-panel);
+  cursor: not-allowed;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--color-status-error);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--color-accent-default);
+}
+
+/* Focus uses color/focus/ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Primary button (accent fill, dark text in dark mode, light text in light mode). */
+.btn-primary,
+button.btn-primary {
+  background: var(--color-accent-default);
+  border-color: var(--color-accent-default);
+  color: var(--color-bg-app);
+  font-weight: 500;
+}
+
+button.btn-primary:hover:not(:disabled) {
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+button.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+[role="alert"] {
+  color: var(--color-status-error);
+}
+
+/* Error line in the code editor (Figma 3G.3): outlined line and a fault glyph. */
+.neuron-error-line {
+  outline: 1px solid var(--color-status-error);
+  outline-offset: -1px;
+}
+.neuron-error-glyph::before {
+  content: "△";
+  color: var(--color-status-error);
+  font-size: 12px;
+  padding-left: 4px;
+}
