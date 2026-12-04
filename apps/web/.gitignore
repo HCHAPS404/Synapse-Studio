@@ -11,9 +11,6 @@ public/compiler/
 public/monaco/
 # public/models/ is committed: it is built from Martin's model folders (not in the
 # repository), so CI and Vercel cannot regenerate it. Refresh with `pnpm build:models`.
-# Held back until their third-party logos are removed (see LOGO_FREE in build-models.mjs):
+# Boards not in LOGO_FREE (build-models.mjs) are listed only in this local index; do not
+# commit their files until their third-party logos are removed.
 public/models/index.local.json
-public/models/arduino_mega_2560*
-public/models/raspberry_pi_5*
-public/models/raspberry_pi_pico*
-public/models/nexys_a7_100t*

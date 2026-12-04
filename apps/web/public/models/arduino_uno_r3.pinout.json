@@ -934,5 +934,6 @@
    "node": "led_RX",
    "chipPin": null
   }
- ]
+ ],
+ "resources": {}
 }

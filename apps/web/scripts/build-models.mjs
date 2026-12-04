@@ -129,11 +129,20 @@ if (!src || !existsSync(src)) {
 }
 mkdirSync(out, { recursive: true });
 // Boards whose model and picture carry no third-party logo (product rule: no trademarks
-// in demo assets). Only these are listed in the committed index.json; the others stay in
-// index.local.json (git-ignored) for local work until their logos are removed in Blender.
-// Checked 2026-12-04: Mega (Arduino logo, URL), Pi 5 / Pico / Pico 2 W (Raspberry Pi
-// logo), Nexys A7 (Xilinx, Digilent, Analog Devices logos) are held back.
-const LOGO_FREE = new Set(["arduino_uno_r3", "arduino_nano", "esp32_s3_devkit"]);
+// in demo assets). Only these are listed in the committed index.json; any other board
+// stays in index.local.json (git-ignored) for local work until its logos are removed.
+// 2026-12-04: logos, maker names and certification IDs were removed from the board specs
+// of Martin's pipeline and every board below was rebuilt and checked by eye.
+const LOGO_FREE = new Set([
+  "arduino_uno_r3",
+  "arduino_nano",
+  "arduino_mega_2560",
+  "esp32_s3_devkit",
+  "raspberry_pi_5",
+  "raspberry_pi_pico",
+  "raspberry_pi_pico_2w",
+  "nexys_a7_100t",
+]);
 const index = {};
 for (const pinoutPath of findAll(src, (f) => f === "pinout.json")) {
   const pinout = JSON.parse(readFileSync(pinoutPath, "utf8"));
