@@ -182,7 +182,38 @@ that needs a physical device stays pending until its session.
   to OTHER people: never use them. `SYNAPSE_CORS_ORIGINS` lists synapsest and -eight.
 - Open in E7: Neon `dev` branch, spending caps (Hell), judge app (E2 + G6).
 
-## Handoff 2026-11-23: Phases D and E done in software
+## Handoff 2026-12-04: F+G integrated, everything deployed
+
+`main` = `develop` = `5e1e520`. Martin's branch `feat/martin-engine-ide` was reviewed and
+merged (tag `phase-fg-integrated`): Synapse Engine (crates `synapse-engine-core`,
+`-kinematics`, `-models`, `synapse-engine` with a WASM API), `apps/web` (IDE workbench,
+virtual lab, pinout diagrams, projects, login), `apps/desktop` (Qt), `apps/mobile`
+(Android). His compiler touch was minimal and correct (registered `docs/errors/engine.md`,
+NE12xx). Progress now 65/90 (72%). F/G tasks compile and build; per-task end-to-end
+acceptance is Phase J.
+
+**Deployment is live and was a long debugging session — do not regress these fixes:**
+- Render `synapse-core` is Live on Docker (Standard 2 GB, paid from the hackathon credit).
+  The Dockerfile needed: `rust:1.85` (engine deps require edition 2024), `COPY runtime`
+  and `COPY docs` (crates `include_str!` them), `docs` removed from `.dockerignore`, and
+  the service resolves `devices/` and schema dirs via `SYNAPSE_DEVICES_DIR` /
+  `SYNAPSE_SCHEMA_DIR` (set in the image) instead of `parents[5]` at import.
+- Vercel web at https://synapsest.vercel.app is Live and serves the new IDE. Two gotchas:
+  "Skip deployments when no changes to root dir" MUST stay OFF (the WASM is built from
+  `crates/`, outside `apps/web`, so Vercel skipped every build); and the install/build run
+  via `apps/web/scripts/vercel-install.sh` + `vercel-build.sh` with a fixed
+  `CARGO_HOME=/tmp/synapse-cargo` (not `$HOME/.cargo`, which does not exist on the builder).
+- CI does not build the Next.js app; verify the web with `pnpm build:assets && pnpm build`
+  locally (needs wasm-pack + the wasm32 target).
+
+**For Martin:** `feat/martin-engine-ide` is merged into `main`; start new work from
+`origin/main` (or `develop`), not the old `feat/engine-kernel` (abandoned, 99 behind).
+
+Next: Phase H (AI assistant, Hell) is starting. Phase J (integration tests, bug hunt) is
+the natural follow-up now that F/G are in. Hardware flashing batch still pending.
+
+---
+### Earlier handoff (2026-11-23): Phases D and E done in software
 
 `main` = `develop` = `1df9c9f`, CI green, tags `phase-d-software` and `phase-e-software`.
 
