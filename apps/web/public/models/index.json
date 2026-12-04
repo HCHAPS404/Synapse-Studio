@@ -1,0 +1,20 @@
+{
+ "arduino_nano": {
+  "glb": "/models/arduino_nano.glb",
+  "pinout": "/models/arduino_nano.pinout.json",
+  "title": "Arduino Nano",
+  "svg": "/models/arduino_nano/pinout.svg"
+ },
+ "arduino_uno_r3": {
+  "glb": "/models/arduino_uno_r3.glb",
+  "pinout": "/models/arduino_uno_r3.pinout.json",
+  "title": "Arduino Uno R3",
+  "svg": "/models/arduino_uno_r3/pinout.svg"
+ },
+ "esp32_s3_devkit": {
+  "glb": "/models/esp32_s3_devkit.glb",
+  "pinout": "/models/esp32_s3_devkit.pinout.json",
+  "title": "ESP32-S3 DevKitC-1 (YD-ESP32-S3 N16R8)",
+  "svg": "/models/esp32_s3_devkit/pinout.svg"
+ }
+}

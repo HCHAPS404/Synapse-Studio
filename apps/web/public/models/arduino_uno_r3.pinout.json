@@ -1,0 +1,938 @@
+{
+ "format": "synapse-pinout",
+ "version": 1,
+ "board": "arduino_uno_r3",
+ "title": "Arduino Uno R3",
+ "subtitle": "ATmega328P-AU · CH340G · micro-USB",
+ "chip": "atmega328p",
+ "size_mm": [
+  68.58,
+  53.34,
+  1.6
+ ],
+ "model": {
+  "glb": "arduino_uno_r3.glb",
+  "units": "m",
+  "up": "Y",
+  "origin": "board centre, top face of the PCB at y = 0",
+  "pin_node_prefix": "pin_",
+  "led_node_prefix": "led_"
+ },
+ "image": {
+  "file": "board_top.png",
+  "px_per_mm": 20,
+  "margin_mm": 10
+ },
+ "view": {
+  "rotate": 90
+ },
+ "headers": [
+  {
+   "id": "JDIG_H",
+   "kind": "female",
+   "pins": [
+    "SCL",
+    "SDA",
+    "AREF",
+    "GND_1",
+    "D13",
+    "D12",
+    "D11",
+    "D10",
+    "D9",
+    "D8"
+   ]
+  },
+  {
+   "id": "JDIG_L",
+   "kind": "female",
+   "pins": [
+    "D7",
+    "D6",
+    "D5",
+    "D4",
+    "D3",
+    "D2",
+    "D1",
+    "D0"
+   ]
+  },
+  {
+   "id": "JPWR",
+   "kind": "female",
+   "pins": [
+    "NC",
+    "IOREF",
+    "RESET",
+    "3V3",
+    "5V",
+    "GND_2",
+    "GND_3",
+    "VIN"
+   ]
+  },
+  {
+   "id": "JAN",
+   "kind": "female",
+   "pins": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ]
+  },
+  {
+   "id": "ICSP",
+   "kind": "male",
+   "pins": [
+    "ICSP_1_MISO",
+    "ICSP_2_5V",
+    "ICSP_3_SCK",
+    "ICSP_4_MOSI",
+    "ICSP_5_RESET",
+    "ICSP_6_GND"
+   ]
+  }
+ ],
+ "pins": [
+  {
+   "id": "SCL",
+   "label": "SCL",
+   "silk": "SCL",
+   "kind": "alias",
+   "chipPin": "PC5",
+   "functions": [
+    "i2c.scl"
+   ],
+   "names": [
+    "SCL"
+   ],
+   "header": "JDIG_H",
+   "index": 0,
+   "pos_mm": [
+    18.796,
+    50.8
+   ],
+   "node": "pin_SCL",
+   "aliasOf": "A5"
+  },
+  {
+   "id": "SDA",
+   "label": "SDA",
+   "silk": "SDA",
+   "kind": "alias",
+   "chipPin": "PC4",
+   "functions": [
+    "i2c.sda"
+   ],
+   "names": [
+    "SDA"
+   ],
+   "header": "JDIG_H",
+   "index": 1,
+   "pos_mm": [
+    21.336,
+    50.8
+   ],
+   "node": "pin_SDA",
+   "aliasOf": "A4"
+  },
+  {
+   "id": "AREF",
+   "label": "AREF",
+   "silk": "AREF",
+   "kind": "analog_ref",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "AREF"
+   ],
+   "header": "JDIG_H",
+   "index": 2,
+   "pos_mm": [
+    23.876,
+    50.8
+   ],
+   "node": "pin_AREF"
+  },
+  {
+   "id": "GND_1",
+   "label": "GND",
+   "silk": "GND",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "JDIG_H",
+   "index": 3,
+   "pos_mm": [
+    26.416,
+    50.8
+   ],
+   "node": "pin_GND_1"
+  },
+  {
+   "id": "D13",
+   "label": "D13",
+   "silk": "13",
+   "kind": "gpio",
+   "chipPin": "PB5",
+   "functions": [
+    "gpio",
+    "spi.sck"
+   ],
+   "names": [
+    "SCK",
+    "LED L",
+    "PCINT5"
+   ],
+   "header": "JDIG_H",
+   "index": 4,
+   "pos_mm": [
+    28.956,
+    50.8
+   ],
+   "node": "pin_D13",
+   "arduino": 13
+  },
+  {
+   "id": "D12",
+   "label": "D12",
+   "silk": "12",
+   "kind": "gpio",
+   "chipPin": "PB4",
+   "functions": [
+    "gpio",
+    "spi.miso"
+   ],
+   "names": [
+    "MISO",
+    "PCINT4"
+   ],
+   "header": "JDIG_H",
+   "index": 5,
+   "pos_mm": [
+    31.496,
+    50.8
+   ],
+   "node": "pin_D12",
+   "arduino": 12
+  },
+  {
+   "id": "D11",
+   "label": "D11",
+   "silk": "~11",
+   "kind": "gpio",
+   "chipPin": "PB3",
+   "functions": [
+    "gpio",
+    "pwm:timer2.a",
+    "spi.mosi"
+   ],
+   "names": [
+    "OC2A",
+    "MOSI",
+    "PCINT3"
+   ],
+   "header": "JDIG_H",
+   "index": 6,
+   "pos_mm": [
+    34.036,
+    50.8
+   ],
+   "node": "pin_D11",
+   "arduino": 11
+  },
+  {
+   "id": "D10",
+   "label": "D10",
+   "silk": "~10",
+   "kind": "gpio",
+   "chipPin": "PB2",
+   "functions": [
+    "gpio",
+    "pwm:timer1.b",
+    "spi.ss"
+   ],
+   "names": [
+    "OC1B",
+    "SS",
+    "PCINT2"
+   ],
+   "header": "JDIG_H",
+   "index": 7,
+   "pos_mm": [
+    36.576,
+    50.8
+   ],
+   "node": "pin_D10",
+   "arduino": 10
+  },
+  {
+   "id": "D9",
+   "label": "D9",
+   "silk": "~9",
+   "kind": "gpio",
+   "chipPin": "PB1",
+   "functions": [
+    "gpio",
+    "pwm:timer1.a"
+   ],
+   "names": [
+    "OC1A",
+    "PCINT1"
+   ],
+   "header": "JDIG_H",
+   "index": 8,
+   "pos_mm": [
+    39.116,
+    50.8
+   ],
+   "node": "pin_D9",
+   "arduino": 9
+  },
+  {
+   "id": "D8",
+   "label": "D8",
+   "silk": "8",
+   "kind": "gpio",
+   "chipPin": "PB0",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "ICP1",
+    "CLKO",
+    "PCINT0"
+   ],
+   "header": "JDIG_H",
+   "index": 9,
+   "pos_mm": [
+    41.656,
+    50.8
+   ],
+   "node": "pin_D8",
+   "arduino": 8
+  },
+  {
+   "id": "D7",
+   "label": "D7",
+   "silk": "7",
+   "kind": "gpio",
+   "chipPin": "PD7",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "AIN1",
+    "PCINT23"
+   ],
+   "header": "JDIG_L",
+   "index": 0,
+   "pos_mm": [
+    45.72,
+    50.8
+   ],
+   "node": "pin_D7",
+   "arduino": 7
+  },
+  {
+   "id": "D6",
+   "label": "D6",
+   "silk": "~6",
+   "kind": "gpio",
+   "chipPin": "PD6",
+   "functions": [
+    "gpio",
+    "pwm:timer0.a"
+   ],
+   "names": [
+    "OC0A",
+    "AIN0",
+    "PCINT22"
+   ],
+   "header": "JDIG_L",
+   "index": 1,
+   "pos_mm": [
+    48.26,
+    50.8
+   ],
+   "node": "pin_D6",
+   "arduino": 6
+  },
+  {
+   "id": "D5",
+   "label": "D5",
+   "silk": "~5",
+   "kind": "gpio",
+   "chipPin": "PD5",
+   "functions": [
+    "gpio",
+    "pwm:timer0.b"
+   ],
+   "names": [
+    "OC0B",
+    "T1",
+    "PCINT21"
+   ],
+   "header": "JDIG_L",
+   "index": 2,
+   "pos_mm": [
+    50.8,
+    50.8
+   ],
+   "node": "pin_D5",
+   "arduino": 5
+  },
+  {
+   "id": "D4",
+   "label": "D4",
+   "silk": "4",
+   "kind": "gpio",
+   "chipPin": "PD4",
+   "functions": [
+    "gpio"
+   ],
+   "names": [
+    "T0",
+    "XCK",
+    "PCINT20"
+   ],
+   "header": "JDIG_L",
+   "index": 3,
+   "pos_mm": [
+    53.34,
+    50.8
+   ],
+   "node": "pin_D4",
+   "arduino": 4
+  },
+  {
+   "id": "D3",
+   "label": "D3",
+   "silk": "~3",
+   "kind": "gpio",
+   "chipPin": "PD3",
+   "functions": [
+    "gpio",
+    "int:1",
+    "pwm:timer2.b"
+   ],
+   "names": [
+    "INT1",
+    "OC2B",
+    "PCINT19"
+   ],
+   "header": "JDIG_L",
+   "index": 4,
+   "pos_mm": [
+    55.88,
+    50.8
+   ],
+   "node": "pin_D3",
+   "arduino": 3
+  },
+  {
+   "id": "D2",
+   "label": "D2",
+   "silk": "2",
+   "kind": "gpio",
+   "chipPin": "PD2",
+   "functions": [
+    "gpio",
+    "int:0"
+   ],
+   "names": [
+    "INT0",
+    "PCINT18"
+   ],
+   "header": "JDIG_L",
+   "index": 5,
+   "pos_mm": [
+    58.42,
+    50.8
+   ],
+   "node": "pin_D2",
+   "arduino": 2
+  },
+  {
+   "id": "D1",
+   "label": "D1",
+   "silk": "TX→1",
+   "kind": "gpio",
+   "chipPin": "PD1",
+   "functions": [
+    "gpio",
+    "uart0.tx"
+   ],
+   "names": [
+    "TXD",
+    "PCINT17"
+   ],
+   "header": "JDIG_L",
+   "index": 6,
+   "pos_mm": [
+    60.96,
+    50.8
+   ],
+   "node": "pin_D1",
+   "arduino": 1
+  },
+  {
+   "id": "D0",
+   "label": "D0",
+   "silk": "RX←0",
+   "kind": "gpio",
+   "chipPin": "PD0",
+   "functions": [
+    "gpio",
+    "uart0.rx"
+   ],
+   "names": [
+    "RXD",
+    "PCINT16"
+   ],
+   "header": "JDIG_L",
+   "index": 7,
+   "pos_mm": [
+    63.5,
+    50.8
+   ],
+   "node": "pin_D0",
+   "arduino": 0
+  },
+  {
+   "id": "NC",
+   "label": "NC",
+   "silk": "",
+   "kind": "nc",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "NC"
+   ],
+   "header": "JPWR",
+   "index": 0,
+   "pos_mm": [
+    27.94,
+    2.54
+   ],
+   "node": "pin_NC"
+  },
+  {
+   "id": "IOREF",
+   "label": "IOREF",
+   "silk": "5V",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "IOREF"
+   ],
+   "header": "JPWR",
+   "index": 1,
+   "pos_mm": [
+    30.48,
+    2.54
+   ],
+   "node": "pin_IOREF",
+   "voltage": "5V"
+  },
+  {
+   "id": "RESET",
+   "label": "RESET",
+   "silk": "RES",
+   "kind": "control",
+   "chipPin": "PC6",
+   "functions": [
+    "reset"
+   ],
+   "names": [
+    "RESET",
+    "PCINT14"
+   ],
+   "header": "JPWR",
+   "index": 2,
+   "pos_mm": [
+    33.02,
+    2.54
+   ],
+   "node": "pin_RESET"
+  },
+  {
+   "id": "3V3",
+   "label": "3V3",
+   "silk": "3.3V",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "+3V3"
+   ],
+   "header": "JPWR",
+   "index": 3,
+   "pos_mm": [
+    35.56,
+    2.54
+   ],
+   "node": "pin_3V3",
+   "voltage": "3.3V"
+  },
+  {
+   "id": "5V",
+   "label": "5V",
+   "silk": "5V",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "+5V"
+   ],
+   "header": "JPWR",
+   "index": 4,
+   "pos_mm": [
+    38.1,
+    2.54
+   ],
+   "node": "pin_5V",
+   "voltage": "5V"
+  },
+  {
+   "id": "GND_2",
+   "label": "GND",
+   "silk": "GND",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "JPWR",
+   "index": 5,
+   "pos_mm": [
+    40.64,
+    2.54
+   ],
+   "node": "pin_GND_2"
+  },
+  {
+   "id": "GND_3",
+   "label": "GND",
+   "silk": "GND",
+   "kind": "gnd",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "JPWR",
+   "index": 6,
+   "pos_mm": [
+    43.18,
+    2.54
+   ],
+   "node": "pin_GND_3"
+  },
+  {
+   "id": "VIN",
+   "label": "VIN",
+   "silk": "VIN",
+   "kind": "power",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "VIN"
+   ],
+   "header": "JPWR",
+   "index": 7,
+   "pos_mm": [
+    45.72,
+    2.54
+   ],
+   "node": "pin_VIN",
+   "voltage": "7-12V"
+  },
+  {
+   "id": "A0",
+   "label": "A0",
+   "silk": "A0",
+   "kind": "gpio",
+   "chipPin": "PC0",
+   "functions": [
+    "gpio",
+    "adc:0"
+   ],
+   "names": [
+    "ADC0",
+    "PCINT8"
+   ],
+   "header": "JAN",
+   "index": 0,
+   "pos_mm": [
+    50.8,
+    2.54
+   ],
+   "node": "pin_A0",
+   "arduino": 14
+  },
+  {
+   "id": "A1",
+   "label": "A1",
+   "silk": "A1",
+   "kind": "gpio",
+   "chipPin": "PC1",
+   "functions": [
+    "gpio",
+    "adc:1"
+   ],
+   "names": [
+    "ADC1",
+    "PCINT9"
+   ],
+   "header": "JAN",
+   "index": 1,
+   "pos_mm": [
+    53.34,
+    2.54
+   ],
+   "node": "pin_A1",
+   "arduino": 15
+  },
+  {
+   "id": "A2",
+   "label": "A2",
+   "silk": "A2",
+   "kind": "gpio",
+   "chipPin": "PC2",
+   "functions": [
+    "gpio",
+    "adc:2"
+   ],
+   "names": [
+    "ADC2",
+    "PCINT10"
+   ],
+   "header": "JAN",
+   "index": 2,
+   "pos_mm": [
+    55.88,
+    2.54
+   ],
+   "node": "pin_A2",
+   "arduino": 16
+  },
+  {
+   "id": "A3",
+   "label": "A3",
+   "silk": "A3",
+   "kind": "gpio",
+   "chipPin": "PC3",
+   "functions": [
+    "gpio",
+    "adc:3"
+   ],
+   "names": [
+    "ADC3",
+    "PCINT11"
+   ],
+   "header": "JAN",
+   "index": 3,
+   "pos_mm": [
+    58.42,
+    2.54
+   ],
+   "node": "pin_A3",
+   "arduino": 17
+  },
+  {
+   "id": "A4",
+   "label": "A4",
+   "silk": "A4",
+   "kind": "gpio",
+   "chipPin": "PC4",
+   "functions": [
+    "gpio",
+    "adc:4",
+    "i2c.sda"
+   ],
+   "names": [
+    "ADC4",
+    "SDA",
+    "PCINT12"
+   ],
+   "header": "JAN",
+   "index": 4,
+   "pos_mm": [
+    60.96,
+    2.54
+   ],
+   "node": "pin_A4",
+   "arduino": 18
+  },
+  {
+   "id": "A5",
+   "label": "A5",
+   "silk": "A5",
+   "kind": "gpio",
+   "chipPin": "PC5",
+   "functions": [
+    "gpio",
+    "adc:5",
+    "i2c.scl"
+   ],
+   "names": [
+    "ADC5",
+    "SCL",
+    "PCINT13"
+   ],
+   "header": "JAN",
+   "index": 5,
+   "pos_mm": [
+    63.5,
+    2.54
+   ],
+   "node": "pin_A5",
+   "arduino": 19
+  },
+  {
+   "id": "ICSP_1_MISO",
+   "label": "MISO",
+   "silk": "",
+   "kind": "alias",
+   "aliasOf": "D12",
+   "chipPin": "PB4",
+   "functions": [],
+   "names": [
+    "MISO"
+   ],
+   "header": "ICSP",
+   "index": 0,
+   "pos_mm": [
+    63.64,
+    30.48
+   ],
+   "node": "pin_ICSP_1_MISO"
+  },
+  {
+   "id": "ICSP_2_5V",
+   "label": "5V",
+   "silk": "",
+   "kind": "alias",
+   "aliasOf": "5V",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "5V"
+   ],
+   "header": "ICSP",
+   "index": 1,
+   "pos_mm": [
+    66.18,
+    30.48
+   ],
+   "node": "pin_ICSP_2_5V"
+  },
+  {
+   "id": "ICSP_3_SCK",
+   "label": "SCK",
+   "silk": "",
+   "kind": "alias",
+   "aliasOf": "D13",
+   "chipPin": "PB5",
+   "functions": [],
+   "names": [
+    "SCK"
+   ],
+   "header": "ICSP",
+   "index": 2,
+   "pos_mm": [
+    63.64,
+    27.94
+   ],
+   "node": "pin_ICSP_3_SCK"
+  },
+  {
+   "id": "ICSP_4_MOSI",
+   "label": "MOSI",
+   "silk": "",
+   "kind": "alias",
+   "aliasOf": "D11",
+   "chipPin": "PB3",
+   "functions": [],
+   "names": [
+    "MOSI"
+   ],
+   "header": "ICSP",
+   "index": 3,
+   "pos_mm": [
+    66.18,
+    27.94
+   ],
+   "node": "pin_ICSP_4_MOSI"
+  },
+  {
+   "id": "ICSP_5_RESET",
+   "label": "RESET",
+   "silk": "",
+   "kind": "alias",
+   "aliasOf": "RESET",
+   "chipPin": "PC6",
+   "functions": [],
+   "names": [
+    "RESET"
+   ],
+   "header": "ICSP",
+   "index": 4,
+   "pos_mm": [
+    63.64,
+    25.4
+   ],
+   "node": "pin_ICSP_5_RESET"
+  },
+  {
+   "id": "ICSP_6_GND",
+   "label": "GND",
+   "silk": "",
+   "kind": "alias",
+   "aliasOf": "GND_1",
+   "chipPin": null,
+   "functions": [],
+   "names": [
+    "GND"
+   ],
+   "header": "ICSP",
+   "index": 5,
+   "pos_mm": [
+    66.18,
+    25.4
+   ],
+   "node": "pin_ICSP_6_GND"
+  }
+ ],
+ "leds": [
+  {
+   "id": "L",
+   "node": "led_L",
+   "chipPin": "PB5"
+  },
+  {
+   "id": "ON",
+   "node": "led_ON",
+   "chipPin": null
+  },
+  {
+   "id": "TX",
+   "node": "led_TX",
+   "chipPin": null
+  },
+  {
+   "id": "RX",
+   "node": "led_RX",
+   "chipPin": null
+  }
+ ]
+}
