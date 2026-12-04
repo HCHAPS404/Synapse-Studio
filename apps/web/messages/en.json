@@ -839,6 +839,16 @@
     "newBench": "New bench",
     "newName": "Lab bench",
     "onBench": "On the bench",
-    "fitView": "Fit the view to the bench"
+    "fitView": "Fit the view to the bench",
+    "modelOf": "3D model: {title}.",
+    "model": {
+      "scara_400": "four-axis SCARA arm, 400 mm reach",
+      "servo_bench": "servo training bench with a 15-switch, 11-lamp panel"
+    },
+    "panelTitle": "Front panel",
+    "panelHint": "Flip a switch here or click it on the bench; the lamps show the outputs.",
+    "panelRunFirst": "Press Run to use the switches. Each port of the program sits on the switch or lamp of its address.",
+    "panelSwitch": "switch {n}",
+    "panelLamp": "lamp {n}"
   }
 }

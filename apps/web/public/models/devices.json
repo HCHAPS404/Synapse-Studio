@@ -1,0 +1,56 @@
+{
+ "generic_scara": {
+  "id": "scara_400",
+  "kind": "robot",
+  "glb": "/models/scara_400.glb",
+  "title": "Four-axis SCARA arm, 400 mm reach",
+  "size": [
+   0.858,
+   0.14
+  ],
+  "inputs": [],
+  "outputs": [],
+  "plug": "base"
+ },
+ "yaskawa_mp2600iec": {
+  "id": "servo_bench",
+  "kind": "plc",
+  "glb": "/models/servo_bench.glb",
+  "title": "Servo training bench",
+  "size": [
+   0.496,
+   0.483
+  ],
+  "inputs": [
+   "sw_I1",
+   "sw_I2",
+   "sw_I3",
+   "sw_I4",
+   "sw_I5",
+   "sw_I6",
+   "sw_I7",
+   "sw_I8",
+   "sw_I9",
+   "sw_I10",
+   "sw_I11",
+   "sw_I12",
+   "sw_I13",
+   "sw_I14",
+   "sw_I15"
+  ],
+  "outputs": [
+   "pilot_O1",
+   "pilot_O2",
+   "pilot_O3",
+   "pilot_O4",
+   "pilot_O5",
+   "pilot_O6",
+   "pilot_O7",
+   "pilot_O8",
+   "pilot_O9",
+   "pilot_O10",
+   "pilot_O11"
+  ],
+  "plug": "aux_terminals"
+ }
+}

@@ -5,6 +5,8 @@
 //   -> public/models/<board>/pinout.svg   Martin's pinout diagram (sanitized, English texts)
 //   -> public/models/<board>/board_top.webp
 //   -> public/models/index.json           board -> files
+//   <models dir>/**/robot.json | bench.json + their .glb (robot arm, PLC bench)
+//   -> public/models/<name>.glb, public/models/devices.json   device manifest -> model
 // Node names, geometry and materials are not changed. The source folder comes from
 // SYNAPSE_MODELS_DIR or from apps/web/.env.local (git-ignored); without it the step is
 // skipped and the committed public/models/ is used as it is (CI, Vercel).
@@ -169,3 +171,91 @@ const published = Object.fromEntries(Object.entries(index).filter(([b]) => LOGO_
 writeFileSync(path.join(out, "index.json"), `${JSON.stringify(published, null, 1)}\n`);
 writeFileSync(path.join(out, "index.local.json"), `${JSON.stringify(index, null, 1)}\n`);
 console.log(`models ready: ${Object.keys(index).length} (${Object.keys(published).length} published)`);
+
+// Device models for the lab bench (lab-bench B-R3 v2): Martin's robot arm and PLC
+// training bench, each described by its own JSON (`robot.json`, `bench.json`), and the
+// device manifests (devices/**) that are drawn with it. 2026-12-04: both checked for
+// third-party marks: no logos or maker names; the plate labels are generic English
+// ("AMPLIFIER", "DIGITAL INPUTS PORT", "I-1"…) and the HMI picture is generic.
+const DEVICE_MODELS = {
+  scara_400: { for: ["generic_scara"], title: "Four-axis SCARA arm, 400 mm reach", plug: "base" },
+  servo_bench: { for: ["yaskawa_mp2600iec"], title: "Servo training bench", plug: "aux_terminals" },
+};
+/**
+ * Footprint (x, z) in metres of a .glb at rest: the box of every mesh's POSITION bounds
+ * through its node's world transform (glTF is y-up, so z is the depth on the bench).
+ */
+function footprint(file) {
+  const buf = readFileSync(file);
+  const gltf = JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString("utf8"));
+  const mul = (a, b) => {
+    const o = new Array(16).fill(0);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
+    return o;
+  };
+  const local = (n) => {
+    if (n.matrix) return n.matrix;
+    const [x, y, z, w] = n.rotation ?? [0, 0, 0, 1];
+    const [sx, sy, sz] = n.scale ?? [1, 1, 1];
+    const [tx, ty, tz] = n.translation ?? [0, 0, 0];
+    return [
+      (1 - 2 * (y * y + z * z)) * sx, 2 * (x * y + z * w) * sx, 2 * (x * z - y * w) * sx, 0,
+      2 * (x * y - z * w) * sy, (1 - 2 * (x * x + z * z)) * sy, 2 * (y * z + x * w) * sy, 0,
+      2 * (x * z + y * w) * sz, 2 * (y * z - x * w) * sz, (1 - 2 * (x * x + y * y)) * sz, 0,
+      tx, ty, tz, 1,
+    ];
+  };
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  const visit = (i, parent) => {
+    const n = gltf.nodes[i];
+    const m = mul(parent, local(n));
+    for (const p of n.mesh !== undefined ? gltf.meshes[n.mesh].primitives : []) {
+      const a = gltf.accessors[p.attributes.POSITION];
+      for (const cx of [a.min[0], a.max[0]])
+        for (const cy of [a.min[1], a.max[1]])
+          for (const cz of [a.min[2], a.max[2]])
+            for (let k = 0; k < 3; k++) {
+              const v = m[k] * cx + m[4 + k] * cy + m[8 + k] * cz + m[12 + k];
+              lo[k] = Math.min(lo[k], v);
+              hi[k] = Math.max(hi[k], v);
+            }
+    }
+    for (const c of n.children ?? []) visit(c, m);
+  };
+  const I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  for (const r of gltf.scenes[gltf.scene ?? 0].nodes) visit(r, I);
+  return [+(hi[0] - lo[0]).toFixed(3), +(hi[2] - lo[2]).toFixed(3)];
+}
+
+const devices = {};
+for (const descPath of findAll(src, (f) => f === "robot.json" || f === "bench.json")) {
+  const desc = JSON.parse(readFileSync(descPath, "utf8"));
+  const name = String(desc.name ?? "").replace(/[^a-z0-9_]/gi, "");
+  const spec = DEVICE_MODELS[name];
+  const glb = desc.glb?.file ? path.join(path.dirname(descPath), desc.glb.file) : null;
+  if (!spec || !glb || !existsSync(glb)) continue;
+  const tmp = path.join(out, `${name}.tmp.glb`);
+  const dest = path.join(out, `${name}.glb`);
+  tool(["resize", glb, tmp, "--width", "2048", "--height", "2048"]);
+  tool(["webp", tmp, dest]);
+  rmSync(tmp);
+  const robot = desc.synapse_robot;
+  // The whole model at rest (an arm at its zero pose with its conduit), as the bench
+  // centres it, so the layout keeps other items out of its reach.
+  const size = footprint(dest);
+  const entry = {
+    id: name,
+    kind: robot ? "robot" : "plc",
+    glb: `/models/${name}.glb`,
+    title: spec.title,
+    size,
+    inputs: (desc.digital_inputs?.items ?? []).map((i) => i.node),
+    outputs: (desc.digital_outputs?.items ?? []).map((o) => o.node),
+    plug: spec.plug,
+  };
+  for (const device of spec.for) devices[device] = entry;
+  console.log(`models: ${name} (${spec.for.join(", ")}): ${(statSync(glb).size / 1024).toFixed(0)} KB -> ${(statSync(dest).size / 1024).toFixed(0)} KB`);
+}
+writeFileSync(path.join(out, "devices.json"), `${JSON.stringify(devices, null, 1)}\n`);
+console.log(`device models ready: ${Object.keys(devices).length}`);

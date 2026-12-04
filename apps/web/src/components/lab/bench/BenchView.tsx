@@ -18,17 +18,20 @@ import {
   isSensor,
   library,
   moveItem,
+  panelId,
   parseBench,
   partRole,
   pinsFor,
   placeAll,
+  portNodes,
   removeItem,
+  withPanelInputs,
   type BenchItem,
   type LibraryEntry,
   type LibraryGroup,
 } from "@/lib/bench";
 import { useCommands, type Command } from "@/lib/commands";
-import { loadBoardModel, type BoardModel } from "@/lib/models";
+import { loadBoardModel, loadDeviceModels, type BoardModel, type DeviceModel } from "@/lib/models";
 import { PARTS, PART_PINS, POT_MAX, addPart, addWire, driverOf, parseParts, partValueAt, partsText, press, removePart, scenarios, type Action, type Part, type PartKind } from "@/lib/parts";
 import { ioType, parseIo, setIo } from "@/lib/pinRoles";
 import { addDevice, getProject, saveProject, toIdent, writeFile, type DeviceKind, type Project, type ProjectDevice } from "@/lib/projects";
@@ -84,11 +87,14 @@ export function BenchView({ projectId }: { projectId: string }) {
   const [actions, setActions] = useState<Action[]>([]);
   const [wireTo, setWireTo] = useState<{ device: string; pin: string }>({ device: "", pin: "" });
   const [fitKey, setFitKey] = useState(0);
+  // Device manifest -> its own model (robot arm, PLC bench); `null` until loaded.
+  const [kits, setKits] = useState<Record<string, DeviceModel> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     void getProject(projectId).then((p) => (p ? setProject(p) : setMissing(true)));
     void loadTargets().then(setTargets);
+    void loadDeviceModels().then(setKits);
   }, [projectId]);
 
   const update = (next: Project) => {
@@ -142,10 +148,28 @@ export function BenchView({ projectId }: { projectId: string }) {
   const parts = useMemo(() => parseParts(project?.files[PARTS]), [project]);
   const bench = useMemo(() => parseBench(project?.files[BENCH]), [project]);
   const devices = useMemo(() => project?.devices ?? [], [project]);
+  // Half extents of devices drawn with a model of their own, for the layout.
+  const halfOf = useMemo(() => {
+    const byId = new Map(devices.map((d) => [d.id, kits?.[d.type]?.size] as const));
+    return (id: string): [number, number] | undefined => {
+      const s = byId.get(id);
+      return s ? [s[0] / 2, s[1] / 2] : undefined;
+    };
+  }, [devices, kits]);
   const placed = useMemo(
-    () => ({ ...placeAll(bench, devices.map((d) => d.id), parts.parts.map((p) => p.id)), ...draft }),
-    [bench, devices, parts, draft],
+    () => ({ ...placeAll(bench, devices.map((d) => d.id), parts.parts.map((p) => p.id), halfOf), ...draft }),
+    [bench, devices, parts, draft, halfOf],
   );
+  // Port -> model node of each device with its own model (stable during a run).
+  const kitNodes = useMemo(() => {
+    const out: Record<string, Record<string, string>> = {};
+    if (!project || !kits) return out;
+    for (const d of devices) {
+      const kit = kits[d.type];
+      if (kit) out[d.id] = portNodes(devicePorts(project, d), project.files[`src/${d.id}.neuron`] ?? "", kit);
+    }
+    return out;
+  }, [project, devices, kits]);
   const lib = useMemo(() => (targets ? library(targets) : []), [targets]);
 
   /** Pins of a device a part can plug into: board pins, or the PLC/robot ports. */
@@ -196,7 +220,13 @@ export function BenchView({ projectId }: { projectId: string }) {
       id = withPart.parts.at(-1)?.id ?? entry.part;
       next = writeFile(next, PARTS, partsText(withPart));
     }
-    const spots = placeAll({ ...bench, items: placed }, [...devices.map((d) => d.id), ...(entry.what === "device" ? [id] : [])], [...parts.parts.map((p) => p.id), ...(entry.what === "part" ? [id] : [])]);
+    const newKit = entry.what === "device" ? kits?.[entry.type]?.size : undefined;
+    const spots = placeAll(
+      { ...bench, items: placed },
+      [...devices.map((d) => d.id), ...(entry.what === "device" ? [id] : [])],
+      [...parts.parts.map((p) => p.id), ...(entry.what === "part" ? [id] : [])],
+      (x) => (x === id && newKit ? [newKit[0] / 2, newKit[1] / 2] : halfOf(x)),
+    );
     const spot = at ? { x: at.x, z: at.z, rot: 0 } : (spots[id] ?? { x: 0, z: 0, rot: 0 });
     next = writeFile(next, BENCH, benchText(moveItem({ ...bench, items: spots }, id, spot)));
     update(next);
@@ -264,7 +294,7 @@ export function BenchView({ projectId }: { projectId: string }) {
     setPlaying(false);
     const start = sensorStart();
     setActions(start);
-    const r = await simulateSystem(project, SIM_NS, realRunner, scenarios(parts, start));
+    const r = await simulateSystem(project, SIM_NS, realRunner, withPanelInputs(scenarios(parts, start), start));
     setSim(r);
     setSimT(0);
     setRunning(false);
@@ -277,7 +307,25 @@ export function BenchView({ projectId }: { projectId: string }) {
     if (!project) return;
     const next = [...actions, ...more].sort((a, b) => a.t_ns - b.t_ns);
     setActions(next);
-    setSim(await simulateSystem(project, SIM_NS, realRunner, scenarios(parts, next)));
+    setSim(await simulateSystem(project, SIM_NS, realRunner, withPanelInputs(scenarios(parts, next), next)));
+  };
+
+  /** Value of a device input now: its panel switch, or the part wired to it. */
+  const inputOn = (deviceId: string, port: string): boolean => {
+    const own = partValueAt(actions, panelId(deviceId, port), simT);
+    if (own !== null) return isOn(own);
+    const w = parts.wires.find((x) => x.to.node === deviceId && x.to.port === port);
+    return w ? isOn(partValueAt(actions, w.from.node, simT)) : false;
+  };
+
+  /** Flips a switch on a device's own panel during the run (B-R6 v2). */
+  const flipPanel = (deviceId: string, port: string) => {
+    if (!sim) return;
+    void act([{ t_ns: simT, part: panelId(deviceId, port), value: inputOn(deviceId, port) ? "false" : "true" }]);
+  };
+  const flipPanelNode = (deviceId: string, node: string) => {
+    const port = Object.entries(kitNodes[deviceId] ?? {}).find(([, n]) => n === node)?.[0];
+    if (port) flipPanel(deviceId, port);
   };
 
   const use = (id: string) => {
@@ -336,14 +384,28 @@ export function BenchView({ projectId }: { projectId: string }) {
   if (!project || !targets) return <p className={styles.center}>{t("loading")}</p>;
 
   // ------------------------------------------------------------------ scene data
+  /** Node -> on for a device's own model during the run: lamps of outputs, switches of inputs. */
+  const kitOn = (d: ProjectDevice, nodes: Record<string, string>): Record<string, boolean> => {
+    if (!sim) return {};
+    const dir = new Map(devicePorts(project, d).map((p) => [p.name, p.direction]));
+    const on: Record<string, boolean> = {};
+    for (const [port, node] of Object.entries(nodes)) {
+      if (dir.get(port) === "out") on[node] = isOn(valueAt(sim.events[d.id], port, simT));
+      else if (dir.get(port) === "in") on[node] = inputOn(d.id, port);
+    }
+    return on;
+  };
   const sceneDevices: SceneDevice[] = devices.map((d) => {
-    const b = boardOf(d);
+    const kit = kits ? (kits[d.type] ?? null) : undefined;
+    const nodes = kitNodes[d.id] ?? {};
     return {
       id: d.id,
       device: d,
-      model: b ? models[b.name] : null,
-      pins: pinsOf(d).map((p) => p.label),
+      // The board model of an MCU or FPGA, or of a host computer that has one (Pi 5).
+      model: models[boardOf(d)?.name ?? targets.devices.find((m) => m.name === d.type)?.target ?? d.type],
+      pins: kit ? Object.keys(nodes) : pinsOf(d).map((p) => p.label),
       at: placed[d.id] ?? { x: 0, z: 0, rot: 0 },
+      kit: kit ? { model: kit, nodes, on: kitOn(d, nodes) } : kit,
     };
   });
   const sceneParts: ScenePart[] = parts.parts.map((p) => ({ id: p.id, part: p, value: sim ? partValue(p.id) : null, at: placed[p.id] ?? { x: 0, z: 0, rot: 0 } }));
@@ -362,6 +424,15 @@ export function BenchView({ projectId }: { projectId: string }) {
 
   const selPart = parts.parts.find((p) => p.id === selected) ?? null;
   const selDevice = devices.find((d) => d.id === selected) ?? null;
+  const selKit = selDevice ? (kits?.[selDevice.type] ?? null) : null;
+  // The ports of the selected device that sit on a switch or a lamp of its panel.
+  const selPanel =
+    selDevice && selKit
+      ? devicePorts(project, selDevice).flatMap((p) => {
+          const node = kitNodes[selDevice.id]?.[p.name];
+          return node && node !== selKit.plug && (p.direction === "in" || p.direction === "out") ? [{ port: p.name, node, dir: p.direction }] : [];
+        })
+      : [];
   const hovered = hover ? (parts.parts.find((p) => p.id === hover) ? tk(parts.parts.find((p) => p.id === hover)?.kind ?? "led") : friendlyName(devices.find((d) => d.id === hover)?.type ?? "")) : null;
 
   const q = query.trim().toLowerCase();
@@ -475,6 +546,7 @@ export function BenchView({ projectId }: { projectId: string }) {
               });
             }}
             onUse={use}
+            onUseDevice={flipPanelNode}
             onDrop={(key, x, z) => {
               const e = lib.find((l) => l.key === key);
               if (e) add(e, { x, z });
@@ -567,6 +639,35 @@ export function BenchView({ projectId }: { projectId: string }) {
                     {t("openCode")}
                   </ButtonLink>
                 </div>
+                {selKit && <p className={styles.note}>{t("modelOf", { title: t.has(`model.${selKit.id}`) ? t(`model.${selKit.id}`) : selKit.title })}</p>}
+                {selKit && selPanel.length > 0 && (
+                  <section className={sim ? styles.live : undefined}>
+                    <h3 className={styles.sectionTitle}>{t("panelTitle")}</h3>
+                    <p className={styles.note}>{sim ? t("panelHint") : t("panelRunFirst")}</p>
+                    <ul className={styles.panelList}>
+                      {selPanel.map(({ port, node, dir }) => {
+                        const on = sim ? (dir === "in" ? inputOn(selDevice.id, port) : isOn(valueAt(sim.events[selDevice.id], port, simT))) : false;
+                        const word = on ? t("on") : t("off");
+                        return (
+                          <li key={port}>
+                            <span className="mono">{port}</span>
+                            <span className={styles.muted}>{t(dir === "in" ? "panelSwitch" : "panelLamp", { n: node.replace(/^(sw_|pilot_)/, "") })}</span>
+                            {dir === "in" ? (
+                              <Button size="sm" variant={on ? "primary" : "secondary"} icon="sliders" disabled={!sim} onClick={() => flipPanel(selDevice.id, port)}>
+                                {word}
+                              </Button>
+                            ) : (
+                              <span className={styles.state} data-on={on}>
+                                <Icon name={on ? "success" : "circle"} size={14} />
+                                {word}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                )}
                 <h3 className={styles.sectionTitle}>{t("wiredParts")}</h3>
                 {parts.wires.filter((w) => w.from.node === selDevice.id || w.to.node === selDevice.id).length === 0 ? (
                   <p className={styles.note}>{t("noWires")}</p>

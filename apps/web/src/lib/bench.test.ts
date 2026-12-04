@@ -1,7 +1,7 @@
 // The 3D lab bench data (lab-bench B-R4, B-R7).
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { FOOTPRINT, SENSORS, TABLE, benchText, moveItem, parseBench, partRole, placeAll, type SensorKind } from "./bench";
+import { FOOTPRINT, SENSORS, TABLE, benchText, moveItem, panelId, parseBench, partRole, placeAll, portNodes, withPanelInputs, type SensorKind } from "./bench";
 
 const kinds: SensorKind[] = ["temp", "light", "distance"];
 
@@ -30,28 +30,84 @@ describe("sensors", () => {
 
 describe("bench layout", () => {
   it("gives every device and part a spot on the table where footprints do not overlap", () => {
+    // Up to two big devices (a PLC bench, a robot arm), boards and parts.
+    const big = fc.tuple(fc.double({ min: 0.05, max: 0.23, noNaN: true }), fc.double({ min: 0.05, max: 0.23, noNaN: true }));
     fc.assert(
-      fc.property(fc.integer({ min: 0, max: 8 }), fc.integer({ min: 0, max: 24 }), (nd, np) => {
-        const devices = Array.from({ length: nd }, (_, i) => `d${i}`);
+      fc.property(fc.array(big, { maxLength: 2 }), fc.integer({ min: 0, max: 6 }), fc.integer({ min: 0, max: 20 }), (bigs, nd, np) => {
+        const sizes = new Map<string, [number, number]>(bigs.map((h, i) => [`b${i}`, h]));
+        const devices = [...sizes.keys(), ...Array.from({ length: nd }, (_, i) => `d${i}`)];
         const parts = Array.from({ length: np }, (_, i) => `p${i}`);
-        const all = placeAll({ version: 1, items: {} }, devices, parts);
+        const all = placeAll({ version: 1, items: {} }, devices, parts, (id) => sizes.get(id));
         const ids = [...devices, ...parts];
-        const half = (id: string) => (id.startsWith("d") ? FOOTPRINT.device : FOOTPRINT.part);
+        const half = (id: string): [number, number] =>
+          sizes.get(id) ?? (id.startsWith("d") ? [FOOTPRINT.device, FOOTPRINT.device] : [FOOTPRINT.part, FOOTPRINT.part]);
         for (const id of ids) {
           const it = all[id];
           expect(it).toBeDefined();
-          expect(Math.abs(it?.x ?? 99) + half(id)).toBeLessThanOrEqual(TABLE.w / 2);
-          expect(Math.abs(it?.z ?? 99) + half(id)).toBeLessThanOrEqual(TABLE.d / 2);
+          expect(Math.abs(it?.x ?? 99) + half(id)[0]).toBeLessThanOrEqual(TABLE.w / 2);
+          expect(Math.abs(it?.z ?? 99) + half(id)[1]).toBeLessThanOrEqual(TABLE.d / 2);
         }
         for (const a of ids)
           for (const b of ids) {
             if (a >= b) continue;
             const [p, q] = [all[a], all[b]];
-            const gap = half(a) + half(b) - 1e-9;
-            expect(Math.abs((p?.x ?? 0) - (q?.x ?? 0)) >= gap || Math.abs((p?.z ?? 0) - (q?.z ?? 0)) >= gap).toBe(true);
+            const apart =
+              Math.abs((p?.x ?? 0) - (q?.x ?? 0)) >= half(a)[0] + half(b)[0] - 1e-9 || Math.abs((p?.z ?? 0) - (q?.z ?? 0)) >= half(a)[1] + half(b)[1] - 1e-9;
+            expect(apart).toBe(true);
           }
       }),
     );
+  });
+
+  it("fits the real SCARA arm and PLC bench with boards and parts, apart", () => {
+    // Footprints measured from the models (public/models/devices.json).
+    const sizes = new Map<string, [number, number]>([
+      ["plc", [0.496 / 2, 0.483 / 2]],
+      ["robot", [0.858 / 2, 0.14 / 2]],
+    ]);
+    const devices = ["plc", "robot", "uno", "mega", "pico"];
+    const parts = Array.from({ length: 10 }, (_, i) => `p${i}`);
+    const all = placeAll({ version: 1, items: {} }, devices, parts, (id) => sizes.get(id));
+    const half = (id: string): [number, number] => sizes.get(id) ?? (parts.includes(id) ? [FOOTPRINT.part, FOOTPRINT.part] : [FOOTPRINT.device, FOOTPRINT.device]);
+    const ids = [...devices, ...parts];
+    for (const a of ids) {
+      const p = all[a];
+      expect(Math.abs(p?.x ?? 99) + half(a)[0]).toBeLessThanOrEqual(TABLE.w / 2);
+      expect(Math.abs(p?.z ?? 99) + half(a)[1]).toBeLessThanOrEqual(TABLE.d / 2);
+      for (const b of ids) {
+        if (a >= b) continue;
+        const q = all[b];
+        const apart = Math.abs((p?.x ?? 0) - (q?.x ?? 0)) >= half(a)[0] + half(b)[0] || Math.abs((p?.z ?? 0) - (q?.z ?? 0)) >= half(a)[1] + half(b)[1];
+        expect(apart).toBe(true);
+      }
+    }
+  });
+
+  it("puts PLC inputs on the switch of their address and outputs on their lamp", () => {
+    const model = { inputs: ["sw_I1", "sw_I2", "sw_I3", "sw_I9"], outputs: ["pilot_O1", "pilot_O2"], plug: "terminals" };
+    const src = ["inputs:", "  start: bool @ %I0.1", "  stop: bool", "outputs:", "  motor: bool @ %QX0.0", "  lamp: bool @ %Q0.0", ""].join("\n");
+    const nodes = portNodes(
+      [
+        { name: "start", direction: "in" },
+        { name: "stop", direction: "in" },
+        { name: "motor", direction: "out" },
+        { name: "lamp", direction: "out" },
+        { name: "data", direction: "inout" },
+      ],
+      src,
+      model,
+    );
+    expect(nodes).toEqual({ start: "sw_I2", stop: "sw_I1", motor: "pilot_O1", lamp: "pilot_O2", data: "terminals" });
+  });
+
+  it("adds panel switch actions to the scenario of their device, in time order", () => {
+    const base = { plc: ["at 5 ns: start = true"] };
+    const out = withPanelInputs(base, [
+      { t_ns: 9, part: panelId("plc", "stop"), value: "true" },
+      { t_ns: 1, part: panelId("plc", "stop"), value: "false" },
+      { t_ns: 3, part: "button", value: "true" },
+    ]);
+    expect(out).toEqual({ plc: ["at 1 ns: stop = false", "at 5 ns: start = true", "at 9 ns: stop = true"] });
   });
 
   it("keeps items on the table and survives a save and load", () => {

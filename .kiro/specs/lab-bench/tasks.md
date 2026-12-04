@@ -6,6 +6,7 @@
 - [x] LB4 Run on the bench: controls, sensor environment, live outputs (B-R6)
 - [x] LB5 View switch with the diagram; "New bench" from `/lab`; messages en/es (B-R1, B-R8)
 - [x] LB6 Checks and screenshots; kiro-log, roadmap (B-R9)
+- [x] LB7 Martin's SCARA arm and PLC training bench on the bench; panel switches and lamps in the run; 1.6 × 0.8 m bench with a size-aware layout (B-R3 v2, B-R6 v2)
 
 ## Results (2026-12-04)
 
@@ -32,3 +33,29 @@
   values the user sets (no co-simulation with the engine models). Each part has one
   signal cable. A bench run with a program that reads the button was not clicked through
   in the browser; the integration test covers that path.
+
+## Results of LB7 (2026-12-04)
+
+- **Done:**
+  - `build-models.mjs` imports `scara_400` (for `generic_scara`) and `servo_bench`
+    (for `yaskawa_mp2600iec`) into `public/models/` plus `devices.json`. Both were
+    checked for third-party marks: no logos or maker names; the plate labels are
+    generic English and the HMI picture is generic.
+  - `develop` is merged into this branch, so the MP2600iec manifest and the committed
+    models are here too.
+  - New code: `loadDeviceModels`, `portNodes`, `withPanelInputs`, the size-aware
+    `placeAll`, `GlbDevice`/`DeviceRig`, panel switches in the 3D view and in the
+    inspector, and the en/es messages.
+  - Footprints are measured from each `.glb` at rest (the arm with its conduit is
+    0.858 × 0.14 m, the bench 0.496 × 0.483 m). The first estimate from the JSON
+    (0.49 m) let the arm reach over the bench in the browser.
+  - Unlit lamps are a dark lens; lit ones glow.
+  - 134 web tests, typecheck and lint are green, including a property test with two big
+    devices and a case with the real arm, the bench, 3 boards and 10 parts.
+- **Checked in the browser:** the MP2600iec, the SCARA and an Uno sit side by side. On
+  the default PLC program, Run and then flipping `start` (switch I1) turned `motor`
+  (lamp O1) on, with no run errors.
+- **Open:**
+  - The arm does not move with the program (out of scope).
+  - The generic IEC and S7 PLCs and the 6-axis robot keep their generic models.
+  - The toggle direction and the lamp glow are only checked at full-bench zoom.

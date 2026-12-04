@@ -4,14 +4,14 @@
 // their pins, dragging on the bench plane and dropping from the library.
 import { Canvas, useThree } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, PerspectiveCamera, Plane, Raycaster, Vector2, Vector3, type Camera } from "three";
+import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, PerspectiveCamera, Plane, Raycaster, Vector2, Vector3, type Camera, type Object3D } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { FOOTPRINT, TABLE, type BenchItem } from "@/lib/bench";
-import type { BoardModel } from "@/lib/models";
+import type { BoardModel, DeviceModel } from "@/lib/models";
 import type { Part } from "@/lib/parts";
 import type { ProjectDevice } from "@/lib/projects";
 import { useTokenColor } from "@/lib/tokens";
-import { Footprint, GenericDevice, GlbBoard, PART_HALF, PartModel, type DeviceShape } from "./models";
+import { Footprint, GenericDevice, GlbBoard, GlbDevice, PART_HALF, PartModel, switchNode, type DeviceShape } from "./models";
 
 export interface SceneDevice {
   id: string;
@@ -21,6 +21,8 @@ export interface SceneDevice {
   /** Pin labels a cable may plug into (for the generic models' anchors). */
   pins: string[];
   at: BenchItem;
+  /** A model of the device itself (robot arm, PLC bench), drawn instead of a board. */
+  kit?: { model: DeviceModel; nodes: Record<string, string>; on: Record<string, boolean> } | null;
 }
 
 export interface ScenePart {
@@ -158,6 +160,7 @@ export function BenchScene({
   onMove,
   onMoveEnd,
   onUse,
+  onUseDevice,
   onDrop,
   live,
   label,
@@ -176,6 +179,8 @@ export function BenchScene({
   onMoveEnd: (id: string) => void;
   /** A click on a part during a run (press a button, flip a switch). */
   onUse: (id: string) => void;
+  /** A click on a switch of a device's own panel during a run (`sw_I<n>` node). */
+  onUseDevice: (device: string, node: string) => void;
   /** A library item dropped at a bench point. */
   onDrop: (key: string, x: number, z: number) => void;
   live: boolean;
@@ -202,10 +207,12 @@ export function BenchScene({
   // The model's shape is memoized, so the same value arriving again changes nothing.
   const setShape = useCallback((id: string, s: DeviceShape) => setShapes((all) => (all[id] === s ? all : { ...all, [id]: s })), []);
 
-  const start = (id: string, at: BenchItem, point: Vector3) => {
+  const start = (id: string, at: BenchItem, point: Vector3, hit: Object3D | null = null) => {
     onSelect(id);
     if (live) {
-      onUse(id);
+      const sw = switchNode(hit);
+      if (sw) onUseDevice(id, sw);
+      else onUse(id);
       return;
     }
     drag.current = { id, dx: point.x - at.x, dz: point.z - at.z, moved: false };
@@ -295,7 +302,7 @@ export function BenchScene({
         <Grid color="#335047" />
 
         {devices.map((d) => {
-          const size = shapes[d.id]?.size ?? [0.07, 0.054];
+          const size = shapes[d.id]?.size ?? d.kit?.model.size ?? [0.07, 0.054];
           return (
             <group
               key={d.id}
@@ -303,7 +310,7 @@ export function BenchScene({
               rotation={[0, rad(d.at.rot), 0]}
               onPointerDown={(e) => {
                 e.stopPropagation();
-                start(d.id, d.at, e.point);
+                start(d.id, d.at, e.point, e.object);
               }}
               onPointerOver={(e) => {
                 e.stopPropagation();
@@ -312,7 +319,9 @@ export function BenchScene({
               onPointerOut={() => onHover(null)}
             >
               <Suspense fallback={<Footprint w={size[0]} d={size[1]} color={accent} opacity={0.12} />}>
-                {d.model === undefined ? (
+                {d.kit ? (
+                  <GlbDevice model={d.kit.model} nodes={d.kit.nodes} on={d.kit.on} onReady={(s) => setShape(d.id, s)} />
+                ) : d.kit === undefined || d.model === undefined ? (
                   <Footprint w={size[0]} d={size[1]} color={accent} opacity={0.12} />
                 ) : d.model ? (
                   <GlbBoard model={d.model} onReady={(s) => setShape(d.id, s)} />

@@ -839,6 +839,16 @@
     "newBench": "Nuevo banco",
     "newName": "Banco de laboratorio",
     "onBench": "En el banco",
-    "fitView": "Encuadrar el banco"
+    "fitView": "Encuadrar el banco",
+    "modelOf": "Modelo 3D: {title}.",
+    "model": {
+      "scara_400": "brazo SCARA de cuatro ejes, alcance de 400 mm",
+      "servo_bench": "banco de entrenamiento de servo con panel de 15 interruptores y 11 lámparas"
+    },
+    "panelTitle": "Panel frontal",
+    "panelHint": "Cambia un interruptor aquí o haz clic en él sobre el banco; las lámparas muestran las salidas.",
+    "panelRunFirst": "Pulsa Ejecutar para usar los interruptores. Cada puerto del programa está en el interruptor o la lámpara de su dirección.",
+    "panelSwitch": "interruptor {n}",
+    "panelLamp": "lámpara {n}"
   }
 }

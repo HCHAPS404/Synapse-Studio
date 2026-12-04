@@ -9,11 +9,17 @@ import type { BoardPin, TargetIndex } from "@/lib/targets";
 
 export const BENCH = "system.bench.json";
 
-/** Bench top in metres: x from −W/2 to W/2 (left to right), z from −D/2 (back) to D/2. */
-export const TABLE = { w: 1.0, d: 0.6 };
+/**
+ * Bench top in metres: x from −W/2 to W/2 (left to right), z from −D/2 (back) to D/2.
+ * A lab workbench: room for a PLC training bench and a robot arm next to the boards.
+ */
+export const TABLE = { w: 1.6, d: 0.8 };
 
 /** Half of the square an item takes on the bench, for the layout and the camera. */
 export const FOOTPRINT = { device: 0.065, part: 0.025 };
+
+/** Half extents (x, z) of an item on the bench. */
+export type Half = [number, number];
 
 export interface BenchItem {
   x: number;
@@ -59,25 +65,55 @@ export function clampItem(it: BenchItem): BenchItem {
   return { x: Math.min(hx, Math.max(-hx, it.x)), z: Math.min(hz, Math.max(-hz, it.z)), rot: ((it.rot % 360) + 360) % 360 };
 }
 
+const STEP = 0.02;
+const GAP = 0.01;
+const EDGE = 0.01;
+const range = (from: number, to: number) => {
+  const out: number[] = [];
+  for (let v = from; from <= to ? v <= to + 1e-9 : v >= to - 1e-9; v += from <= to ? STEP : -STEP) out.push(Math.round(v * 1000) / 1000);
+  return out;
+};
+
 /**
  * Positions for every device and part: saved ones as they are, new ones on the first
- * spot whose footprint is free (devices in rows at the back, starting in the middle;
- * parts in rows in front of them, left to right, as on a real bench).
+ * spot where their footprint fits on the table without touching another one. Devices
+ * go to the back, from the middle outwards; parts go in rows in front of them, left to
+ * right, as on a real bench. `half` gives each item's half extents (x, z) at rot 0.
  */
-export function placeAll(b: Bench, devices: string[], parts: string[]): Record<string, BenchItem> {
+export function placeAll(b: Bench, devices: string[], parts: string[], half?: (id: string) => Half | undefined): Record<string, BenchItem> {
   const out: Record<string, BenchItem> = { ...b.items };
   const isDevice = new Set(devices);
-  const half = (id: string) => (isDevice.has(id) ? FOOTPRINT.device : FOOTPRINT.part);
-  const free = (h: number, xs: number[], zs: number[]): BenchItem => {
-    for (const z of zs)
-      for (const x of xs)
-        if (!Object.entries(out).some(([id, t]) => Math.abs(t.x - x) < h + half(id) && Math.abs(t.z - z) < h + half(id))) return { x, z, rot: 0 };
-    return { x: 0, z: 0, rot: 0 };
+  const halfOf = (id: string): Half => {
+    const h = half?.(id) ?? (isDevice.has(id) ? [FOOTPRINT.device, FOOTPRINT.device] : [FOOTPRINT.part, FOOTPRINT.part]);
+    const r = out[id]?.rot ?? 0;
+    return Math.round(r / 90) % 2 === 1 ? [h[1], h[0]] : h;
   };
-  const back = [0, -0.15, 0.15, -0.3, 0.3];
-  const front = [-0.15, -0.09, -0.03, 0.03, 0.09, 0.15, -0.27, -0.21, 0.21, 0.27];
-  for (const id of devices) out[id] ??= free(FOOTPRINT.device, back, [-0.08, -0.215]);
-  for (const id of parts) out[id] ??= free(FOOTPRINT.part, front, [0.06, 0.12, 0.18]);
+  const [W, D] = [TABLE.w / 2 - EDGE, TABLE.d / 2 - EDGE];
+  const clear = (x: number, z: number, [hx, hz]: Half) =>
+    Math.abs(x) + hx <= W + 1e-9 &&
+    Math.abs(z) + hz <= D + 1e-9 &&
+    !Object.entries(out).some(([id, t]) => {
+      const [ox, oz] = halfOf(id);
+      return Math.abs(t.x - x) < hx + ox + GAP && Math.abs(t.z - z) < hz + oz + GAP;
+    });
+  const first = (h: Half, xs: number[], zs: number[]): BenchItem | null => {
+    for (const z of zs) for (const x of xs) if (clear(x, z, h)) return { x, z, rot: 0 };
+    return null;
+  };
+  // Middle outwards: 0, −s, +s, −2s… so devices stay in front of the camera.
+  const middle = range(0, W).flatMap((x) => (x === 0 ? [0] : [-x, x]));
+  const all = range(-D, D);
+  for (const id of devices) {
+    if (out[id]) continue;
+    const h = halfOf(id);
+    out[id] = first(h, middle, range(-D + h[1], D)) ?? { x: 0, z: 0, rot: 0 };
+  }
+  for (const id of parts) {
+    if (out[id]) continue;
+    const h = halfOf(id);
+    const xs = [...range(-0.25, W), ...range(-0.27, -W)];
+    out[id] = first(h, xs, range(0.1, D)) ?? first(h, middle, all) ?? { x: 0, z: 0, rot: 0 };
+  }
   return out;
 }
 
@@ -174,6 +210,57 @@ export function partRole(kind: PartKind): IoRole {
 export function pinsFor(kind: PartKind, pins: BoardPin[]): BoardPin[] {
   const role = partRole(kind);
   return pins.filter((p) => (role === "analog" ? p.functions.some((f) => /^adc/.test(f)) : p.functions.includes("gpio")));
+}
+
+// ---------------------------------------------------------------- device panels
+
+/**
+ * Which node of a device model each port uses (lab-bench B-R6 v2): a PLC input on the
+ * switch of its address (`%I0.0` -> the first switch, `%I1.2` -> the 11th), an output on
+ * its lamp, the rest in order on the free ones; ports without a switch or lamp plug into
+ * the model's terminal node.
+ */
+export function portNodes(
+  ports: { name: string; direction: string }[],
+  source: string,
+  model: { inputs: string[]; outputs: string[]; plug: string },
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  const used = new Set<string>();
+  const listOf = (dir: string) => (dir === "in" ? model.inputs : dir === "out" ? model.outputs : []);
+  for (const p of ports) {
+    const m = new RegExp(`^\\s+${p.name}\\s*:\\s*\\w+\\s*@\\s*%[IQ]X?(\\d+)\\.(\\d+)`, "m").exec(source);
+    const node = m ? listOf(p.direction)[Number(m[1]) * 8 + Number(m[2])] : undefined;
+    if (node && !used.has(node)) {
+      out[p.name] = node;
+      used.add(node);
+    }
+  }
+  for (const p of ports) {
+    if (out[p.name]) continue;
+    const node = listOf(p.direction).find((n) => !used.has(n));
+    if (node) used.add(node);
+    out[p.name] = node ?? model.plug;
+  }
+  return out;
+}
+
+/** The action id of a device's own panel input (a switch on the PLC bench). */
+export const panelId = (device: string, port: string) => `${device}/${port}`;
+
+/**
+ * Adds the inputs flipped on devices' own panels (`<device>/<port>` actions) to the
+ * scenario lines of the parts, in time order per device.
+ */
+export function withPanelInputs(base: Record<string, string[]>, actions: { t_ns: number; part: string; value: string }[]): Record<string, string[]> {
+  const lines: Record<string, { t: number; line: string }[]> = {};
+  for (const [d, ls] of Object.entries(base)) lines[d] = ls.map((line) => ({ t: Number(/^at (\d+) ns/.exec(line)?.[1] ?? 0), line }));
+  for (const a of actions) {
+    const [device, port] = a.part.split("/");
+    if (!device || !port) continue;
+    (lines[device] ??= []).push({ t: a.t_ns, line: `at ${a.t_ns} ns: ${port} = ${a.value}` });
+  }
+  return Object.fromEntries(Object.entries(lines).map(([d, l]) => [d, l.sort((a, b) => a.t - b.t).map((x) => x.line)]));
 }
 
 /** A free `io` name for a part: its own id when free, otherwise id2, id3… */

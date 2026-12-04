@@ -1714,3 +1714,22 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Pending (human, session I5/I6):** confirm IP/firmware, HMI model and register base,
   motor nameplate, drive display state, the USB-4750 I/O map, and a safe decoupled jog.
   Nothing here touches the powered cell.
+
+## 2026-12-04 · Lab bench: Martin's SCARA arm and PLC training bench (Martin)
+- **Kiro features:** spec-first (lab-bench B-R3 v2, B-R6 v2, task LB7), property-based
+  tests (fast-check) for the size-aware layout, scripted browser flows in Qt WebEngine.
+- **Models:** `build-models.mjs` imports `scara_400` (drawn for `generic_scara`) and
+  `servo_bench` (drawn for `yaskawa_mp2600iec`) with `public/models/devices.json`. Both
+  were checked for third-party marks: no logos or maker names, generic English plate
+  labels, generic HMI picture. The footprint of each model is measured from the `.glb`
+  (arm 0.858 x 0.14 m with its conduit, bench 0.496 x 0.483 m).
+- **Bench:** the table grows to 1.6 x 0.8 m; new items take the first free spot by their
+  real footprint. Each PLC input sits on the panel switch of its address and each output
+  on its lamp; during a run a switch flips by a click on the 3D panel or in the inspector,
+  and lamps glow while their output is on. The Raspberry Pi 5 uses its board model.
+- **Results:** 134 web tests, typecheck and lint green. In the browser: MP2600iec, SCARA and
+  Uno side by side without overlap; on the default PLC program, flipping `start` (I1) lit
+  `motor` (O1), no run errors. `develop` merged into the branch first (no conflicts in
+  code; `docs/kiro-log.md` kept both sides).
+- **Open:** the arm does not move with the program; generic IEC/S7 PLCs and the 6-axis
+  robot keep generic models.

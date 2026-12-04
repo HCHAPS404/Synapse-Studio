@@ -59,6 +59,35 @@ export async function loadBoardModel(board: string): Promise<BoardModel | null> 
   return { glb: entry.glb, pinout: (await r.json()) as Pinout, svg: entry.svg };
 }
 
+/**
+ * A device drawn with a model of its own on the lab bench (Martin's robot arm and PLC
+ * training bench), from `public/models/devices.json` (built by `build-models.mjs`).
+ */
+export interface DeviceModel {
+  id: string;
+  kind: "robot" | "plc";
+  glb: string;
+  title: string;
+  /** Footprint on the bench in metres (x, z). */
+  size: [number, number];
+  /** Digital inputs of the model in order: switch nodes (`sw_I1`, `sw_I2`…). */
+  inputs: string[];
+  /** Digital outputs of the model in order: pilot lamp nodes (`pilot_O1`…). */
+  outputs: string[];
+  /** Node where a cable plugs in when its port has no switch or lamp. */
+  plug: string;
+}
+
+let devices: Promise<Record<string, DeviceModel>> | null = null;
+
+/** Device manifest name -> its model (only manifests that have one). */
+export function loadDeviceModels(): Promise<Record<string, DeviceModel>> {
+  devices ??= fetch("/models/devices.json")
+    .then((r) => (r.ok ? (r.json() as Promise<Record<string, DeviceModel>>) : {}))
+    .catch(() => ({}));
+  return devices;
+}
+
 /** A pin of the pinout diagram, with the key its choices are saved under. */
 export interface DiagramPin extends PinoutPin {
   /** The label, or the id when another pin has the same label (GND, 5V…). */

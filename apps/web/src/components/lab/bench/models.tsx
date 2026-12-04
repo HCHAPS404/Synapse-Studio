@@ -5,9 +5,9 @@
 // Colours are physical material colours (Three.js cannot read CSS variables).
 import { useFrame, useLoader } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { Box3, Vector3, type Group, type Mesh } from "three";
+import { Box3, Color, MeshStandardMaterial, Quaternion, Vector3, type Group, type Mesh, type Object3D } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { BoardModel } from "@/lib/models";
+import type { BoardModel, DeviceModel } from "@/lib/models";
 import type { DeviceKind } from "@/lib/projects";
 import type { Part, PartKind } from "@/lib/parts";
 
@@ -69,6 +69,111 @@ export function GlbBoard({ model, onReady }: { model: BoardModel; onReady: (s: D
   }, [gltf, model]);
   useEffect(() => onReady(shape), [shape, onReady]);
   return <primitive object={scene} position={lift} />;
+}
+
+/** Lit colour of the bench's pilot lamps (physical lamp colour from Martin's bench.json). */
+const PILOT_ON = "#28cd5a";
+/** The panel toggles turn 44° about their local x from off (+22°) to on (−22°). */
+const TOGGLE_ON = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), (-44 * Math.PI) / 180);
+const IDENTITY = new Quaternion();
+
+/**
+ * Its own copy of a device model (robot arm, PLC bench): centred on its bench spot, the
+ * anchor of each port, lamps that can light and switches that can flip.
+ */
+class DeviceRig {
+  readonly scene: Group;
+  readonly offset: Vector3;
+  readonly shape: DeviceShape;
+  private readonly lamps = new Map<string, { mat: MeshStandardMaterial; lens: Color }[]>();
+  private readonly toggles = new Map<string, { node: Object3D; rest: Quaternion }>();
+
+  constructor(source: Group, model: DeviceModel, nodes: Record<string, string>) {
+    this.scene = source.clone(true);
+    this.scene.updateMatrixWorld(true);
+    const box = new Box3().setFromObject(this.scene);
+    const mid = box.getCenter(new Vector3());
+    this.offset = new Vector3(-mid.x, -box.min.y, -mid.z);
+    for (const name of model.outputs) {
+      const node = this.scene.getObjectByName(name);
+      const mats: { mat: MeshStandardMaterial; lens: Color }[] = [];
+      // Each lamp gets its own material, so lighting one copy does not light the others.
+      node?.traverse((o) => {
+        const m = o as Mesh;
+        if (m.isMesh && m.material instanceof MeshStandardMaterial) {
+          const own = m.material.clone();
+          m.material = own;
+          mats.push({ mat: own, lens: own.color.clone() });
+        }
+      });
+      this.lamps.set(name, mats);
+    }
+    for (const name of model.inputs) {
+      const node = this.scene.getObjectByName(name);
+      if (node) this.toggles.set(name, { node, rest: node.quaternion.clone() });
+    }
+    // Cable ends: the top of the port's switch or lamp; ports without one share the plug
+    // node (the back of an arm's base, the terminal strip of a bench), 8 mm apart.
+    const anchors: Anchors = new Map();
+    const plug = this.scene.getObjectByName(model.plug);
+    const pb = plug ? new Box3().setFromObject(plug) : box;
+    const plugAt = model.kind === "robot" ? new Vector3(pb.min.x, pb.min.y + (pb.max.y - pb.min.y) * 0.3, (pb.min.z + pb.max.z) / 2) : new Vector3((pb.min.x + pb.max.x) / 2, pb.max.y, (pb.min.z + pb.max.z) / 2);
+    let shared = 0;
+    for (const [port, name] of Object.entries(nodes)) {
+      const node = name === model.plug ? null : this.scene.getObjectByName(name);
+      let at: Vector3;
+      if (node) {
+        const b = new Box3().setFromObject(node);
+        at = b.getCenter(new Vector3());
+        at.y = b.max.y;
+      } else {
+        at = plugAt.clone();
+        at.z += (shared++ - 1) * 0.008;
+      }
+      anchors.set(port, at.add(this.offset));
+    }
+    const size = box.getSize(new Vector3());
+    this.shape = { anchors, size: [size.x, size.z] };
+  }
+
+  /** Lights the lamps and flips the switches that are on. */
+  show(on: Record<string, boolean>) {
+    // An unlit lamp is a dark lens; a lit one glows (the inspector also says On or Off).
+    for (const [name, mats] of this.lamps)
+      for (const { mat, lens } of mats) {
+        mat.color.copy(lens).multiplyScalar(on[name] ? 1 : 0.22);
+        mat.emissive.set(on[name] ? PILOT_ON : "#000000");
+        mat.emissiveIntensity = on[name] ? 2.4 : 0;
+      }
+    for (const [name, t] of this.toggles) t.node.quaternion.copy(t.rest).multiply(on[name] ? TOGGLE_ON : IDENTITY);
+  }
+}
+
+/** A device model on the bench (lab-bench B-R3 v2): Martin's robot arm or PLC bench. */
+export function GlbDevice({
+  model,
+  nodes,
+  on,
+  onReady,
+}: {
+  model: DeviceModel;
+  /** Port -> node of the model (from `portNodes`). */
+  nodes: Record<string, string>;
+  /** Node -> on, during a run (lamps lit, switches flipped). */
+  on: Record<string, boolean>;
+  onReady: (s: DeviceShape) => void;
+}) {
+  const gltf = useLoader(GLTFLoader, model.glb);
+  const rig = useMemo(() => new DeviceRig(gltf.scene, model, nodes), [gltf, model, nodes]);
+  useEffect(() => onReady(rig.shape), [rig, onReady]);
+  useEffect(() => rig.show(on), [rig, on]);
+  return <primitive object={rig.scene} position={rig.offset} />;
+}
+
+/** Name of the nearest switch node (`sw_I<n>`) above a picked mesh, if any. */
+export function switchNode(o: Object3D | null): string | null {
+  for (let n = o; n; n = n.parent) if (/^sw_I\d+$/.test(n.name)) return n.name;
+  return null;
 }
 
 /** Generic models of devices without a board model. */

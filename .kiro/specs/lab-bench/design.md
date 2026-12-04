@@ -15,8 +15,16 @@
   generic meshes, cables as tubes along a raised curve from the part to the board pin
   (`pin_<label>` node of the model) or the device centre. Dragging raycasts the bench
   plane; the orbit controls pause while dragging (disabled in the grab handler itself).
-- **Scale and camera.** The bench is 1.0 × 0.6 m with a 5 cm grid. Footprints are
-  130 mm for devices and 50 mm for parts (30 mm module plates), and the layout uses them.
+- **Device models (B-R3 v2, B-R6 v2).** `public/models/devices.json` maps a device
+  manifest to a model `{id, kind, glb, size, inputs, outputs, plug}`. `portNodes` puts
+  each port on a switch or lamp node. A panel input is an action `<device>/<port>`;
+  `withPanelInputs` adds these actions to the device's scenario. `DeviceRig`
+  (`models.tsx`) gives each lamp its own material and rotates a toggle 44° about its
+  local x.
+- **Scale and camera.** The bench is 1.6 × 0.8 m with a 5 cm grid. Footprints are
+  130 mm for boards, 50 mm for parts (30 mm module plates), and the model size for
+  devices with their own model. The layout scans the table in 2 cm steps for the first
+  free spot: devices from the back, middle outwards; parts in front, left to right.
   The camera frames the bounding box of all items from the front, about 50° above the
   bench: on load, after a click-add, and on F or the toolbar button.
 - **Run.** `simulateSystem` for 30 s, played in real time; each action re-runs from the
