@@ -1545,3 +1545,19 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Vercel:** `apps/web/vercel.json` + `scripts/vercel-install.sh` install Rust, `wasm32-unknown-unknown` and wasm-pack so `pnpm build:assets` can build the engine and compiler WASM on Vercel.
 - **Found before pushing:** the six-axis IK property test failed on random seeds (about 4 in 3000 poses, roughly a 30% chance per CI run). Three causes fixed in `synapse-engine-kinematics`: `angle_to` used `acos`, which cannot resolve angles below about 2e-8 rad (now `atan2(sin, cos)`); joints resting on a limit were clamped instead of taken out of the step, so the solver stalled on the limit; 200 iterations and 24 restarts were too few (now 2000 and 64; restarts only run when a start fails). New tests: the two proptest cases pinned, a seeded sample of 500 poses, and tiny-angle measurement. 3000 proptest cases pass.
 - **Results:** 36 web tests, typecheck, lint and `next build` green; engine crates fmt, clippy `-D warnings` and tests green; `neuron-sema` catalogue and `neuron explain` tests green.
+
+## 2026-11-23 · Integrated Phases F and G (Martin): engine, web IDE, desktop, mobile
+- **Kiro features:** spec-driven development (Martin's specs: synapse-engine, ide-mcu-workbench,
+  projects-and-system, desktop-qt, android-remote), a clean merge reviewed before landing.
+- **Produced:** merged `feat/martin-engine-ide` into develop then main (`f7bff1a`, tag
+  `phase-fg-integrated`): four engine crates (`synapse-engine-core`, `-kinematics`,
+  `-models`, `synapse-engine` with a WASM API), `apps/web` (IDE workbench, virtual lab,
+  pinout diagrams, projects, login), `apps/desktop` (Qt shell + flashing bridge),
+  `apps/mobile` (Android remote). His compiler touch was minimal and correct (registered
+  `docs/errors/engine.md`, NE12xx, in explain and the catalogue test).
+- **Results:** the whole Rust workspace compiles; engine and catalogue tests pass; the web
+  app builds end to end (WASM engine + compiler via wasm-pack, `pnpm typecheck` and
+  `pnpm build` clean); CI green on all jobs; prod API still ok. `vercel.json` installs Rust
+  + wasm-pack and builds the WASM, so Vercel deploys the integrated web.
+- **Lessons:** CI builds the compiler WASM but not the full Next.js app, so the web build
+  was validated locally before promoting. Each F/G task's end-to-end acceptance is Phase J.
