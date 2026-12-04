@@ -1,6 +1,7 @@
 //! Machine models for the Synapse Engine (tasks F5 subset and F6): pneumatic
-//! cylinders, DC motors, steppers, servos, an ideal ADC, conveyors with beam sensors,
-//! and grippers.
+//! cylinders, DC motors, steppers, servos, an ideal ADC, conveyors with contact,
+//! stoppers and beam or distance sensors, grippers, a gravity drop, a thermal body,
+//! transducers, threshold switches and encoders.
 //!
 //! Each model is a kernel [`Component`] that implements [`Model`]; one
 //! [`ModelSystem<T>`] per model type reads the inputs, advances every instance and
@@ -30,13 +31,15 @@ use synapse_engine_core::{Component, Entity, StepCtx, System, Value};
 
 mod conveyor;
 mod drives;
+mod physics;
 mod pneumatic;
 mod sensors;
 
-pub use conveyor::{BeamSensor, Conveyor, Gripper, Item};
+pub use conveyor::{BeamSensor, Conveyor, Gripper, Item, Stopper};
 pub use drives::{DcMotor, Servo, Stepper};
+pub use physics::{GravityDrop, G_UM_S2};
 pub use pneumatic::{Cylinder, Valve};
-pub use sensors::Adc;
+pub use sensors::{Adc, Encoder, Thermal, Threshold, Transducer};
 
 /// Signal values read at the start of a step.
 pub struct Inputs<'a> {

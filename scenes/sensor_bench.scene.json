@@ -1,0 +1,79 @@
+{
+  "format": "synapse-scene",
+  "version": 1,
+  "name": "Sensor bench",
+  "description": "Peripherals and physics without a controller: drive the inputs from the lab panel and watch the sensors. A heated tank with a temperature sensor (10 mV/°C), an ADC and an overheat switch; a conveyor where parts queue behind a gate, seen by a light barrier and a distance sensor; a part dropped under gravity onto a floor switch; a DC motor with an encoder; a hobby servo; a potentiometer on an ADC.",
+  "engine": { "dt_ns": 1000000, "seed": 7, "snapshot_every": 200, "snapshot_capacity": 64 },
+  "signals": [
+    { "name": "heater_power", "kind": "real", "initial": 0.0, "ui": { "input": true, "label": "Heater power", "unit": "%", "min": 0, "max": 1, "step": 0.05, "scale": 100 } },
+    { "name": "belt_motor", "kind": "bool", "initial": true, "ui": { "input": true, "label": "Conveyor motor" } },
+    { "name": "gate", "kind": "bool", "initial": true, "ui": { "input": true, "label": "Gate (stopper)" } },
+    { "name": "release", "kind": "bool", "ui": { "input": true, "label": "Release the part" } },
+    { "name": "motor_volts", "kind": "real", "initial": 0.0, "ui": { "input": true, "label": "Motor voltage", "unit": "V", "min": 0, "max": 6, "step": 0.1 } },
+    { "name": "servo_cmd", "kind": "real", "initial": 90.0, "ui": { "input": true, "label": "Servo angle", "unit": "°", "min": 0, "max": 180, "step": 1 } },
+    { "name": "pot_volts", "kind": "real", "initial": 2.5, "ui": { "input": true, "label": "Potentiometer", "unit": "V", "min": 0, "max": 5, "step": 0.05 } },
+    { "name": "tank.temp_c", "kind": "real", "initial": 22.0, "ui": { "label": "Tank temperature", "unit": "°C" } },
+    { "name": "temp_sensor_v", "kind": "real", "ui": { "label": "Temperature sensor output", "unit": "V" } },
+    { "name": "temp_adc", "kind": "int", "ui": { "label": "Temperature ADC (10 bit)" } },
+    { "name": "overheat", "kind": "bool", "ui": { "label": "Overheat switch (60 °C)" } },
+    { "name": "part_at_gate", "kind": "bool", "ui": { "label": "Light barrier at the gate" } },
+    { "name": "distance_um", "kind": "int", "ui": { "label": "Distance sensor", "unit": "mm", "scale": 0.001 } },
+    { "name": "part.landed", "kind": "bool", "ui": { "label": "Floor switch" } },
+    { "name": "part.z_um", "kind": "int", "initial": 400000, "ui": { "label": "Part height", "unit": "mm", "scale": 0.001 } },
+    { "name": "motor.speed", "kind": "real", "ui": { "label": "Motor speed", "unit": "rpm", "scale": 9.549296585513721 } },
+    { "name": "encoder_counts", "kind": "int", "ui": { "label": "Encoder counts (100 ppr ×4)" } },
+    { "name": "servo.angle_deg", "kind": "real", "ui": { "label": "Servo position", "unit": "°" } },
+    { "name": "pot_adc", "kind": "int", "ui": { "label": "Potentiometer ADC (10 bit)" } }
+  ],
+  "models": [
+    { "type": "thermal", "name": "tank", "heater": "heater_power", "ambient_c": 22.0, "rise_c": 60.0, "tau_s": 20.0 },
+    { "type": "transducer", "input": "tank.temp_c", "output": "temp_sensor_v", "gain": 0.01, "min": 0.0, "max": 1.5 },
+    { "type": "adc", "input": "temp_sensor_v", "output": "temp_adc", "vref": 5.0, "bits": 10 },
+    { "type": "threshold", "input": "tank.temp_c", "output": "overheat", "on_above": 60.0, "off_below": 55.0 },
+    {
+      "type": "conveyor",
+      "motor": "belt_motor",
+      "speed_um_s": 150000,
+      "length_um": 1000000,
+      "items": [
+        { "name": "box_a", "pos_um": 250000, "radius_um": 30000 },
+        { "name": "box_b", "pos_um": 150000, "radius_um": 25000, "metal": true },
+        { "name": "box_c", "pos_um": 50000, "radius_um": 30000 }
+      ],
+      "sensors": [
+        { "signal": "part_at_gate", "pos_um": 570000, "kind": "optical" },
+        { "signal": "distance_um", "pos_um": 950000, "kind": "distance", "range_um": 900000 }
+      ],
+      "stoppers": [{ "signal": "gate", "pos_um": 600000 }]
+    },
+    { "type": "drop", "name": "part", "release": "release", "height_um": 400000 },
+    { "type": "dc_motor", "name": "motor", "voltage": "motor_volts", "r": 2.0, "kt": 0.05, "ke": 0.05, "j": 0.0001, "b": 0.001 },
+    { "type": "encoder", "input": "motor.angle_deg", "output": "encoder_counts", "ppr": 100 },
+    { "type": "servo", "name": "servo", "command": "servo_cmd", "min_deg": 0.0, "max_deg": 180.0, "slew_deg_s": 240.0 },
+    { "type": "adc", "input": "pot_volts", "output": "pot_adc", "vref": 5.0, "bits": 10 }
+  ],
+  "entities": [
+    { "id": "table", "transform": { "position": [0, -0.01, -0.1] }, "visual": { "shape": { "type": "box", "size": [2.2, 0.02, 1.0] }, "color": "#20262d" } },
+
+    { "id": "tank", "name": "Heated tank", "transform": { "position": [-0.85, 0.12, -0.35] }, "visual": { "shape": { "type": "cylinder", "radius": 0.08, "height": 0.2 }, "color": "#9aa4ad" }, "indicator": { "signal": "overheat", "on_color": "#d55e00", "off_color": "#9aa4ad" } },
+    { "id": "heater", "name": "Heater", "transform": { "position": [-0.85, 0.01, -0.35] }, "visual": { "shape": { "type": "box", "size": [0.18, 0.02, 0.18] }, "color": "#3a3f45" }, "indicator": { "signal": "heater_power", "on_color": "#e69f00", "off_color": "#3a3f45" } },
+
+    { "id": "belt", "name": "Conveyor", "transform": { "position": [0, 0.015, 0.15] }, "visual": { "shape": { "type": "box", "size": [1.0, 0.03, 0.12] }, "color": "#2b3138" }, "indicator": { "signal": "belt_motor", "on_color": "#34404d", "off_color": "#2b3138" } },
+    { "id": "box_a", "name": "Box A", "transform": { "position": [-0.5, 0.06, 0.15] }, "visual": { "shape": { "type": "box", "size": [0.06, 0.06, 0.06] }, "color": "#56b4e9" }, "motion": { "signal": "box_a.position_um", "axis": "x", "scale": 0.000001 } },
+    { "id": "box_b", "name": "Box B (metal)", "transform": { "position": [-0.5, 0.055, 0.15] }, "visual": { "shape": { "type": "box", "size": [0.05, 0.05, 0.05] }, "color": "#a0a0a0" }, "motion": { "signal": "box_b.position_um", "axis": "x", "scale": 0.000001 } },
+    { "id": "box_c", "name": "Box C", "transform": { "position": [-0.5, 0.06, 0.15] }, "visual": { "shape": { "type": "box", "size": [0.06, 0.06, 0.06] }, "color": "#56b4e9" }, "motion": { "signal": "box_c.position_um", "axis": "x", "scale": 0.000001 } },
+    { "id": "gate", "name": "Gate", "transform": { "position": [0.11, 0.0, 0.15] }, "visual": { "shape": { "type": "box", "size": [0.02, 0.06, 0.16] }, "color": "#cc79a7" }, "indicator": { "signal": "gate", "on_color": "#cc79a7", "off_color": "#5b4a55" }, "motion": { "signal": "gate", "axis": "y", "scale": 0.06 } },
+    { "id": "barrier", "name": "Light barrier", "transform": { "position": [0.07, 0.07, 0.23] }, "visual": { "shape": { "type": "sphere", "radius": 0.012 }, "color": "#444444" }, "indicator": { "signal": "part_at_gate", "on_color": "#009e73", "off_color": "#444444" } },
+    { "id": "ranger", "name": "Distance sensor", "transform": { "position": [0.47, 0.06, 0.15] }, "visual": { "shape": { "type": "box", "size": [0.03, 0.04, 0.06] }, "color": "#0072b2" } },
+
+    { "id": "tower", "name": "Drop tower", "transform": { "position": [0.95, 0.225, -0.35] }, "visual": { "shape": { "type": "box", "size": [0.02, 0.45, 0.02] }, "color": "#5b6b7d" } },
+    { "id": "part", "name": "Falling part", "transform": { "position": [0.85, 0.03, -0.35] }, "visual": { "shape": { "type": "sphere", "radius": 0.03 }, "color": "#f0e442" }, "motion": { "signal": "part.z_um", "axis": "y", "scale": 0.000001 } },
+    { "id": "pad", "name": "Floor switch", "transform": { "position": [0.85, 0.004, -0.35] }, "visual": { "shape": { "type": "box", "size": [0.12, 0.008, 0.12] }, "color": "#3a3f45" }, "indicator": { "signal": "part.landed", "on_color": "#009e73", "off_color": "#3a3f45" } },
+
+    { "id": "motor_body", "name": "DC motor", "transform": { "position": [-0.35, 0.03, -0.35] }, "visual": { "shape": { "type": "cylinder", "radius": 0.035, "height": 0.06 }, "color": "#3a3f45" } },
+    { "id": "rotor", "name": "Motor shaft", "transform": { "position": [-0.35, 0.07, -0.35] }, "visual": { "shape": { "type": "box", "size": [0.14, 0.012, 0.025] }, "color": "#e69f00" }, "spin": { "signal": "motor.angle_deg", "axis": "y", "scale": 0.017453292519943295 } },
+
+    { "id": "servo_body", "name": "Servo", "transform": { "position": [0.3, 0.025, -0.35] }, "visual": { "shape": { "type": "box", "size": [0.06, 0.05, 0.035] }, "color": "#1f4f7a" } },
+    { "id": "servo_arm", "name": "Servo horn", "transform": { "position": [0.3, 0.06, -0.35] }, "visual": { "shape": { "type": "box", "size": [0.12, 0.01, 0.02] }, "color": "#f2f2f2" }, "spin": { "signal": "servo.angle_deg", "axis": "y", "scale": 0.017453292519943295 } }
+  ]
+}

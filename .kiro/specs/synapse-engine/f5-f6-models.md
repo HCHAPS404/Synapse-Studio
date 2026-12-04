@@ -24,3 +24,22 @@ same on every platform. Rotational models use `f64` with explicit Euler.
 Not in this task: 3D rigid bodies with contacts and friction (F5 remainder; Rapier only
 as a test oracle), rule-based electrical model (the cell compiler of Phase D already
 checks voltage compatibility, `NE0801`), valve flow dynamics.
+
+## v0.2 (2026-12-04): physics on the belt, gravity, sensors, lab controls (F5.3, F6.2, F3.3)
+
+Contact and gravity are 1-D, exact and deterministic; full 3-D rigid bodies stay out
+(F5.2). Sensor chains are built from small models, each one step behind the one it
+reads (K-R4): heater → `thermal` → `transducer` (V) → `adc` (code) → `threshold`.
+
+| Id | Model / feature | Acceptance (hand-computed) |
+|---|---|---|
+| M-R8 (F5.3) | Conveyor contact: items never overlap; an item stops behind the one in front (`pos_behind ≤ pos_front − r_front − r_behind`) | property: after any number of steps no two items overlap; a queue behind a stopper is packed edge to edge |
+| M-R9 (F5.3) | Stopper: while its signal is on, no item front passes `pos_um` | item of radius 30 mm stops with its centre at `pos − 30 mm` |
+| M-R10 (F5.3) | Gravity drop: while `release` is on the body falls from `height_um` with `g` (9.80665 m/s², semi-implicit Euler, 1 ms step) and lands at 0; `release` off puts it back at the top | 0.5 m drop lands on the step the integration predicts; `landed` on, velocity 0 |
+| M-R11 (F6.2) | Distance sensor on a conveyor (ultrasonic/laser): distance from the sensor to the nearest item edge upstream, `range_um` when none | item edge 100 mm before the sensor → 100 000 µm |
+| M-R12 (F6.2) | Thermal body: `T += (T∞ − T)(1 − e^(−dt/τ))`, `T∞ = ambient + rise · u`, `u` = heater (bool → 1, real clamped 0..1) | after τ at full power T is ambient + rise(1 − e⁻¹) within 1e-9 |
+| M-R13 (F6.2) | Transducer: `out = clamp(gain · in + offset, min, max)` (LM35-like, LDR, pressure) | 25 °C at 10 mV/°C → 0.25 V |
+| M-R14 (F6.2) | Threshold with hysteresis (limit, level or thermostat switch) | on at ≥ on_above, off at ≤ off_below, holds in between |
+| M-R15 (F6.2) | Quadrature encoder on an angle signal: `counts = floor(angle · 4 · ppr / 360)`; the DC motor publishes `<name>.angle_deg` | 90° at 100 ppr → 100 counts |
+| M-R16 (F3.3) | `spin` binding: an entity turns about one axis by `scale · signal` radians (servo arm, motor disc) | quaternion of a 90° turn about y |
+| M-R17 (F3.3) | Signal UI hints in the scene (`ui: {label, unit, min, max, step}`); the lab shows declared inputs as switches (bool) or sliders (int/real) and the rest as readings with units; the cosmetic "Force" is removed (it did not hold the value) | the sensor bench scene is driven only from the lab panel |

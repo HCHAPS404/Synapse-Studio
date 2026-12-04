@@ -197,6 +197,98 @@
   display: flex;
   gap: var(--space-4);
 }
+
+/* ---------- Inputs (switches and sliders) ---------- */
+.inputs {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.inputLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10, 10px);
+  width: 100%;
+  min-height: 38px;
+  padding: 0 var(--space-12);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-raised);
+}
+.switch:hover:not(:disabled) {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-hover);
+}
+.switchTrack {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-inset);
+  border: var(--border-width) solid var(--color-border-default);
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+.switchTrack span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-text-tertiary);
+  transition: transform var(--motion-fast) var(--ease-standard);
+}
+.switch[aria-checked="true"] .switchTrack {
+  background: var(--color-accent-default);
+  border-color: var(--color-accent-default);
+}
+.switch[aria-checked="true"] .switchTrack span {
+  transform: translateX(14px);
+  background: var(--color-text-on-accent);
+}
+.switchText {
+  min-width: 28px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+.switch[aria-checked="true"] .switchText {
+  color: var(--color-accent-default);
+}
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px var(--space-8);
+  padding: var(--space-8) var(--space-12) var(--space-6);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-medium);
+  background: var(--color-bg-raised);
+}
+.slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+}
+.sliderValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-default);
+}
 .signalActions button {
   display: inline-flex;
   align-items: center;

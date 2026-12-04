@@ -1609,3 +1609,27 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** the subsequence score could be negative for a scattered match, so the
   "exactly the matching commands" property failed on the 14th case; matches now return a
   number and misses `null`. Bare-element styles moved into `:where()` so primitives win.
+## 2026-12-04 · Pin configurator v2, lab physics and sensors, panel fixes (Martin)
+- **Kiro features:** spec-first updates (`ide-mcu-workbench` W-R3 v2, engine models v0.2
+  M-R8..M-R17, tasks F5.3/F6.2/F3.3), three parallel context-gatherer sub-agents (board
+  models vs. targets, engine physics and sensors, pin UX), property-based tests (fast-check
+  and proptest), driving the IDE and the lab in Qt WebEngine to check the flows.
+- **Fixes:** resizing Explorer or Properties no longer hides the bottom panel (the editor
+  row was `1fr`, min auto); FPGA devices in a project no longer fall back to the Arduino
+  Uno (model, pinout, 3D, run), including manifests that name a board.
+- **Pin configurator:** clicking only selects; plain-language uses (digital output/input,
+  pull-up, analog, PWM, bus signal) and a name write the program's `io` line plus the
+  safe-state line an output needs (checked with `neuron check`); stop using removes them;
+  uses drawn as letters on the diagram; conflicts name the other pin; find and filter;
+  a pin grid for boards without a model; FPGA pins show `@ pin(...)` ports.
+- **Engine and lab:** belt contact (items never overlap), stoppers, gravity drop,
+  distance sensor, thermal body, transducer, threshold switch, encoder, DC motor angle,
+  `spin` binding, signal UI hints; `scenes/sensor_bench.scene.json`; the lab shows inputs
+  as switches and sliders and the rest as readings with units; the cosmetic Force (it did
+  not hold the value) is removed; one `entities()` call per frame instead of one per mesh.
+- **Model review:** every published model matches its board. Open data gaps (not
+  changed): ICSP header pins are in the Uno/Mega pinout JSON but not drawn; Nano A6/A7 are
+  not in `targets/boards/arduino_nano.board.toml`; 32 Nexys PMOD package pins are not in
+  `targets/fpga/nexys_a7_100t.fpga.toml`; Artix-7 35T and iCE40 have no 3D model.
+- **Results:** 17 model tests (2 proptests) and 13 scene API tests green, clippy clean;
+  125 web tests, typecheck, lint and `next build` green.

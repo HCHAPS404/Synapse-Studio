@@ -510,14 +510,20 @@
     },
     "scenes": {
       "bottling": "Bottling cell (route A)",
-      "blink": "Blink"
+      "blink": "Blink",
+      "sensors": "Sensor bench (physics and peripherals)"
     },
     "controls": "Simulation controls",
     "inspector": "Simulation inspector",
     "simulation": "Simulation",
     "running": "Running",
     "paused": "Paused",
-    "orbitHint": "Drag to orbit · Scroll to zoom"
+    "orbitHint": "Drag to orbit · Scroll to zoom",
+    "inputs": "Inputs",
+    "readings": "Readings",
+    "on": "On",
+    "off": "Off",
+    "toggleNote": "Toggle sets a signal from now on; a model or device that writes it takes over again on its next step."
   },
   "auth": {
     "title": "Log in",

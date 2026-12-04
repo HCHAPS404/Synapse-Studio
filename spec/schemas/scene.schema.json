@@ -216,6 +216,17 @@
           "type": "string",
           "default": ""
         },
+        "spin": {
+          "description": "Signal-driven turn about one axis.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpinDecl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "transform": {
           "description": "Placement.",
           "$ref": "#/$defs/TransformDecl",
@@ -428,6 +439,14 @@
               "description": "Belt speed (µm/s).",
               "type": "integer",
               "format": "int64"
+            },
+            "stoppers": {
+              "description": "Stoppers along the belt.",
+              "type": "array",
+              "default": [],
+              "items": {
+                "$ref": "#/$defs/StopperDecl"
+              }
             },
             "type": {
               "type": "string",
@@ -652,6 +671,217 @@
             "vref",
             "bits"
           ]
+        },
+        {
+          "description": "Body heated by a heater with one time constant; outputs `<name>.temp_c`.",
+          "type": "object",
+          "properties": {
+            "ambient_c": {
+              "description": "Ambient temperature (°C).",
+              "type": "number",
+              "format": "double"
+            },
+            "heater": {
+              "description": "Heater signal: bool (on = full power) or real power 0..1.",
+              "type": "string"
+            },
+            "initial_c": {
+              "description": "Start temperature (°C); ambient when absent.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double",
+              "default": null
+            },
+            "name": {
+              "description": "Name.",
+              "type": "string"
+            },
+            "rise_c": {
+              "description": "Rise above ambient at full power (°C).",
+              "type": "number",
+              "format": "double"
+            },
+            "tau_s": {
+              "description": "Time constant (s).",
+              "type": "number",
+              "format": "double"
+            },
+            "type": {
+              "type": "string",
+              "const": "thermal"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name",
+            "heater",
+            "ambient_c",
+            "rise_c",
+            "tau_s"
+          ]
+        },
+        {
+          "description": "Linear transducer `out = clamp(gain · in + offset, min, max)`.",
+          "type": "object",
+          "properties": {
+            "gain": {
+              "description": "Gain.",
+              "type": "number",
+              "format": "double"
+            },
+            "input": {
+              "description": "Input signal.",
+              "type": "string"
+            },
+            "max": {
+              "description": "Highest output; unbounded when absent.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double",
+              "default": null
+            },
+            "min": {
+              "description": "Lowest output; unbounded when absent.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double",
+              "default": null
+            },
+            "offset": {
+              "description": "Offset.",
+              "type": "number",
+              "format": "double",
+              "default": 0.0
+            },
+            "output": {
+              "description": "Output signal (real).",
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "transducer"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "input",
+            "output",
+            "gain"
+          ]
+        },
+        {
+          "description": "Switch with hysteresis: on at `input ≥ on_above`, off at `input ≤ off_below`.",
+          "type": "object",
+          "properties": {
+            "input": {
+              "description": "Input signal.",
+              "type": "string"
+            },
+            "off_below": {
+              "description": "Switch-off level.",
+              "type": "number",
+              "format": "double"
+            },
+            "on_above": {
+              "description": "Switch-on level.",
+              "type": "number",
+              "format": "double"
+            },
+            "output": {
+              "description": "Output signal (bool).",
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "threshold"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "input",
+            "output",
+            "on_above",
+            "off_below"
+          ]
+        },
+        {
+          "description": "Quadrature encoder on an angle signal in degrees.",
+          "type": "object",
+          "properties": {
+            "input": {
+              "description": "Angle input signal (degrees).",
+              "type": "string"
+            },
+            "output": {
+              "description": "Counts output signal.",
+              "type": "string"
+            },
+            "ppr": {
+              "description": "Pulses per revolution per channel.",
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            },
+            "type": {
+              "type": "string",
+              "const": "encoder"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "input",
+            "output",
+            "ppr"
+          ]
+        },
+        {
+          "description": "Body dropped under gravity while `release` is on; outputs `<name>.z_um`,\n`<name>.landed` and `<name>.speed` (m/s).",
+          "type": "object",
+          "properties": {
+            "g_um_s2": {
+              "description": "Gravity (µm/s²); 9 806 650 when absent.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64",
+              "default": null
+            },
+            "height_um": {
+              "description": "Start height (µm).",
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "description": "Name.",
+              "type": "string"
+            },
+            "release": {
+              "description": "Release signal.",
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "const": "drop"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name",
+            "release",
+            "height_um"
+          ]
         }
       ]
     },
@@ -742,6 +972,11 @@
           "description": "Proximity: metal items only, within `range_um`.",
           "type": "string",
           "const": "inductive"
+        },
+        {
+          "description": "Distance (int µm) to the nearest item upstream, at most `range_um`.",
+          "type": "string",
+          "const": "distance"
         }
       ]
     },
@@ -841,6 +1076,17 @@
         "name": {
           "description": "Signal name.",
           "type": "string"
+        },
+        "ui": {
+          "description": "How the lab shows and drives it; the engine ignores it.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignalUi"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false,
@@ -867,6 +1113,115 @@
           "type": "string",
           "const": "real"
         }
+      ]
+    },
+    "SignalUi": {
+      "description": "Lab hints for a signal: label, unit and the range of its slider.",
+      "type": "object",
+      "properties": {
+        "input": {
+          "description": "The lab shows a control for it: a switch (bool) or a slider (int, real).",
+          "type": "boolean",
+          "default": false
+        },
+        "label": {
+          "description": "Label shown instead of the signal name.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "max": {
+          "description": "Slider maximum.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        },
+        "min": {
+          "description": "Slider minimum.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        },
+        "scale": {
+          "description": "Shown value = signal × scale (e.g. 0.001 to show µm as mm).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        },
+        "step": {
+          "description": "Slider step.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double",
+          "default": null
+        },
+        "unit": {
+          "description": "Unit shown after the value (`°C`, `V`, `mm`…).",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "SpinDecl": {
+      "description": "Turns an entity about one of its axes: `angle = scale · signal` radians, after its\nown rotation (servo arm, motor disc).",
+      "type": "object",
+      "properties": {
+        "axis": {
+          "description": "Axis.",
+          "$ref": "#/$defs/Axis"
+        },
+        "scale": {
+          "description": "Radians per signal unit (π/180 for a signal in degrees).",
+          "type": "number",
+          "format": "double"
+        },
+        "signal": {
+          "description": "Signal (int or real).",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "signal",
+        "axis",
+        "scale"
+      ]
+    },
+    "StopperDecl": {
+      "description": "A gate across a conveyor.",
+      "type": "object",
+      "properties": {
+        "pos_um": {
+          "description": "Position along the belt (µm).",
+          "type": "integer",
+          "format": "int64"
+        },
+        "signal": {
+          "description": "Signal that raises it.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "signal",
+        "pos_um"
       ]
     },
     "TransformDecl": {

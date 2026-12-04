@@ -5,6 +5,7 @@ import { LabFromQuery } from "@/components/system/LabFromQuery";
 
 const SCENES: SceneChoice[] = [
   { id: "bottling", file: "/scenes/bottling.scene.json", camera: [0.6, 0.55, 0.9] },
+  { id: "sensors", file: "/scenes/sensor_bench.scene.json", camera: [0.2, 1.05, 1.35] },
   { id: "blink", file: "/scenes/blink.scene.json", camera: [0.15, 0.12, 0.18] },
 ];
 

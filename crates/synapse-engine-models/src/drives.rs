@@ -24,6 +24,8 @@ pub struct DcMotor {
     pub speed: String,
     /// Output: current (A).
     pub current: String,
+    /// Output: shaft angle (degrees), for an encoder (M-R15).
+    pub angle_out: String,
     /// State: speed (rad/s).
     pub omega: f64,
     /// State: angle (rad).
@@ -33,7 +35,7 @@ pub struct DcMotor {
 }
 
 impl DcMotor {
-    /// A motor at rest; outputs `<name>.speed` and `<name>.current`.
+    /// A motor at rest; outputs `<name>.speed`, `<name>.current` and `<name>.angle_deg`.
     pub fn new(name: &str, voltage: &str, r: f64, kt: f64, ke: f64, j: f64, b: f64) -> Self {
         Self {
             r,
@@ -44,6 +46,7 @@ impl DcMotor {
             voltage: voltage.into(),
             speed: format!("{name}.speed"),
             current: format!("{name}.current"),
+            angle_out: format!("{name}.angle_deg"),
             omega: 0.0,
             angle: 0.0,
             amps: 0.0,
@@ -81,6 +84,7 @@ impl Model for DcMotor {
         vec![
             (self.speed.clone(), Value::Real(self.omega)),
             (self.current.clone(), Value::Real(self.amps)),
+            (self.angle_out.clone(), Value::Real(self.angle.to_degrees())),
         ]
     }
 }

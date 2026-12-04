@@ -86,6 +86,9 @@ pub enum ModelDecl {
         /// Sensors along the belt.
         #[serde(default)]
         sensors: Vec<SensorDecl>,
+        /// Stoppers along the belt.
+        #[serde(default)]
+        stoppers: Vec<StopperDecl>,
     },
     /// Gripper closing in `close_ms`.
     Gripper {
@@ -152,6 +155,83 @@ pub enum ModelDecl {
         /// Bits.
         bits: u32,
     },
+    /// Body heated by a heater with one time constant; outputs `<name>.temp_c`.
+    Thermal {
+        /// Name.
+        name: String,
+        /// Heater signal: bool (on = full power) or real power 0..1.
+        heater: String,
+        /// Ambient temperature (°C).
+        ambient_c: f64,
+        /// Rise above ambient at full power (°C).
+        rise_c: f64,
+        /// Time constant (s).
+        tau_s: f64,
+        /// Start temperature (°C); ambient when absent.
+        #[serde(default)]
+        initial_c: Option<f64>,
+    },
+    /// Linear transducer `out = clamp(gain · in + offset, min, max)`.
+    Transducer {
+        /// Input signal.
+        input: String,
+        /// Output signal (real).
+        output: String,
+        /// Gain.
+        gain: f64,
+        /// Offset.
+        #[serde(default)]
+        offset: f64,
+        /// Lowest output; unbounded when absent.
+        #[serde(default)]
+        min: Option<f64>,
+        /// Highest output; unbounded when absent.
+        #[serde(default)]
+        max: Option<f64>,
+    },
+    /// Switch with hysteresis: on at `input ≥ on_above`, off at `input ≤ off_below`.
+    Threshold {
+        /// Input signal.
+        input: String,
+        /// Output signal (bool).
+        output: String,
+        /// Switch-on level.
+        on_above: f64,
+        /// Switch-off level.
+        off_below: f64,
+    },
+    /// Quadrature encoder on an angle signal in degrees.
+    Encoder {
+        /// Angle input signal (degrees).
+        input: String,
+        /// Counts output signal.
+        output: String,
+        /// Pulses per revolution per channel.
+        ppr: u32,
+    },
+    /// Body dropped under gravity while `release` is on; outputs `<name>.z_um`,
+    /// `<name>.landed` and `<name>.speed` (m/s).
+    Drop {
+        /// Name.
+        name: String,
+        /// Release signal.
+        release: String,
+        /// Start height (µm).
+        height_um: i64,
+        /// Gravity (µm/s²); 9 806 650 when absent.
+        #[serde(default)]
+        g_um_s2: Option<i64>,
+    },
+}
+
+/// A gate across a conveyor.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct StopperDecl {
+    /// Signal that raises it.
+    pub signal: String,
+    /// Position along the belt (µm).
+    pub pos_um: i64,
 }
 
 /// An item on a conveyor.
@@ -177,6 +257,8 @@ pub enum SensorKind {
     Optical,
     /// Proximity: metal items only, within `range_um`.
     Inductive,
+    /// Distance (int µm) to the nearest item upstream, at most `range_um`.
+    Distance,
 }
 
 /// A sensor across the belt.
@@ -312,6 +394,36 @@ pub struct SignalDecl {
     /// Value at `t = 0`; false, 0 or 0.0 when absent.
     #[serde(default)]
     pub initial: Option<SceneValue>,
+    /// How the lab shows and drives it; the engine ignores it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ui: Option<SignalUi>,
+}
+
+/// Lab hints for a signal: label, unit and the range of its slider.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SignalUi {
+    /// The lab shows a control for it: a switch (bool) or a slider (int, real).
+    #[serde(default)]
+    pub input: bool,
+    /// Label shown instead of the signal name.
+    #[serde(default)]
+    pub label: Option<String>,
+    /// Unit shown after the value (`°C`, `V`, `mm`…).
+    #[serde(default)]
+    pub unit: Option<String>,
+    /// Slider minimum.
+    #[serde(default)]
+    pub min: Option<f64>,
+    /// Slider maximum.
+    #[serde(default)]
+    pub max: Option<f64>,
+    /// Slider step.
+    #[serde(default)]
+    pub step: Option<f64>,
+    /// Shown value = signal × scale (e.g. 0.001 to show µm as mm).
+    #[serde(default)]
+    pub scale: Option<f64>,
 }
 
 /// Position, orientation (unit quaternion `x, y, z, w`) and scale, in metres.
@@ -402,6 +514,22 @@ pub struct EntityDecl {
     /// Signal-driven movement along one axis.
     #[serde(default)]
     pub motion: Option<MotionDecl>,
+    /// Signal-driven turn about one axis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub spin: Option<SpinDecl>,
+}
+
+/// Turns an entity about one of its axes: `angle = scale · signal` radians, after its
+/// own rotation (servo arm, motor disc).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct SpinDecl {
+    /// Signal (int or real).
+    pub signal: String,
+    /// Axis.
+    pub axis: Axis,
+    /// Radians per signal unit (π/180 for a signal in degrees).
+    pub scale: f64,
 }
 
 /// A virtual device.
@@ -498,6 +626,11 @@ pub(crate) fn validate(scene: &Scene, kinds: &BTreeSet<String>) -> Result<(), St
                 return Err(format!("entity `{}`: motion scale is not a number", e.id));
             }
         }
+        if let Some(s) = &e.spin {
+            if !s.scale.is_finite() {
+                return Err(format!("entity `{}`: spin scale is not a number", e.id));
+            }
+        }
     }
     let mut model_names = BTreeSet::new();
     for m in &scene.models {
@@ -528,6 +661,8 @@ pub(crate) fn validate(scene: &Scene, kinds: &BTreeSet<String>) -> Result<(), St
                 motor,
                 length_um,
                 items,
+                sensors,
+                stoppers,
                 ..
             } => {
                 for it in items {
@@ -535,6 +670,19 @@ pub(crate) fn validate(scene: &Scene, kinds: &BTreeSet<String>) -> Result<(), St
                         return Err(format!(
                             "item `{}` must have a positive radius and lie on the belt",
                             it.name
+                        ));
+                    }
+                }
+                for s in stoppers {
+                    if s.pos_um < 0 || s.pos_um > *length_um {
+                        return Err(format!("stopper `{}` must lie on the belt", s.signal));
+                    }
+                }
+                for s in sensors {
+                    if s.kind == SensorKind::Distance && s.range_um <= 0 {
+                        return Err(format!(
+                            "distance sensor `{}` needs a positive `range_um`",
+                            s.signal
                         ));
                     }
                 }
@@ -562,6 +710,50 @@ pub(crate) fn validate(scene: &Scene, kinds: &BTreeSet<String>) -> Result<(), St
             ModelDecl::Adc {
                 output, vref, bits, ..
             } => (output, vec![("vref", *vref), ("bits", f64::from(*bits))]),
+            ModelDecl::Thermal { name, tau_s, .. } => (name, vec![("tau_s", *tau_s)]),
+            ModelDecl::Transducer {
+                output,
+                gain,
+                min,
+                max,
+                ..
+            } => {
+                if !gain.is_finite() {
+                    return Err(format!("transducer `{output}`: `gain` must be a number"));
+                }
+                if let (Some(lo), Some(hi)) = (min, max) {
+                    if lo > hi {
+                        return Err(format!("transducer `{output}`: `min` is above `max`"));
+                    }
+                }
+                (output, vec![])
+            }
+            ModelDecl::Threshold {
+                output,
+                on_above,
+                off_below,
+                ..
+            } => {
+                if !(on_above.is_finite() && off_below.is_finite()) || off_below > on_above {
+                    return Err(format!(
+                        "threshold `{output}`: `off_below` must be a number at or below `on_above`"
+                    ));
+                }
+                (output, vec![])
+            }
+            ModelDecl::Encoder { output, ppr, .. } => (output, vec![("ppr", f64::from(*ppr))]),
+            ModelDecl::Drop {
+                name,
+                height_um,
+                g_um_s2,
+                ..
+            } => (
+                name,
+                vec![
+                    ("height_um", *height_um as f64),
+                    ("g_um_s2", g_um_s2.unwrap_or(1) as f64),
+                ],
+            ),
         };
         if !model_names.insert(name) {
             return Err(format!("model `{name}` is declared twice"));

@@ -24,6 +24,9 @@ Martin asks to push; then `docs/kiro-log.md`, roadmap row and a signed commit.
 | F6.1 | Cylinder + valves + reeds, DC motor, stepper, servo, ADC | M-R1–R5 | done (local) |
 | F5.1 | Conveyor with beam sensors, gripper (F5 acceptance) | M-R6, M-R7 | done (local) |
 | F5.2 | 3D rigid bodies, contacts, friction (Rapier as oracle) | — | todo |
+| F5.3 | Belt contact (no overlap), stoppers, gravity drop | M-R8–M-R10 | done (2026-12-04; hand-computed tests and the `items_never_overlap` proptest) |
+| F6.2 | Distance sensor, thermal body, transducer, threshold switch, encoder, DC motor angle | M-R11–M-R15 | done (2026-12-04; one hand-computed test each) |
+| F3.3 | `spin` binding, signal UI hints, lab inputs (switches, sliders) and readings, `scenes/sensor_bench.scene.json`; cosmetic Force removed; one `entities()` call per frame | M-R16, M-R17 | done (2026-12-04) |
 | F3.1 | `/lab` page: WASM engine + Three.js entities, controls, signals | — | done (local, not seen in a browser by the agent) |
 | F3.2 | Overlays, gizmos, Web Worker, 60 fps on the bottling scene | — | todo |
 | F8.1 | Route A bottling scene: `models` and `motion` in `.scene.json`, `bottling_controller`, `scenes/bottling.scene.json`, scene picker in `/lab` | — | done (local) |

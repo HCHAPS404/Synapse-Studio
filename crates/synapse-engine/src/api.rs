@@ -19,7 +19,7 @@ use serde_json::{json, Map, Value as Json};
 use synapse_engine_core::{DeviceMap, Engine, EngineConfig, EngineError, SignalChange, Value};
 use synapse_protocol::{ProtocolVersion, ReplayFile, ReplayHeader, TraceEvent, TraceKind};
 
-use crate::components::{Indicator, Motion, SceneId, Transform, Visual};
+use crate::components::{Indicator, Motion, SceneId, Spin, Transform, Visual};
 use crate::devices::DeviceRegistry;
 use crate::scene::{validate, Axis, Scene, SceneValue, SignalKind};
 
@@ -81,6 +81,25 @@ fn change_json(c: &SignalChange) -> Json {
     json!({"t_ns": c.t_ns, "name": c.name, "value": value_json(c.value)})
 }
 
+/// `q · r(axis, angle)`: the rotation `q` followed by a turn of `angle` radians about the
+/// entity's own `axis` (quaternions `[x, y, z, w]`).
+pub(crate) fn spun(q: [f64; 4], axis: usize, angle: f64) -> [f64; 4] {
+    if !angle.is_finite() {
+        return q;
+    }
+    let (s, c) = (angle / 2.0).sin_cos();
+    let mut r = [0.0, 0.0, 0.0, c];
+    r[axis.min(2)] = s;
+    let [x1, y1, z1, w1] = q;
+    let [x2, y2, z2, w2] = r;
+    [
+        w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+        w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+        w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2,
+        w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2,
+    ]
+}
+
 fn is_on(v: Option<Value>) -> bool {
     match v {
         Some(Value::Bool(b)) => b,
@@ -121,6 +140,7 @@ impl Session {
         engine.register_component::<Visual>()?;
         engine.register_component::<Indicator>()?;
         engine.register_component::<Motion>()?;
+        engine.register_component::<Spin>()?;
         crate::models::register_models(&mut engine, &scene.models)?;
         let world = engine.world_mut()?;
         for d in &scene.entities {
@@ -146,6 +166,9 @@ impl Session {
             }
             if let Some(m) = &d.motion {
                 world.insert(e, Motion(m.clone()));
+            }
+            if let Some(s) = &d.spin {
+                world.insert(e, Spin(s.clone()));
             }
         }
         crate::models::spawn_models(&mut engine, &scene.models)?;
@@ -293,21 +316,24 @@ impl Session {
     pub fn entities(&self) -> String {
         let w = self.engine.world();
         let mut out = Vec::new();
+        let number = |name: &str| match self.engine.signal(name) {
+            Some(Value::Int(i)) => i as f64,
+            Some(Value::Real(r)) => r,
+            Some(Value::Bool(b)) => f64::from(u8::from(b)),
+            None => 0.0,
+        };
+        let index = |a: Axis| match a {
+            Axis::X => 0,
+            Axis::Y => 1,
+            Axis::Z => 2,
+        };
         for (e, sid) in w.iter::<SceneId>() {
             let mut t = w.get::<Transform>(e).map(|t| t.0).unwrap_or_default();
             if let Some(Motion(m)) = w.get::<Motion>(e) {
-                let v = match self.engine.signal(&m.signal) {
-                    Some(Value::Int(i)) => i as f64,
-                    Some(Value::Real(r)) => r,
-                    Some(Value::Bool(b)) => f64::from(u8::from(b)),
-                    None => 0.0,
-                };
-                let axis = match m.axis {
-                    Axis::X => 0,
-                    Axis::Y => 1,
-                    Axis::Z => 2,
-                };
-                t.position[axis] += m.scale * v;
+                t.position[index(m.axis)] += m.scale * number(&m.signal);
+            }
+            if let Some(Spin(s)) = w.get::<Spin>(e) {
+                t.rotation = spun(t.rotation, index(s.axis), s.scale * number(&s.signal));
             }
             let visual = w.get::<Visual>(e);
             let color = match w.get::<Indicator>(e) {

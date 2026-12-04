@@ -24,10 +24,13 @@ pub struct BeamSensor {
     pub signal: String,
     /// Position along the belt (µm).
     pub pos_um: i64,
-    /// Extra sensing distance (µm): 0 for a light beam, the range for an inductive one.
+    /// Extra sensing distance (µm): 0 for a light beam, the range for an inductive one,
+    /// the maximum distance for a distance sensor.
     pub range_um: i64,
     /// Only metal items (inductive).
     pub metal_only: bool,
+    /// Measures the distance to the nearest item upstream (int µm) instead of presence.
+    pub distance: bool,
 }
 
 impl BeamSensor {
@@ -38,6 +41,7 @@ impl BeamSensor {
             pos_um,
             range_um: 0,
             metal_only: false,
+            distance: false,
         }
     }
 
@@ -48,6 +52,19 @@ impl BeamSensor {
             pos_um,
             range_um,
             metal_only: true,
+            distance: false,
+        }
+    }
+
+    /// An ultrasonic or laser distance sensor looking upstream (towards lower
+    /// positions); it reads `range_um` when nothing is in range (M-R11).
+    pub fn distance(signal: &str, pos_um: i64, range_um: i64) -> Self {
+        Self {
+            signal: signal.into(),
+            pos_um,
+            range_um,
+            metal_only: false,
+            distance: true,
         }
     }
 
@@ -55,6 +72,26 @@ impl BeamSensor {
         (!self.metal_only || it.metal)
             && (it.pos_um - self.pos_um).abs() <= it.radius_um + self.range_um
     }
+
+    /// Distance to the nearest item edge upstream, at most `range_um`.
+    fn measure(&self, items: &[Item]) -> i64 {
+        items
+            .iter()
+            .map(|it| self.pos_um - (it.pos_um + it.radius_um))
+            .filter(|d| *d >= 0)
+            .min()
+            .unwrap_or(self.range_um)
+            .min(self.range_um)
+    }
+}
+
+/// A gate across the belt: while its signal is on, no item front passes `pos_um`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Stopper {
+    /// Input: stopper up.
+    pub signal: String,
+    /// Position along the belt (µm).
+    pub pos_um: i64,
 }
 
 /// A belt that moves its items at `speed_um_s` while the motor signal is on; items stop
@@ -71,6 +108,8 @@ pub struct Conveyor {
     pub items: Vec<Item>,
     /// Sensors along the belt.
     pub sensors: Vec<BeamSensor>,
+    /// Stoppers along the belt.
+    pub stoppers: Vec<Stopper>,
     rem: i128,
 }
 
@@ -83,8 +122,18 @@ impl Conveyor {
             length_um,
             items: Vec::new(),
             sensors: Vec::new(),
+            stoppers: Vec::new(),
             rem: 0,
         }
+    }
+
+    /// Adds a stopper.
+    pub fn with_stopper(mut self, signal: &str, pos_um: i64) -> Self {
+        self.stoppers.push(Stopper {
+            signal: signal.into(),
+            pos_um,
+        });
+        self
     }
 
     /// Adds an item.
@@ -104,6 +153,7 @@ impl Component for Conveyor {
     const NAME: &'static str = "conveyor";
     fn hash_into(&self, h: &mut StateHasher) {
         h.write_bytes(&self.rem.to_le_bytes());
+        h.write_u64(self.stoppers.len() as u64);
         h.write_u64(self.items.len() as u64);
         for it in &self.items {
             h.write_str(&it.name);
@@ -113,17 +163,44 @@ impl Component for Conveyor {
 }
 
 impl Model for Conveyor {
-    type In = bool;
-    fn read(&self, i: &Inputs<'_>) -> bool {
-        i.bool(&self.motor)
+    /// Motor on, and which stoppers are up.
+    type In = (bool, Vec<bool>);
+    fn read(&self, i: &Inputs<'_>) -> (bool, Vec<bool>) {
+        (
+            i.bool(&self.motor),
+            self.stoppers.iter().map(|s| i.bool(&s.signal)).collect(),
+        )
     }
-    fn step(&mut self, on: bool, _t: u64, dt: u64) {
+    fn step(&mut self, (on, up): (bool, Vec<bool>), _t: u64, dt: u64) {
         if !on {
             return;
         }
         let d = advance_um(self.speed_um_s, dt, &mut self.rem);
-        for it in &mut self.items {
-            it.pos_um = (it.pos_um + d).min(self.length_um - it.radius_um);
+        // Front item first (highest position; ties by index, so the order is fixed):
+        // each item moves as far as the belt end, a raised stopper it has not passed,
+        // and the item in front of it allow (M-R8, M-R9).
+        let mut order: Vec<usize> = (0..self.items.len()).collect();
+        order.sort_by(|&a, &b| {
+            self.items[b]
+                .pos_um
+                .cmp(&self.items[a].pos_um)
+                .then(a.cmp(&b))
+        });
+        let mut front: Option<(i64, i64)> = None;
+        for &k in &order {
+            let it = &self.items[k];
+            let mut limit = self.length_um - it.radius_um;
+            for (s, &raised) in self.stoppers.iter().zip(&up) {
+                if raised && it.pos_um + it.radius_um <= s.pos_um {
+                    limit = limit.min(s.pos_um - it.radius_um);
+                }
+            }
+            if let Some((p, r)) = front {
+                limit = limit.min(p - r - it.radius_um);
+            }
+            let next = (it.pos_um + d).min(limit).max(it.pos_um.min(limit));
+            self.items[k].pos_um = next;
+            front = Some((next, self.items[k].radius_um));
         }
     }
     fn outputs(&self) -> Vec<(String, Value)> {
@@ -131,6 +208,9 @@ impl Model for Conveyor {
             .sensors
             .iter()
             .map(|s| {
+                if s.distance {
+                    return (s.signal.clone(), Value::Int(s.measure(&self.items)));
+                }
                 let hit = self.items.iter().any(|it| s.sees(it));
                 (s.signal.clone(), Value::Bool(hit))
             })

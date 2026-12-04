@@ -16,14 +16,14 @@ import { Alert, Badge, IconButton, PanelHeader } from "@/components/ui";
 import { useCommands, type Command } from "@/lib/commands";
 import { useWebGL } from "@/lib/webgl";
 import { useTokenColor } from "@/lib/tokens";
+import { formatValue, sceneSignals } from "@/lib/sceneUi";
 import styles from "./lab.module.css";
 
 type SignalState = "on" | "off" | "fault" | "forced" | "unknown";
 // Never colour alone: every state has its own icon and its name in text.
 const ICONS: Record<SignalState, IconName> = { on: "success", off: "circle", fault: "warning", forced: "lock", unknown: "info" };
 
-function signalState(v: boolean | number | null, isForced: boolean): SignalState {
-  if (isForced) return "forced";
+function signalState(v: boolean | number | null): SignalState {
   if (v === null) return "unknown";
   if (typeof v === "boolean") return v ? "on" : "off";
   return v !== 0 ? "on" : "off";
@@ -74,15 +74,25 @@ function Controls() {
   return null;
 }
 
-function Entity({ view, twin }: { view: EntityView; twin: React.RefObject<Twin | null> }) {
+/** Entity views of the current frame: the stepper reads them once per frame. */
+class FrameViews {
+  private byId = new Map<string, EntityView>();
+  update(list: EntityView[]): void {
+    this.byId = new Map(list.map((e) => [e.id, e]));
+  }
+  get(id: string): EntityView | undefined {
+    return this.byId.get(id);
+  }
+}
+type Views = FrameViews;
+
+function Entity({ view, views }: { view: EntityView; views: Views }) {
   const mesh = useRef<Mesh>(null);
   const id = view.id;
   useFrame(() => {
-    const t = twin.current;
     const m = mesh.current;
-    if (!t || !m) return;
-    const v = t.entities().find((e) => e.id === id);
-    if (!v) return;
+    const v = views.get(id);
+    if (!m || !v) return;
     m.position.set(...v.position);
     m.quaternion.set(...v.rotation);
     m.scale.set(...v.scale);
@@ -103,16 +113,18 @@ function Entity({ view, twin }: { view: EntityView; twin: React.RefObject<Twin |
   );
 }
 
-function Stepper({ twin, clock, onState }: {
+function Stepper({ twin, clock, onState, views }: {
   twin: React.RefObject<Twin | null>;
   clock: SimClock;
   onState: (s: StateResult) => void;
+  views: Views;
 }) {
   const last = useRef(0);
   useFrame((_, delta) => {
     const t = twin.current;
     if (!t) return;
     t.runUntil(clock.advance(delta));
+    views.update(t.entities());
     // Refresh the side panel about 10 times per second.
     const now = performance.now();
     if (now - last.current > 100) {
@@ -171,8 +183,10 @@ export function VirtualLab({
   const bg = useTokenColor("color-bg-app", "#101419");
   const gridMajor = useTokenColor("color-border-default", "#596879");
   const gridMinor = useTokenColor("color-bg-raised", "#222a33");
-  const [forced, setForced] = useState<Set<string>>(new Set());
+  const [views] = useState(() => new FrameViews());
   const [entities, setEntities] = useState<EntityView[]>([]);
+  // What the user set last for each input, so a slider shows it before the engine echoes it.
+  const [set, setSet] = useState<Record<string, number | boolean>>({});
   const [state, setState] = useState<StateResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [playing, setPlaying] = useState(true);
@@ -224,20 +238,15 @@ export function VirtualLab({
     twin.current?.free();
     twin.current = await Twin.open(text);
     clock.jumpTo(0);
+    setSet({});
     setState(twin.current.state());
   };
 
-  const force = (name: string) =>
-    setForced((f) => {
-      const next = new Set(f);
-      if (next.has(name)) next.delete(name);
-      else next.add(name);
-      return next;
-    });
-
-  const flip = (name: string, value: boolean) => {
-    twin.current?.inject(clock.simNs, name, !value);
+  const drive = (name: string, value: boolean | number) => {
+    twin.current?.inject(clock.simNs, name, value);
+    setSet((s) => ({ ...s, [name]: value }));
   };
+  const flip = (name: string, value: boolean) => drive(name, !value);
 
   const tp = useTranslations("shell.palette");
   const commands = useMemo<Command[]>(() => {
@@ -250,7 +259,19 @@ export function VirtualLab({
   }, [tp, t, playing, clock]);
   useCommands("lab", commands);
 
-  const signals = state ? Object.entries(state.signals).filter(([name]) => details || !name.endsWith("_um")) : [];
+  // Scenes with hints (M-R17) split signals into inputs and readings; older scenes keep
+  // a switch on every boolean.
+  const specs = useMemo(() => sceneSignals(text), [text]);
+  const spec = useMemo(() => new Map(specs.map((s) => [s.name, s])), [specs]);
+  const hinted = specs.some((s) => s.ui);
+  const values = state?.signals ?? {};
+  const inputs = hinted ? specs.filter((s) => s.ui?.input) : [];
+  const readings = Object.entries(values)
+    .filter(([name]) => !spec.get(name)?.ui?.input)
+    // Simple mode: in a scene with hints only the labelled readings; otherwise no raw positions.
+    .filter(([name]) => details || (hinted ? !!spec.get(name)?.ui : !name.endsWith("_um")))
+    .sort(([a], [b]) => Number(!spec.get(a)?.ui) - Number(!spec.get(b)?.ui));
+  const label = (name: string) => spec.get(name)?.ui?.label ?? name;
 
   return (
     <div className={styles.frame}>
@@ -295,9 +316,9 @@ export function VirtualLab({
           <directionalLight position={[1, 2, 1]} intensity={1.5} />
           <gridHelper args={[2, 40, gridMajor, gridMinor]} key={`${gridMajor}${gridMinor}`} />
           {entities.map((e) => (
-            <Entity key={e.id} view={e} twin={twin} />
+            <Entity key={e.id} view={e} views={views} />
           ))}
-          <Stepper twin={twin} clock={clock} onState={setState} />
+          <Stepper twin={twin} clock={clock} onState={setState} views={views} />
           <Controls />
         </Canvas>
         )}
@@ -323,26 +344,68 @@ export function VirtualLab({
             {t("note")}
           </p>
         </div>
-        <PanelHeader title={t("signals")} actions={signals.length > 0 ? <Badge>{signals.length}</Badge> : undefined} />
+        {inputs.length > 0 && (
+          <>
+            <PanelHeader title={t("inputs")} actions={<Badge>{inputs.length}</Badge>} />
+            <ul className={styles.inputs}>
+              {inputs.map((s) => {
+                const live = values[s.name];
+                const ui = s.ui ?? {};
+                if (s.kind === "bool") {
+                  const on = typeof live === "boolean" ? live : set[s.name] === true;
+                  return (
+                    <li key={s.name}>
+                      <button type="button" role="switch" aria-checked={on} className={styles.switch} onClick={() => drive(s.name, !on)}>
+                        <span className={styles.switchTrack} aria-hidden="true">
+                          <span />
+                        </span>
+                        <span className={styles.inputLabel}>{label(s.name)}</span>
+                        <span className={styles.switchText}>{on ? t("on") : t("off")}</span>
+                      </button>
+                    </li>
+                  );
+                }
+                const min = ui.min ?? 0;
+                const max = ui.max ?? 1;
+                const shown = typeof set[s.name] === "number" ? (set[s.name] as number) : typeof live === "number" ? live : min;
+                return (
+                  <li key={s.name} className={styles.slider}>
+                    <label htmlFor={`in-${s.name}`} className={styles.inputLabel}>
+                      {label(s.name)}
+                    </label>
+                    <span className={`mono num ${styles.sliderValue}`}>{formatValue(shown, ui)}</span>
+                    <input
+                      id={`in-${s.name}`}
+                      type="range"
+                      min={min}
+                      max={max}
+                      step={ui.step ?? (s.kind === "int" ? 1 : (max - min) / 100)}
+                      value={shown}
+                      onChange={(e) => drive(s.name, s.kind === "int" ? Math.round(Number(e.target.value)) : Number(e.target.value))}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+        <PanelHeader title={hinted ? t("readings") : t("signals")} actions={readings.length > 0 ? <Badge>{readings.length}</Badge> : undefined} />
         <ul className={styles.signals}>
-          {signals.map(([name, v]) => {
-            const s = signalState(v, forced.has(name));
+          {readings.map(([name, v]) => {
+            const s = signalState(v);
+            const ui = spec.get(name)?.ui;
             return (
               <li key={name} className={styles.signalCard} data-state={s}>
                 <Icon name={ICONS[s]} size={16} className={styles.signalIcon} />
                 <span className={styles.signalText}>
-                  <span className="mono">{name}</span>
-                  <span className={styles.muted}>{t(`state.${s}`)}</span>
+                  <span className={ui?.label ? undefined : "mono"}>{label(name)}</span>
+                  <span className={styles.muted}>{typeof v === "boolean" || v === null ? t(`state.${s}`) : details ? name : ""}</span>
                 </span>
-                <span className={`mono num ${styles.signalValue}`}>{v === null ? "?" : typeof v === "boolean" ? (v ? "1" : "0") : String(v)}</span>
-                {typeof v === "boolean" && (
+                <span className={`mono num ${styles.signalValue}`}>{formatValue(v, ui)}</span>
+                {typeof v === "boolean" && !hinted && (
                   <span className={styles.signalActions}>
-                    <button type="button" disabled={forced.has(name)} onClick={() => flip(name, v)} aria-label={t("toggleName", { name })}>
+                    <button type="button" onClick={() => flip(name, v)} aria-label={t("toggleName", { name })}>
                       {t("toggle")}
-                    </button>
-                    <button type="button" aria-pressed={forced.has(name)} onClick={() => force(name)} aria-label={t("forceName", { name })}>
-                      <Icon name="lock" size={12} />
-                      {forced.has(name) ? t("release") : t("force")}
                     </button>
                   </span>
                 )}
@@ -350,7 +413,7 @@ export function VirtualLab({
             );
           })}
         </ul>
-        {signals.length > 0 && <p className={styles.footNote}>{t("forceNote")}</p>}
+        {!hinted && readings.length > 0 && <p className={styles.footNote}>{t("toggleNote")}</p>}
       </aside>
     </main>
     </div>

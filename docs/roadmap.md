@@ -166,8 +166,8 @@ on this phase.
 | F2 | Engine API and scene format | WASM API contract, `.scene.json` | F1 | 17–18 nov | ⬜ |
 | F3 | Renderer | Three.js behind the engine API (wgpu renderer post-hackathon); gizmos, overlays (zones, paths, signals, latency) | F2 | 16–22 nov | ⬜ |
 | F4 | Kinematics | 6-axis and SCARA: FK, IK (analytic + damped numeric), joint limits, trapezoid/S profiles, PTP/linear/arc | F1 | 18–21 nov | ⬜ |
-| F5 | Physics | Rigid bodies with contacts and friction, conveyors, grippers; Rapier as test oracle only | F1 | 19–24 nov | ⬜ |
-| F6 | Pneumatics, drives, sensors, electrical | Cylinders/valves/reed switches, DC/stepper/servo, optical/inductive/ADC sensors, rule-based electrical model | F1 | 22–25 nov | ⬜ |
+| F5 | Physics | Rigid bodies with contacts and friction, conveyors, grippers; Rapier as test oracle only | F1 | 19–24 nov | 🚧 conveyor with contact (no overlap) and stoppers, gripper, gravity drop (1-D, exact, tested); 3-D rigid bodies (F5.2) not started |
+| F6 | Pneumatics, drives, sensors, electrical | Cylinders/valves/reed switches, DC/stepper/servo, optical/inductive/ADC sensors, rule-based electrical model | F1 | 22–25 nov | ✅ cylinders, DC/stepper/servo, optical/inductive/distance sensors, ADC, thermal body, transducer, threshold switch, encoder (hand-computed tests); electrical model left to the cell compiler (`NE0801`) |
 | F7 | Virtual devices (with Hell) | PLC (ST subset), robot (SPEL+ core), FPGA (Verilog subset), MCU (B6 simulators), bus; fidelity badges | F2, A10, B6, C2, C3 | 24–29 nov | ⬜ |
 | F8 | Scenarios | Bottling cell (route A), legacy Ladder import (B), FPGA master + robot (C), bare-metal debug (D); free builder; fault injection | F3–F7 | 23–28 nov | ⬜ |
 | F9 | Recording and replay | Replays of real lab sessions on top of the twin | F8, E6 | 27–29 nov | ⬜ |

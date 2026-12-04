@@ -2,7 +2,24 @@
 
 use synapse_engine_core::{Component, StateHasher};
 
-use crate::scene::{Axis, IndicatorDecl, MotionDecl, Shape, TransformDecl, VisualDecl};
+use crate::scene::{Axis, IndicatorDecl, MotionDecl, Shape, SpinDecl, TransformDecl, VisualDecl};
+
+/// Signal-driven turn of an entity about one axis.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Spin(pub SpinDecl);
+
+impl Component for Spin {
+    const NAME: &'static str = "spin";
+    fn hash_into(&self, h: &mut StateHasher) {
+        h.write_str(&self.0.signal);
+        h.write_u8(match self.0.axis {
+            Axis::X => 0,
+            Axis::Y => 1,
+            Axis::Z => 2,
+        });
+        h.write_f64(self.0.scale);
+    }
+}
 
 /// Signal-driven movement of an entity along one axis.
 #[derive(Debug, Clone, PartialEq)]

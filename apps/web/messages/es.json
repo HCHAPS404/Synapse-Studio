@@ -510,14 +510,20 @@
     },
     "scenes": {
       "bottling": "Celda de embotellado (ruta A)",
-      "blink": "Parpadeo"
+      "blink": "Parpadeo",
+      "sensors": "Banco de sensores (física y periféricos)"
     },
     "controls": "Controles de la simulación",
     "inspector": "Inspector de la simulación",
     "simulation": "Simulación",
     "running": "En marcha",
     "paused": "En pausa",
-    "orbitHint": "Arrastra para orbitar · Rueda para acercar"
+    "orbitHint": "Arrastra para orbitar · Rueda para acercar",
+    "inputs": "Entradas",
+    "readings": "Lecturas",
+    "on": "Sí",
+    "off": "No",
+    "toggleNote": "Conmutar fija una señal desde ahora; un modelo o dispositivo que la escriba vuelve a mandar en su siguiente paso."
   },
   "auth": {
     "title": "Iniciar sesión",
