@@ -28,5 +28,6 @@ describe("errors (L-R1)", () => {
     expect(errorOf(503, undefined)).toBe("server");
     expect(errorOf(422, undefined)).toBe("invalid");
     expect(errorOf(404, undefined)).toBe("unavailable");
+    expect(errorOf(409, undefined)).toBe("exists");
   });
 });

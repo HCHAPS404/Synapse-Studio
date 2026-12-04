@@ -4,8 +4,8 @@ import type { SceneChoice } from "@/components/lab/VirtualLab";
 import { LabFromQuery } from "@/components/system/LabFromQuery";
 
 const SCENES: SceneChoice[] = [
-  { file: "/scenes/bottling.scene.json", label: "Bottling cell (route A)", camera: [0.6, 0.55, 0.9] },
-  { file: "/scenes/blink.scene.json", label: "Blink", camera: [0.15, 0.12, 0.18] },
+  { id: "bottling", file: "/scenes/bottling.scene.json", camera: [0.6, 0.55, 0.9] },
+  { id: "blink", file: "/scenes/blink.scene.json", camera: [0.15, 0.12, 0.18] },
 ];
 
 export const metadata: Metadata = {

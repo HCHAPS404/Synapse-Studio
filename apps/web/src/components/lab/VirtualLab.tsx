@@ -4,21 +4,23 @@
 // draws its entities with Three.js. The engine owns time; the page only asks it to
 // catch up with the wall clock on every animation frame.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { Mesh } from "three";
 import { EngineCallError, Twin, type EntityView, type StateResult } from "@/engine/client";
-import { DetailsToggle } from "@/components/DetailsToggle";
 import { useDetails } from "@/lib/details";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { Icon } from "@/components/Icon";
+import { Icon, type IconName } from "@/components/Icon";
+import { AppHeader } from "@/components/shell/AppHeader";
+import { Alert, Badge, IconButton, PanelHeader } from "@/components/ui";
+import { useCommands, type Command } from "@/lib/commands";
 import { useWebGL } from "@/lib/webgl";
 import { useTokenColor } from "@/lib/tokens";
 import styles from "./lab.module.css";
 
 type SignalState = "on" | "off" | "fault" | "forced" | "unknown";
-const ICONS: Record<SignalState, string> = { on: "✓", off: "○", fault: "△", forced: "🔒", unknown: "?" };
+// Never colour alone: every state has its own icon and its name in text.
+const ICONS: Record<SignalState, IconName> = { on: "success", off: "circle", fault: "warning", forced: "lock", unknown: "info" };
 
 function signalState(v: boolean | number | null, isForced: boolean): SignalState {
   if (isForced) return "forced";
@@ -122,40 +124,44 @@ function Stepper({ twin, clock, onState }: {
 }
 
 export interface SceneChoice {
+  /** Message key under `lab.scenes`. */
+  id: string;
   file: string;
-  label: string;
   camera: [number, number, number];
 }
 
-/** Scene picker around the lab; remounts the lab when the scene changes. */
+/** Scene picker in the lab toolbar; remounts the lab when the scene changes. */
 export function LabWithScenes({ scenes }: { scenes: SceneChoice[] }) {
   const tl = useTranslations("lab");
   const [index, setIndex] = useState(0);
   const choice = scenes[index] ?? scenes[0];
   if (!choice) return null;
-  return (
-    <div style={{ position: "relative" }}>
-      <label className={styles.scenePicker}>
-        <span>{tl("scene")}</span>
-        <select value={index} onChange={(e) => setIndex(Number(e.target.value))}>
-          {scenes.map((s, i) => (
-            <option key={s.file} value={i}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <VirtualLab key={choice.file} scene={choice.file} camera={choice.camera} />
-    </div>
+  const picker = (
+    <label className={styles.scenePicker}>
+      <Icon name="layers" size={14} />
+      <span className="sr-only">{tl("scene")}</span>
+      <select value={index} onChange={(e) => setIndex(Number(e.target.value))}>
+        {scenes.map((s, i) => (
+          <option key={s.file} value={i}>
+            {tl(`scenes.${s.id}`)}
+          </option>
+        ))}
+      </select>
+    </label>
   );
+  return <VirtualLab key={choice.file} scene={choice.file} camera={choice.camera} sceneName={tl(`scenes.${choice.id}`)} picker={picker} />;
 }
 
 export function VirtualLab({
   scene,
   camera = [0.15, 0.12, 0.18],
+  sceneName,
+  picker,
 }: {
   scene: string;
   camera?: [number, number, number];
+  sceneName?: string;
+  picker?: ReactNode;
 }) {
   const twin = useRef<Twin | null>(null);
   const [clock] = useState(() => new SimClock());
@@ -233,9 +239,45 @@ export function VirtualLab({
     twin.current?.inject(clock.simNs, name, !value);
   };
 
+  const tp = useTranslations("shell.palette");
+  const commands = useMemo<Command[]>(() => {
+    const g = tp("groups.lab");
+    return [
+      { id: "lab.play", group: g, title: playing ? t("pause") : t("play"), icon: playing ? "pause" : "play", run: () => setPlaying(clock.toggle()) },
+      { id: "lab.rewind", group: g, title: t("rewind"), icon: "rewind", run: () => document.getElementById("lab-rewind")?.click() },
+      { id: "lab.restart", group: g, title: t("restart"), icon: "restart", run: () => document.getElementById("lab-restart")?.click() },
+    ];
+  }, [tp, t, playing, clock]);
+  useCommands("lab", commands);
+
+  const signals = state ? Object.entries(state.signals).filter(([name]) => details || !name.endsWith("_um")) : [];
+
   return (
-    <main style={{ display: "grid", gridTemplateColumns: "1fr 320px", height: "100vh" }}>
-      <section aria-label={t("view")} style={{ position: "relative" }}>
+    <div className={styles.frame}>
+    <AppHeader current="lab" crumbs={[{ label: t("title") }, ...(sceneName ? [{ label: sceneName }] : [])]} />
+    <main className={styles.body}>
+      <section aria-label={t("view")} className={styles.viewport}>
+        <div className={styles.toolbar} role="toolbar" aria-label={t("controls")}>
+          {picker}
+          {picker && <span className={styles.sep} aria-hidden="true" />}
+          <IconButton
+            icon={playing ? "pause" : "play"}
+            label={playing ? t("pause") : t("play")}
+            variant={playing ? "ghost" : "primary"}
+            onClick={toggle}
+            disabled={webgl === false}
+          />
+          <IconButton id="lab-rewind" icon="rewind" label={t("rewind")} onClick={rewindOneSecond} />
+          <IconButton id="lab-restart" icon="restart" label={t("restart")} onClick={() => void restart()} />
+          <span className={styles.sep} aria-hidden="true" />
+          <span className={`mono num ${styles.clock}`} aria-label={t("time")}>
+            {clockText(state?.t_ns ?? 0)}
+          </span>
+          <Badge tone={playing ? "success" : "neutral"} icon={playing ? "play" : "pause"}>
+            {playing ? t("running") : t("paused")}
+          </Badge>
+        </div>
+        <p className={styles.viewHint}>{t("orbitHint")}</p>
         {webgl === false && (
           <div className={styles.noWebgl} role="alert">
             <h2 className="type-ui-16">{t("noWebgl.title")}</h2>
@@ -260,75 +302,57 @@ export function VirtualLab({
         </Canvas>
         )}
       </section>
-      <aside className={styles.side}>
-        <nav className={styles.crumbs} aria-label={t("crumbs")}>
-          <Link href="/">SYNAPSE Studio</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/ide">IDE</Link>
-        </nav>
-        <h1 className="type-ui-20" style={{ margin: 0 }}>{t("title")}</h1>
-        <p className={styles.muted}>{t("note")}</p>
-        {error && (
-          <p role="alert" className={styles.error}>
-            <Icon name="error" size={16} /> {error}
+      <aside className={styles.side} aria-label={t("inspector")}>
+        <PanelHeader title={t("simulation")} />
+        <div className={styles.sideBody}>
+          {error && <Alert tone="error">{error}</Alert>}
+          <div className={styles.readout}>
+            <span>{t("time")}</span>
+            <strong className="mono num">{clockText(state?.t_ns ?? 0)}</strong>
+          </div>
+          {details && state && (
+            <dl className={styles.facts}>
+              <dt>{t("step")}</dt>
+              <dd className="mono num">{state.step}</dd>
+              <dt>{t("hash")}</dt>
+              <dd className="mono">{state.hash}</dd>
+            </dl>
+          )}
+          <p className={styles.note}>
+            <Icon name="shield" size={14} />
+            {t("note")}
           </p>
-        )}
-        <div className={styles.controls}>
-          <button className="btn-primary" onClick={toggle} disabled={webgl === false}>
-            <Icon name={playing ? "pause" : "play"} size={16} /> {playing ? t("pause") : t("play")}
-          </button>
-          <button onClick={rewindOneSecond}>
-            <Icon name="rewind" size={16} /> {t("rewind")}
-          </button>
-          <button onClick={restart}>
-            <Icon name="restart" size={16} /> {t("restart")}
-          </button>
         </div>
-        {state && (
-          <>
-            <p className={`mono ${styles.time}`} aria-label={t("time")}>
-              {clockText(state.t_ns)}
-            </p>
-            {details && (
-              <p className={`mono ${styles.muted}`}>
-                {t("step")} {state.step} · {t("hash")} {state.hash}
-              </p>
-            )}
-            <h2 className="type-ui-16" style={{ margin: "16px 0 8px" }}>{t("signals")}</h2>
-            <ul className={styles.signals}>
-              {Object.entries(state.signals)
-                .filter(([name]) => details || !name.endsWith("_um"))
-                .map(([name, v]) => {
-                  const s = signalState(v, forced.has(name));
-                  return (
-                    <li key={name} className={styles.signalCard} data-state={s}>
-                      <span className={styles.signalIcon} aria-hidden="true">{ICONS[s]}</span>
-                      <span>
-                        <strong>{t(`state.${s}`)}</strong>
-                        <span className={`mono ${styles.muted}`}>{name}</span>
-                      </span>
-                      <span className="mono">{v === null ? "?" : typeof v === "boolean" ? (v ? "1" : "0") : String(v)}</span>
-                      {typeof v === "boolean" && (
-                        <span className={styles.signalActions}>
-                          <button disabled={forced.has(name)} onClick={() => flip(name, v)} aria-label={t("toggleName", { name })}>
-                            {t("toggle")}
-                          </button>
-                          <button aria-pressed={forced.has(name)} onClick={() => force(name)} aria-label={t("forceName", { name })}>
-                            {forced.has(name) ? t("release") : t("force")}
-                          </button>
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-            </ul>
-            <p className={styles.muted}>{t("forceNote")}</p>
-            <p>
-              <DetailsToggle />
-            </p>
-          </>
-        )}
+        <PanelHeader title={t("signals")} actions={signals.length > 0 ? <Badge>{signals.length}</Badge> : undefined} />
+        <ul className={styles.signals}>
+          {signals.map(([name, v]) => {
+            const s = signalState(v, forced.has(name));
+            return (
+              <li key={name} className={styles.signalCard} data-state={s}>
+                <Icon name={ICONS[s]} size={16} className={styles.signalIcon} />
+                <span className={styles.signalText}>
+                  <span className="mono">{name}</span>
+                  <span className={styles.muted}>{t(`state.${s}`)}</span>
+                </span>
+                <span className={`mono num ${styles.signalValue}`}>{v === null ? "?" : typeof v === "boolean" ? (v ? "1" : "0") : String(v)}</span>
+                {typeof v === "boolean" && (
+                  <span className={styles.signalActions}>
+                    <button type="button" disabled={forced.has(name)} onClick={() => flip(name, v)} aria-label={t("toggleName", { name })}>
+                      {t("toggle")}
+                    </button>
+                    <button type="button" aria-pressed={forced.has(name)} onClick={() => force(name)} aria-label={t("forceName", { name })}>
+                      <Icon name="lock" size={12} />
+                      {forced.has(name) ? t("release") : t("force")}
+                    </button>
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {signals.length > 0 && <p className={styles.footNote}>{t("forceNote")}</p>}
       </aside>
     </main>
+    </div>
   );
 }

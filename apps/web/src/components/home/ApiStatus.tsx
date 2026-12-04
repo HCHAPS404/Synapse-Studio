@@ -4,6 +4,7 @@
 // itself stays static and never waits on Render.
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { StatusDot } from "@/components/ui";
 import styles from "./home.module.css";
 
 type Status =
@@ -44,9 +45,11 @@ export function ApiStatus() {
         : t("onlineLatency", { version: status.version, ms: status.latency })
       : t(status.kind);
   return (
-    <span className={styles.api} data-state={status.kind} role="status">
-      <span className={styles.dot} aria-hidden="true" />
-      {t("label")}: {text}
+    <span className={styles.api} role="status">
+      <StatusDot state={status.kind} />
+      <span>
+        {t("label")}: {text}
+      </span>
     </span>
   );
 }

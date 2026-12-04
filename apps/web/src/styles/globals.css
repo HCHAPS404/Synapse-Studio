@@ -1,5 +1,18 @@
-/* Base styles on top of the design tokens (Martin's Figma design system). */
+/* Base styles on the design tokens (spec .kiro/specs/web-design-system/). Components
+   use the primitives in src/components/ui; the bare-element rules below keep older
+   feature components consistent with them. */
 @import "./tokens.css";
+
+:root {
+  /* Not Figma variables: motion and stacking layers. */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --z-header: 20;
+  --z-popover: 40;
+  --z-dialog: 50;
+  --z-palette: 60;
+}
 
 *,
 *::before,
@@ -15,6 +28,33 @@ body {
   font-family: var(--font-ui);
   font-size: 13px;
   line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-muted);
+  color: var(--color-text-primary);
+}
+
+/* Thin scrollbars that sit on the panels. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-default) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-border-default) 70%, transparent);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* type/ui/* and type/code/* text styles */
@@ -22,9 +62,9 @@ body {
 .type-ui-12 { font-size: 12px; line-height: 16px; }
 .type-ui-13 { font-size: 13px; line-height: 20px; }
 .type-ui-14 { font-size: 14px; line-height: 20px; }
-.type-ui-16 { font-size: 16px; line-height: 24px; }
-.type-ui-20 { font-size: 20px; line-height: 28px; font-weight: 600; }
-.type-ui-24 { font-size: 24px; line-height: 32px; font-weight: 600; }
+.type-ui-16 { font-size: 16px; line-height: 24px; font-weight: 600; }
+.type-ui-20 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.type-ui-24 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.015em; }
 
 code,
 pre,
@@ -33,11 +73,21 @@ kbd,
   font-family: var(--font-code);
 }
 
-h1 { font-size: 24px; line-height: 32px; font-weight: 600; }
-h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+/* Tabular numbers for readouts (time, counts, values). */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+h1 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.015em; }
+h2 { font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 14px; line-height: 20px; font-weight: 600; }
 
 a {
   color: var(--color-accent-default);
+  text-underline-offset: 2px;
+}
+a:hover {
+  color: var(--color-accent-hover);
 }
 
 button,
@@ -48,35 +98,50 @@ textarea {
   color: inherit;
 }
 
-/* Controls follow the core-control masters: secondary by default. */
-button,
-select,
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-textarea {
+/* Bare controls follow the secondary button and the text field of the primitives.
+   Wrapped in :where() so any class (primitives, CSS modules) wins over them. */
+:where(button, select) {
+  min-height: var(--size-control-md);
   background: var(--color-bg-raised);
-  border: var(--border-width) solid var(--color-border-default);
+  border: var(--border-width) solid color-mix(in srgb, var(--color-border-default) 55%, transparent);
   border-radius: var(--radius-medium);
-  padding: 6px 12px;
+  padding: 0 12px;
+  transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard);
 }
 
-button {
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea) {
+  min-height: var(--size-control-md);
+  background: var(--color-bg-inset);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  padding: 4px 10px;
+  transition: border-color var(--motion-fast) var(--ease-standard);
+}
+
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]):hover:not(:disabled), textarea:hover:not(:disabled)) {
+  border-color: var(--color-border-strong);
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+:where(button) {
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
-  background: var(--color-bg-overlay);
+:where(button:hover:not(:disabled), select:hover:not(:disabled)) {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-default);
 }
 
-button:disabled,
-select:disabled,
-input:disabled {
+:where(button:disabled, select:disabled, input:disabled) {
   color: var(--color-text-disabled);
   background: var(--color-bg-panel);
   cursor: not-allowed;
 }
 
-input[aria-invalid="true"],
-select[aria-invalid="true"] {
+:where(input[aria-invalid="true"], select[aria-invalid="true"]) {
   border-color: var(--color-status-error);
 }
 
@@ -92,18 +157,26 @@ input[type="range"] {
   outline-offset: 2px;
 }
 
-/* Primary button (accent fill, dark text in dark mode, light text in light mode). */
+/* Primary button (accent fill). */
 .btn-primary,
 button.btn-primary {
   background: var(--color-accent-default);
   border-color: var(--color-accent-default);
-  color: var(--color-bg-app);
-  font-weight: 500;
+  color: var(--color-text-on-accent);
+  font-weight: 600;
 }
 
-button.btn-primary:hover:not(:disabled) {
-  background: var(--color-text-primary);
-  border-color: var(--color-text-primary);
+button.btn-primary:hover:not(:disabled),
+a.btn-primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-text-on-accent);
+}
+
+button.btn-primary:disabled {
+  background: color-mix(in srgb, var(--color-accent-default) 35%, var(--color-bg-panel));
+  border-color: transparent;
+  color: var(--color-text-on-accent);
 }
 
 button.btn-ghost {
@@ -113,6 +186,18 @@ button.btn-ghost {
 
 [role="alert"] {
   color: var(--color-status-error);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Error line in the code editor (Figma 3G.3): outlined line and a fault glyph. */
@@ -125,4 +210,15 @@ button.btn-ghost {
   color: var(--color-status-error);
   font-size: 12px;
   padding-left: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

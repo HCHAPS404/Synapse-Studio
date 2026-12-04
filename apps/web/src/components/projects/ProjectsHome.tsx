@@ -1,10 +1,10 @@
 "use client";
 
-// Start page (P-R1, P-R2, P-R5): recent projects, the new-project wizard with devices,
-// import and export. Temporary layout; the final design comes from Figma.
+// Projects (P-R1, P-R2, P-R5): the project list, the new-project wizard with devices,
+// import and export, on the design-system primitives (DS-R8).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   createProject,
@@ -21,11 +21,15 @@ import {
   type Template,
 } from "@/lib/projects";
 import { friendlyName, loadTargets, simLevel, type TargetIndex } from "@/lib/targets";
+import { useCommands, type Command } from "@/lib/commands";
+import { AppHeader } from "@/components/shell/AppHeader";
+import { Icon, type IconName } from "@/components/Icon";
+import { Alert, Badge, Button, ButtonLink, Dialog, IconButton, Menu, TextField } from "@/components/ui";
 import styles from "./projects.module.css";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { AccountMenu } from "@/components/auth/AccountMenu";
 
 const KINDS: DeviceKind[] = ["mcu", "plc", "fpga", "robot", "host"];
+const KIND_ICON: Record<DeviceKind, IconName> = { mcu: "mcu", plc: "plc", fpga: "fpga", robot: "robot", host: "host" };
+const kindColor = (k: DeviceKind) => `var(--color-device-${k})`;
 
 interface CatalogItem {
   kind: DeviceKind;
@@ -61,13 +65,7 @@ function download(name: string, data: Uint8Array) {
 const STEPS = ["name", "template", "devices", "review"] as const;
 type Step = (typeof STEPS)[number];
 
-const KIND_ICON: Record<DeviceKind, string> = { mcu: "⌗", plc: "▤", fpga: "▦", robot: "⚙", host: "▭" };
-
-function Wizard({ targets, onCreate, onCancel }: {
-  targets: TargetIndex;
-  onCreate: (p: Project) => void;
-  onCancel: () => void;
-}) {
+function Wizard({ targets, onCreate, onCancel }: { targets: TargetIndex; onCreate: (p: Project) => void; onCancel: () => void }) {
   const t = useTranslations("projects.wizard");
   const tk = useTranslations("projects.kinds");
   const [step, setStep] = useState<Step>("name");
@@ -80,7 +78,7 @@ function Wizard({ targets, onCreate, onCancel }: {
   const index = STEPS.indexOf(step);
 
   const add = (item: CatalogItem) => {
-    const base = toIdent(item.kind === "mcu" ? item.type.split("_")[0] ?? "mcu" : item.kind);
+    const base = toIdent(item.kind === "mcu" ? (item.type.split("_")[0] ?? "mcu") : item.kind);
     let id = base;
     for (let i = 2; devices.some((d) => d.id === id); i++) id = `${base}${i}`;
     setDevices([...devices, { id, kind: item.kind, type: item.type }]);
@@ -113,129 +111,148 @@ function Wizard({ targets, onCreate, onCancel }: {
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="wizard-title" className={styles.dialog}>
-      <div className={styles.dialogBody}>
-        <div className={styles.dialogHead}>
-          <h2 id="wizard-title" style={{ margin: 0 }}>{t("title")}</h2>
-          <span className={`mono ${styles.muted}`}>{t("stepOf", { n: index + 1, total: STEPS.length })}</span>
-        </div>
-        <ol className={styles.steps}>
-          {STEPS.map((s, i) => (
-            <li key={s} data-state={i < index ? "done" : i === index ? "current" : "upcoming"} aria-current={i === index ? "step" : undefined}>
-              <span>{i + 1}. {t(`steps.${s}`)}</span>
-              <span className={styles.stepState}>
-                {i < index ? `✓ ${t("completed")}` : i === index ? t("current") : t("upcoming")}
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        {step === "name" && (
-          <label className={styles.field}>
-            {t("name")}
-            <input value={name} onChange={(e) => setName(e.target.value)} autoFocus aria-invalid={tried && !!problem} />
-          </label>
-        )}
-
-        {step === "template" && (
-          <fieldset className={styles.field}>
-            <legend>{t("template")}</legend>
-            {(["blink", "system", "blank"] as const).map((id) => (
-              <label key={id} className={styles.option} data-selected={template === id}>
-                <input type="radio" name="template" checked={template === id} onChange={() => setTemplate(id)} />
-                <span>
-                  <strong>{t(`templates.${id}`)}</strong>
-                  <span className={styles.muted}>{t(`templates.${id}Hint`)}</span>
-                </span>
-              </label>
-            ))}
-          </fieldset>
-        )}
-
-        {step === "devices" && (
-          <section aria-label={t("catalog")}>
-            <p className={styles.muted}>{t("catalogHint", { count: devices.length })}</p>
-            <div role="tablist" className={styles.kinds}>
-              {KINDS.map((k) => (
-                <button key={k} role="tab" aria-selected={kind === k} onClick={() => setKind(k)} style={{ ["--kind" as string]: `var(--color-device-${k})` }}>
-                  {KIND_ICON[k]} {tk(k)} ({devices.filter((d) => d.kind === k).length})
-                </button>
-              ))}
-            </div>
-            <ul className={styles.cards}>
-              {items
-                .filter((i) => i.kind === kind)
-                .map((i) => {
-                  const chosen = devices.filter((d) => d.type === i.type).length;
-                  return (
-                    <li key={i.type}>
-                      <button
-                        className={styles.boardCard}
-                        data-selected={chosen > 0}
-                        style={{ ["--kind" as string]: `var(--color-device-${i.kind})` }}
-                        onClick={() => add(i)}
-                        aria-label={t("addDevice", { type: i.type })}
-                      >
-                        <span className={styles.preview} aria-hidden="true">{KIND_ICON[i.kind]}</span>
-                        <strong>{friendlyName(i.type)}</strong>
-                        <span className={styles.cardFoot}>
-                          <span className={styles.muted}>{KIND_ICON[i.kind]} {tk(i.kind)}</span>
-                          {chosen > 0 && <span>✓ {t("selected", { count: chosen })}</span>}
-                        </span>
-                        {!i.inCells && <span className={styles.muted}>{t("noManifest")}</span>}
-                      </button>
-                    </li>
-                  );
-                })}
-            </ul>
-          </section>
-        )}
-
-        {step === "review" && (
-          <section aria-label={t("chosen")}>
-            <p className={styles.muted}>{t("reviewHint", { name: name.trim() })}</p>
-            <ul className={styles.chosen}>
-              {devices.map((d, i) => (
-                <li key={i}>
-                  <input
-                    aria-label={t("deviceName", { type: d.type })}
-                    value={d.id}
-                    onChange={(e) => rename(i, e.target.value)}
-                    aria-invalid={duplicateIds.has(d.id)}
-                  />
-                  <span className={styles.muted}>
-                    {KIND_ICON[d.kind]} {tk(d.kind)} · {friendlyName(d.type)}
-                  </span>
-                  <button onClick={() => setDevices(devices.filter((_, j) => j !== i))} aria-label={t("remove", { id: d.id })}>
-                    ✕
-                  </button>
-                </li>
-              ))}
-            </ul>
-            {devices.length > 1 && <p className={styles.muted}>{t("systemNote")}</p>}
-          </section>
-        )}
-
-        {tried && problem && <p role="alert">△ {problem}</p>}
-
-        <div className={styles.wizardActions}>
-          <button onClick={back}>{index === 0 ? t("cancel") : t("back")}</button>
-          <button className={`${styles.primary} btn-primary`} onClick={next}>
+    <Dialog
+      open
+      onClose={onCancel}
+      size="lg"
+      title={t("title")}
+      description={t("stepOf", { n: index + 1, total: STEPS.length })}
+      headerAside={<IconButton icon="close" label={t("cancel")} onClick={onCancel} />}
+      footer={
+        <>
+          <Button onClick={back} icon={index === 0 ? undefined : "chevronLeft"}>
+            {index === 0 ? t("cancel") : t("back")}
+          </Button>
+          <Button variant="primary" onClick={next} iconRight={step === "review" ? "check" : "chevronRight"}>
             {step === "review" ? t("create") : t("next")}
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </>
+      }
+    >
+      <ol className={styles.steps}>
+        {STEPS.map((s, i) => (
+          <li key={s} data-state={i < index ? "done" : i === index ? "current" : "upcoming"} aria-current={i === index ? "step" : undefined}>
+            <span className={styles.stepDot}>{i < index ? <Icon name="check" size={12} /> : i + 1}</span>
+            <span>
+              {t(`steps.${s}`)}
+              <span className="sr-only"> · {i < index ? t("completed") : i === index ? t("current") : t("upcoming")}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      {step === "name" && (
+        <TextField label={t("name")} value={name} onChange={(e) => setName(e.target.value)} autoFocus invalid={tried && !!problem} icon="files" />
+      )}
+
+      {step === "template" && (
+        <fieldset className={styles.options}>
+          <legend className="sr-only">{t("template")}</legend>
+          {(
+            [
+              ["blink", "play"],
+              ["system", "system"],
+              ["blank", "files"],
+            ] as const
+          ).map(([id, icon]) => (
+            <label key={id} className={styles.option} data-selected={template === id}>
+              <input type="radio" name="template" className="sr-only" checked={template === id} onChange={() => setTemplate(id)} />
+              <span className={styles.optionIcon}>
+                <Icon name={icon} size={18} />
+              </span>
+              <span>
+                <strong>{t(`templates.${id}`)}</strong>
+                <span className={styles.muted}>{t(`templates.${id}Hint`)}</span>
+              </span>
+              {template === id && <Icon name="check" size={16} className={styles.optionCheck} />}
+            </label>
+          ))}
+        </fieldset>
+      )}
+
+      {step === "devices" && (
+        <section aria-label={t("catalog")}>
+          <p className={styles.muted}>{t("catalogHint", { count: devices.length })}</p>
+          <div role="tablist" className={styles.kinds}>
+            {KINDS.map((k) => (
+              <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)} style={{ ["--kind" as string]: kindColor(k) }}>
+                <Icon name={KIND_ICON[k]} size={14} />
+                {tk(k)}
+                <span className={styles.count}>{devices.filter((d) => d.kind === k).length}</span>
+              </button>
+            ))}
+          </div>
+          <ul className={styles.cards}>
+            {items
+              .filter((i) => i.kind === kind)
+              .map((i) => {
+                const chosen = devices.filter((d) => d.type === i.type).length;
+                return (
+                  <li key={i.type}>
+                    <button
+                      type="button"
+                      className={styles.boardCard}
+                      data-selected={chosen > 0}
+                      style={{ ["--kind" as string]: kindColor(i.kind) }}
+                      onClick={() => add(i)}
+                      aria-label={t("addDevice", { type: i.type })}
+                    >
+                      <span className={styles.preview} aria-hidden="true">
+                        <Icon name={KIND_ICON[i.kind]} size={22} />
+                      </span>
+                      <strong>{friendlyName(i.type)}</strong>
+                      <span className={styles.cardFoot}>
+                        <span className={styles.muted}>{tk(i.kind)}</span>
+                        {chosen > 0 && (
+                          <Badge tone="accent" icon="check">
+                            {t("selected", { count: chosen })}
+                          </Badge>
+                        )}
+                      </span>
+                      {!i.inCells && <span className={styles.muted}>{t("noManifest")}</span>}
+                    </button>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      )}
+
+      {step === "review" && (
+        <section aria-label={t("chosen")}>
+          <p className={styles.muted}>{t("reviewHint", { name: name.trim() })}</p>
+          <ul className={styles.chosen}>
+            {devices.map((d, i) => (
+              <li key={i} style={{ ["--kind" as string]: kindColor(d.kind) }}>
+                <Icon name={KIND_ICON[d.kind]} size={16} className={styles.kindIcon} />
+                <input aria-label={t("deviceName", { type: d.type })} value={d.id} onChange={(e) => rename(i, e.target.value)} aria-invalid={duplicateIds.has(d.id)} className="mono" />
+                <span className={styles.muted}>
+                  {tk(d.kind)} · {friendlyName(d.type)}
+                </span>
+                <IconButton icon="close" size="sm" label={t("remove", { id: d.id })} onClick={() => setDevices(devices.filter((_, j) => j !== i))} />
+              </li>
+            ))}
+          </ul>
+          {devices.length > 1 && <p className={styles.muted}>{t("systemNote")}</p>}
+        </section>
+      )}
+
+      {tried && problem && <Alert tone="error">{problem}</Alert>}
+    </Dialog>
   );
 }
+
 export function ProjectsHome() {
   const router = useRouter();
   const t = useTranslations("projects");
   const tk = useTranslations("projects.kinds");
+  const tp = useTranslations("shell.palette");
   const [projects, setProjects] = useState<Project[] | null>(null);
   const [targets, setTargets] = useState<TargetIndex | null>(null);
   const [wizard, setWizard] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
 
   const refresh = () =>
     listProjects()
@@ -248,6 +265,15 @@ export function ProjectsHome() {
       .then(setTargets)
       .catch((e: unknown) => setError(String(e)));
   }, []);
+
+  const commands = useMemo<Command[]>(
+    () => [
+      { id: "projects.new", group: tp("groups.project"), title: t("new"), icon: "plus", run: () => setWizard(true), keywords: "create nuevo" },
+      { id: "projects.import", group: tp("groups.project"), title: t("import"), icon: "download", run: () => fileInput.current?.click(), keywords: "zip open" },
+    ],
+    [t, tp],
+  );
+  useCommands("projects", commands);
 
   const create = async (p: Project) => {
     await saveProject(p);
@@ -279,22 +305,23 @@ export function ProjectsHome() {
     }
   };
 
+  const q = query.trim().toLowerCase();
+  const shown = (projects ?? []).filter(
+    (p) => !q || p.name.toLowerCase().includes(q) || p.devices.some((d) => d.id.includes(q) || d.type.includes(q)),
+  );
+
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <div>
-          <Link href="/" className={styles.crumb}>
-            SYNAPSE Studio
-          </Link>
-          <h1>{t("title")}</h1>
-          <p className={styles.muted}>{t("subtitle")}</p>
-        </div>
-        <div className={styles.actions}>
-          <AccountMenu />
-          <ThemeToggle />
-          <label className={styles.button}>
-            {t("import")}
+    <div className={styles.shell}>
+      <AppHeader current="projects" />
+      <main className={styles.page}>
+        <div className={styles.head}>
+          <div>
+            <h1>{t("title")}</h1>
+            <p className={styles.subtitle}>{t("subtitle")}</p>
+          </div>
+          <div className={styles.actions}>
             <input
+              ref={fileInput}
               type="file"
               accept=".zip,application/zip"
               hidden
@@ -304,41 +331,106 @@ export function ProjectsHome() {
                 e.target.value = "";
               }}
             />
-          </label>
-          <button className={`${styles.primary} btn-primary`} onClick={() => setWizard(true)} disabled={!targets}>
-            {t("new")}
-          </button>
+            <Button icon="download" onClick={() => fileInput.current?.click()}>
+              {t("import")}
+            </Button>
+            <Button variant="primary" icon="plus" onClick={() => setWizard(true)} disabled={!targets}>
+              {t("new")}
+            </Button>
+          </div>
         </div>
-      </header>
-      {error && <p role="alert">{error}</p>}
-      {projects && projects.length === 0 && (
-        <div className={styles.empty}>
-          <p>{t("empty")}</p>
-          <button className="btn-primary" onClick={() => setWizard(true)} disabled={!targets}>
-            + {t("new")}
-          </button>
-        </div>
-      )}
-      <ul className={styles.grid}>
-        {projects?.map((p) => (
-          <li key={p.id} className={styles.card}>
-            <Link href={`/ide?project=${encodeURIComponent(p.id)}`} className={styles.cardLink}>
-              <strong>{p.name}</strong>
-              <span className={styles.muted}>
-                {p.devices.map((d) => `${d.id} (${tk(d.kind)})`).join(" · ") || t("noDevices")}
-              </span>
-              <span className={styles.muted}>{t("updated", { date: new Date(p.updated).toLocaleString() })}</span>
-            </Link>
-            <div className={styles.cardActions}>
-              <button onClick={() => void rename(p)}>{t("rename")}</button>
-              <button onClick={() => void saveProject(duplicateProject(p)).then(refresh)}>{t("duplicate")}</button>
-              <button onClick={() => download(p.name, exportZip(p))}>{t("export")}</button>
-              <button onClick={() => void remove(p)}>{t("delete")}</button>
+
+        {error && <Alert tone="error">{error}</Alert>}
+
+        {projects && projects.length > 0 && (
+          <div className={styles.toolbar}>
+            <TextField
+              label={t("search")}
+              className={styles.search}
+              size="md"
+              icon="search"
+              placeholder={t("searchPlaceholder")}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <span className={styles.muted}>
+              <Icon name="lock" size={14} />
+              {t("count", { count: projects.length })} · {t("stored")}
+            </span>
+          </div>
+        )}
+
+        {projects && projects.length === 0 && (
+          <div className={styles.empty}>
+            <span className={styles.emptyIcon}>
+              <Icon name="grid" size={26} />
+            </span>
+            <h2>{t("emptyTitle")}</h2>
+            <p>{t("empty")}</p>
+            <div className={styles.emptyActions}>
+              <Button variant="primary" icon="plus" onClick={() => setWizard(true)} disabled={!targets}>
+                {t("new")}
+              </Button>
+              <ButtonLink href="/lab" icon="cube">
+                {t("openLab")}
+              </ButtonLink>
             </div>
-          </li>
-        ))}
-      </ul>
+          </div>
+        )}
+
+        {projects && projects.length > 0 && shown.length === 0 && <p className={styles.noMatch}>{t("noMatch", { query })}</p>}
+
+        <ul className={styles.grid}>
+          {shown.map((p) => (
+            <li key={p.id} className={styles.card}>
+              <div className={styles.cardKinds} aria-hidden="true">
+                {p.devices.map((d, i) => (
+                  <span key={i} style={{ background: kindColor(d.kind) }} />
+                ))}
+              </div>
+              <Link href={`/ide?project=${encodeURIComponent(p.id)}`} className={styles.cardLink}>
+                <span className={styles.cardTitle}>
+                  <Icon name="files" size={16} />
+                  {p.name}
+                </span>
+                <span className={styles.chips}>
+                  {p.devices.length === 0 && <span className={styles.muted}>{t("noDevices")}</span>}
+                  {p.devices.slice(0, 4).map((d) => (
+                    <Badge key={d.id} dot={kindColor(d.kind)} title={`${tk(d.kind)} · ${friendlyName(d.type)}`}>
+                      <span className="mono">{d.id}</span>
+                    </Badge>
+                  ))}
+                  {p.devices.length > 4 && <Badge>+{p.devices.length - 4}</Badge>}
+                </span>
+                <span className={styles.meta}>
+                  <Icon name="clock" size={13} />
+                  {t("updated", { date: new Date(p.updated).toLocaleString() })}
+                </span>
+              </Link>
+              <Menu
+                className={styles.cardMenu}
+                label={t("actions", { name: p.name })}
+                trigger={(props) => (
+                  <button type="button" className={styles.moreButton} aria-label={t("actions", { name: p.name })} {...props}>
+                    <Icon name="more" size={16} />
+                  </button>
+                )}
+                entries={[
+                  { kind: "item", id: "open", label: t("open"), icon: "code", href: `/ide?project=${encodeURIComponent(p.id)}` },
+                  { kind: "item", id: "system", label: t("openSystem"), icon: "system", href: `/lab?project=${encodeURIComponent(p.id)}` },
+                  { kind: "separator", id: "s1" },
+                  { kind: "item", id: "rename", label: t("rename"), icon: "edit", onSelect: () => void rename(p) },
+                  { kind: "item", id: "duplicate", label: t("duplicate"), icon: "copy", onSelect: () => void saveProject(duplicateProject(p)).then(refresh) },
+                  { kind: "item", id: "export", label: t("export"), icon: "upload", onSelect: () => download(p.name, exportZip(p)) },
+                  { kind: "separator", id: "s2" },
+                  { kind: "item", id: "delete", label: t("delete"), icon: "trash", danger: true, onSelect: () => void remove(p) },
+                ]}
+              />
+            </li>
+          ))}
+        </ul>
+      </main>
       {wizard && targets && <Wizard targets={targets} onCreate={(p) => void create(p)} onCancel={() => setWizard(false)} />}
-    </main>
+    </div>
   );
 }

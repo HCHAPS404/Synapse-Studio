@@ -38,9 +38,9 @@ import { PinDiagram } from "./PinDiagram";
 import { Icon } from "@/components/Icon";
 import { PlcMonitor } from "./PlcMonitor";
 import { isPlc } from "@/lib/plc";
-import { DetailsToggle } from "@/components/DetailsToggle";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { AccountMenu } from "@/components/auth/AccountMenu";
+import { AppHeader } from "@/components/shell/AppHeader";
+import { Badge, Button, PanelHeader } from "@/components/ui";
+import { useCommands, type Command } from "@/lib/commands";
 import { useDetails } from "@/lib/details";
 import { PinView } from "./PinView";
 import styles from "./ide.module.css";
@@ -50,11 +50,13 @@ const CodeEditor = dynamic(() => import("./CodeEditor").then((m) => m.CodeEditor
 
 const FILE = "main.neuron";
 const RUN_NS = 10_000_000_000; // each Run simulates 10 s
-const RAIL = 60; // activity rail width (icon + label)
+const RAIL = 56; // activity rail width (icon + label)
+const STATUS = 24; // status bar height (--layout-status)
 /** Compiler notes shown only with technical details on (NL0402: no timing model for WCET). */
 const EXPERT_NOTES = new Set(["NL0402"]);
 
 type Tab = "code" | "pins" | "board3d" | "io";
+const TAB_ICON = { code: "code", pins: "pin", board3d: "cube", io: "signal" } as const;
 type BottomTab = "output" | "problems" | "serial";
 
 function fmtBytes(n: number | null): string {
@@ -268,11 +270,42 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     ...shownDiagnostics.map((d) => d.rendered || `${d.code} ${d.file || file}:${d.start.line}:${d.start.col} ${d.message}`),
     ...[...conflicts].map((label) => `${label}: ${t("pins.conflict")} (${assigned[label]})`),
   ];
+  const errorCount = shownDiagnostics.filter((d) => d.severity === "error").length + conflicts.size;
+  const warningCount = shownDiagnostics.length - shownDiagnostics.filter((d) => d.severity === "error").length;
+  const tabs = (["code", "pins", "board3d", "io"] as const).filter((id) => id === "code" || (id === "io" ? isPlcFile : isMcuFile && !isPlcFile));
+
+  const tp = useTranslations("shell.palette");
+  // The palette calls the latest `run` (it reads the program of this render).
+  const runRef = useRef(run);
+  useEffect(() => {
+    runRef.current = run;
+  });
+  const tabKey = tabs.join(",");
+  const commands = useMemo<Command[]>(() => {
+    const g = tp("groups.editor");
+    return [
+      playback
+        ? { id: "ide.stop", group: g, title: t("run.stop"), icon: "stop", run: () => setPlayback(null) }
+        : { id: "ide.run", group: g, title: t("run.run"), icon: "play", run: () => void runRef.current(), keywords: "simulate start ejecutar" },
+      ...(tabKey.split(",") as Tab[]).map(
+        (id): Command => ({ id: `ide.tab.${id}`, group: g, title: `${t("show")}: ${t(`tabs.${id}`)}`, icon: TAB_ICON[id], run: () => setTab(id) }),
+      ),
+      { id: "ide.problems", group: g, title: `${t("show")}: ${t("bottom.problems")}`, icon: "warning", run: () => setBottom("problems") },
+      { id: "ide.serial", group: g, title: `${t("show")}: ${t("bottom.serial")}`, icon: "terminal", run: () => setBottom("serial") },
+    ];
+  }, [tp, t, playback, tabKey]);
+  useCommands("ide", commands);
+
+  const crumbs = project
+    ? [{ label: tx("projects"), href: "/projects" }, { label: project.name }]
+    : [{ label: t("scratch") }, ...(board ? [{ label: friendlyName(board.name) }] : [])];
 
   return (
+    <div className={styles.frame}>
+    <AppHeader current="editor" projectId={project?.id ?? projectId} crumbs={crumbs} />
     <div
       className={styles.shell}
-      style={{ gridTemplateColumns: `${RAIL}px ${sideW}px 1fr ${propsW}px`, gridTemplateRows: `1fr ${bottomH}px 28px` }}
+      style={{ gridTemplateColumns: `${RAIL}px ${sideW}px 1fr ${propsW}px`, gridTemplateRows: `1fr ${bottomH}px ${STATUS}px` }}
     >
       <nav className={styles.activity} aria-label={t("activity.label")}>
         <button className={styles.activityButton} aria-pressed={rail === "files"} onClick={() => setRail("files")}>
@@ -290,27 +323,27 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
       </nav>
       <Splitter axis="x" value={sideW} min={180} max={520} onChange={setSideW} label={t("splitter.side")} style={{ left: RAIL + sideW - 3 }} />
       <Splitter axis="x" value={propsW} min={200} max={480} invert onChange={setPropsW} label={t("splitter.props")} style={{ right: propsW - 3 }} />
-      <Splitter axis="y" value={bottomH} min={80} max={520} invert onChange={setBottomH} label={t("splitter.bottom")} style={{ bottom: 28 + bottomH - 3, left: RAIL }} />
+      <Splitter axis="y" value={bottomH} min={80} max={520} invert onChange={setBottomH} label={t("splitter.bottom")} style={{ bottom: STATUS + bottomH - 3, left: RAIL }} />
 
       <aside className={styles.side} aria-label={project ? tx("title") : t("side.boards")}>
-        {projectId && (
-          <p style={{ margin: "0 0 8px" }}>
-            <Link href="/projects" className={styles.muted}>
-              ← {tx("projects")}
-            </Link>
-          </p>
-        )}
+        <PanelHeader title={project ? (rail === "devices" ? tx("devices") : tx("title")) : t("side.boards")} />
+        <div className={styles.sideBody}>
         {missing && (
-          <div>
-            <p role="alert">△ {tx("noProject")}</p>
-            <Link href="/projects" className="btn-primary" style={{ display: "inline-block", padding: "6px 12px", borderRadius: 8, textDecoration: "none" }}>
-              ← {tx("projects")}
+          <div className={styles.missing}>
+            <p role="alert">
+              <Icon name="warning" size={16} /> {tx("noProject")}
+            </p>
+            <Link href="/projects" className="btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 6, textDecoration: "none" }}>
+              <Icon name="chevronLeft" size={14} /> {tx("projects")}
             </Link>
           </div>
         )}
         {project && targets && (
           <>
-            <h2 style={{ fontSize: 15, margin: "0 0 8px" }}>{project.name}</h2>
+            <p className={styles.projectName}>
+              <Icon name="files" size={14} />
+              {project.name}
+            </p>
             <Explorer
               show={rail}
               project={project}
@@ -326,14 +359,17 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
           </>
         )}
         {!projectId && (
-          <>        <h2 className={styles.heading}>{t("side.boards")}</h2>
-        <input
-          className={styles.search}
-          placeholder={t("side.search")}
-          aria-label={t("side.search")}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+          <>
+        <span className={styles.searchWrap}>
+          <Icon name="search" size={14} />
+          <input
+            className={styles.search}
+            placeholder={t("side.search")}
+            aria-label={t("side.search")}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </span>
         {!targets && !error && <p className={styles.muted}>{t("loading")}</p>}
         {error && <p role="alert">{t("error", { message: error })}</p>}
         {(["mcu", "fpga"] as const).map((kind) => (
@@ -347,18 +383,23 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
               className={styles.boardItem}
               aria-pressed={b.name === board?.name}
               onClick={() => chooseBoard(b.name)}
+              style={{ ["--kind" as string]: `var(--color-device-${b.kind === "fpga" ? "fpga" : "mcu"})` }}
             >
-              <div>{friendlyName(b.name)}</div>
-              {details && (
-                <>
-                  <div className={styles.muted}>
-                    {b.name} · {t("side.chip")}: {b.chip}
-                  </div>
-                  <span className={level === "cycle" ? styles.badgeCycle : styles.badgeProgram}>
-                    {t(`side.sim.${level}`)}
-                  </span>
-                </>
-              )}
+              <Icon name={b.kind === "fpga" ? "fpga" : "mcu"} size={16} className={styles.boardIcon} />
+              <span className={styles.boardText}>
+                <span>{friendlyName(b.name)}</span>
+                {details && (
+                  <>
+                    <span className={`mono ${styles.muted}`}>
+                      {b.chip}
+                    </span>
+                    <span className={level === "cycle" ? styles.badgeCycle : styles.badgeProgram}>
+                      {t(`side.sim.${level}`)}
+                    </span>
+                  </>
+                )}
+              </span>
+              {b.name === board?.name && <Icon name="check" size={14} className={styles.boardCheck} />}
             </button>
           );
         })}
@@ -366,27 +407,32 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
         ))}
           </>
         )}
+        </div>
       </aside>
 
       <section className={styles.main} aria-label={t("tabs.label")}>
         <div className={styles.tabs} role="tablist">
-          {(["code", "pins", "board3d", "io"] as const)
-            .filter((id) => id === "code" || (id === "io" ? isPlcFile : isMcuFile && !isPlcFile))
-            .map((id) => (
+          {tabs.map((id) => (
             <button key={id} className={styles.tab} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
+              <Icon name={TAB_ICON[id]} size={14} />
               {t(`tabs.${id}`)}
             </button>
           ))}
           <span style={{ flex: 1 }} />
-          {playback ? (
-            <button className={styles.tab} onClick={stop}>
-              ■ {t("run.stop")}
-            </button>
-          ) : (
-            <button className={styles.tab} onClick={() => void run()} disabled={!board}>
-              ▶ {t("run.run")}
-            </button>
-          )}
+          <span className={styles.tabTools}>
+            {board && (
+              <Badge dot={`var(--color-device-${board.kind === "fpga" ? "fpga" : "mcu"})`}>{friendlyName(board.name)}</Badge>
+            )}
+            {playback ? (
+              <Button size="sm" variant="danger" icon="stop" onClick={stop}>
+                {t("run.stop")}
+              </Button>
+            ) : (
+              <Button size="sm" variant="primary" icon="play" onClick={() => void run()} disabled={!board}>
+                {t("run.run")}
+              </Button>
+            )}
+          </span>
         </div>
         <div className={styles.panel} role="tabpanel">
           {isPlcFile && tab === "io" && (
@@ -453,74 +499,90 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
         </div>
       </section>
       <aside className={styles.props} aria-label={t("props.title")}>
-        <h2 className={styles.heading}>{t("props.title")}</h2>
+        <PanelHeader title={t("props.title")} />
+        <div className={styles.propsBody}>
         {selectedPin && (
-          <>
+          <section className={styles.propGroup}>
             <h3 className={styles.heading}>{t("props.pin")}</h3>
-            <p>
-              <strong>{selectedPin.label}</strong>
-              {details && ` · ${selectedPin.chipPin}`}
-            </p>
-            <p>
+            <dl className={styles.propGrid}>
+              <dt>{t("pins.label")}</dt>
+              <dd>
+                <strong>{selectedPin.label}</strong>
+              </dd>
+              {details && (
+                <>
+                  <dt>{t("pins.chipPin")}</dt>
+                  <dd className="mono">{selectedPin.chipPin}</dd>
+                </>
+              )}
+            </dl>
+            <p className={styles.fnList}>
               {[...new Set(selectedPin.functions.map((f) => (details ? f : t(`pins.fn.${functionKey(f)}`))))].map((f) => (
                 <span key={f} className={styles.fn}>
                   {f}
                 </span>
               ))}
             </p>
-          </>
+          </section>
         )}
         {board && chip ? (
-          <>
+          <section className={styles.propGroup}>
             <h3 className={styles.heading}>{t("props.board")}</h3>
-            <p style={{ margin: "0 0 6px" }}>
+            <p className={styles.propTitle}>
+              <Icon name={board.kind === "fpga" ? "fpga" : "mcu"} size={16} />
               <strong>{friendlyName(board.name)}</strong>
             </p>
-            <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 8px", margin: 0 }}>
+            <dl className={styles.propGrid}>
               <dt>{t("props.voltage")}</dt>
-              <dd style={{ margin: 0 }}>{board.voltageMv ? `${board.voltageMv / 1000} V` : "—"}</dd>
+              <dd>{board.voltageMv ? `${board.voltageMv / 1000} V` : "—"}</dd>
+              {details && (
+                <>
+                  <dt>{t("side.chip")}</dt>
+                  <dd className="mono">
+                    {chip.name} ({chip.arch})
+                  </dd>
+                  <dt>{t("props.clock")}</dt>
+                  <dd className="mono">{fmtHz(board.sysclkHz ?? board.crystalHz)}</dd>
+                  <dt>{t("props.flash")}</dt>
+                  <dd className="mono">{fmtBytes(chip.flashBytes)}</dd>
+                  <dt>{t("props.ram")}</dt>
+                  <dd className="mono">{fmtBytes(chip.ramBytes)}</dd>
+                  <dt>{t("props.runtime")}</dt>
+                  <dd className="mono">{board.runtime ?? "—"}</dd>
+                  <dt>{t("props.programmer")}</dt>
+                  <dd className="mono">{board.programmer ?? "—"}</dd>
+                  <dt>{t("props.trust")}</dt>
+                  <dd>{board.trust ?? "—"}</dd>
+                </>
+              )}
             </dl>
             {details && (
               <>
-            <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 8px", margin: "4px 0 0" }}>
-              <dt>{t("side.chip")}</dt>
-              <dd style={{ margin: 0 }}>{chip.name} ({chip.arch})</dd>
-              <dt>{t("props.clock")}</dt>
-              <dd style={{ margin: 0 }}>{fmtHz(board.sysclkHz ?? board.crystalHz)}</dd>
-              <dt>{t("props.flash")}</dt>
-              <dd style={{ margin: 0 }}>{fmtBytes(chip.flashBytes)}</dd>
-              <dt>{t("props.ram")}</dt>
-              <dd style={{ margin: 0 }}>{fmtBytes(chip.ramBytes)}</dd>
-              <dt>{t("props.runtime")}</dt>
-              <dd style={{ margin: 0 }}>{board.runtime ?? "—"}</dd>
-              <dt>{t("props.programmer")}</dt>
-              <dd style={{ margin: 0 }}>{board.programmer ?? "—"}</dd>
-              <dt>{t("props.trust")}</dt>
-              <dd style={{ margin: 0 }}>{board.trust ?? "—"}</dd>
-            </dl>
-            <h3 className={styles.heading}>{t("props.peripherals")}</h3>
-            <p>
-              {chip.peripherals.map((p) => (
-                <span key={p.name} className={styles.fn}>
-                  {p.name}
-                </span>
-              ))}
-            </p>
-            {board.note && <p className={styles.muted}>{board.note}</p>}
+                <h3 className={styles.heading}>{t("props.peripherals")}</h3>
+                <p className={styles.fnList}>
+                  {chip.peripherals.map((p) => (
+                    <span key={p.name} className={styles.fn}>
+                      {p.name}
+                    </span>
+                  ))}
+                </p>
+                {board.note && <p className={styles.muted}>{board.note}</p>}
               </>
             )}
-          </>
+          </section>
         ) : (
           <p className={styles.muted}>{t("props.none")}</p>
         )}
+        </div>
       </aside>
 
       <section className={styles.bottom} aria-label={t("bottom.label")}>
         <div className={styles.tabs} role="tablist">
           {(["output", "problems", "serial"] as const).map((b) => (
             <button key={b} className={styles.tab} role="tab" aria-selected={bottom === b} onClick={() => setBottom(b)}>
+              <Icon name={b === "output" ? "terminal" : b === "problems" ? "warning" : "signal"} size={14} />
               {t(`bottom.${b}`)}
-              {b === "problems" && problems.length > 0 ? ` (${problems.length})` : ""}
+              {b === "problems" && problems.length > 0 && <span className={styles.tabCount} data-error={errorCount > 0}>{problems.length}</span>}
             </button>
           ))}
         </div>
@@ -602,20 +664,38 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
       </section>
 
       <footer className={styles.status}>
-        <span>
-          {t("status.board")}: {board ? friendlyName(board.name) : "—"}
+        <button type="button" className={styles.statusItem} onClick={() => setBottom("problems")} aria-label={t("status.problems", { errors: errorCount, warnings: warningCount })}>
+          <span data-severity={errorCount > 0 ? "error" : undefined}>
+            <Icon name="error" size={13} />
+            {errorCount}
+          </span>
+          <span data-severity={warningCount > 0 ? "warning" : undefined}>
+            <Icon name="warning" size={13} />
+            {warningCount}
+          </span>
+        </button>
+        <span className={styles.statusItem}>
+          <Icon name={board?.kind === "fpga" ? "fpga" : "mcu"} size={13} />
+          {board ? friendlyName(board.name) : "—"}
         </span>
-        <span>{t("status.simulated")}</span>
+        <span className={styles.statusItem} data-live={!!playback}>
+          <span className={styles.statusDot} />
+          {playback ? t("run.running") : t("status.simulated")}
+        </span>
         <span style={{ flex: 1 }} />
-        <AccountMenu />
-        <ThemeToggle />
-        <DetailsToggle />
-        {project && <span>{saving ? tx("saving") : tx("saved")}</span>}
-        {project && activeFile && <span>{activeFile}</span>}
-        <span>
-          {t("status.time")}: {(simNs / 1e9).toFixed(2)} s
+        {project && (
+          <span className={styles.statusItem}>
+            <Icon name={saving ? "clock" : "check"} size={13} />
+            {saving ? tx("saving") : tx("saved")}
+          </span>
+        )}
+        {project && activeFile && <span className={`mono ${styles.statusItem}`}>{activeFile}</span>}
+        <span className={`mono num ${styles.statusItem}`}>
+          <Icon name="clock" size={13} />
+          {(simNs / 1e9).toFixed(2)} s
         </span>
       </footer>
+    </div>
     </div>
   );
 }

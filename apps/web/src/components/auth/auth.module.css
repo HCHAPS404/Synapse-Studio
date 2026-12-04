@@ -1,40 +1,201 @@
+/* /login and /register (DS-R7). */
 .page {
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: var(--space-24);
+  grid-template-columns: minmax(360px, 0.9fr) minmax(0, 1.1fr);
+  background: var(--color-bg-app);
 }
-.card {
-  width: min(420px, 100%);
+
+/* ---------- Brand panel ---------- */
+.brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-32);
+  padding: var(--space-32) var(--space-40);
   background: var(--color-bg-panel);
-  border: var(--border-width) solid var(--color-border-default);
-  border-radius: var(--radius-large);
-  box-shadow: var(--shadow-raised);
+  border-right: var(--border-width) solid var(--color-border-subtle);
+  overflow: hidden;
+}
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-border-subtle) 90%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-border-subtle) 90%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(160deg, black 10%, transparent 70%);
+  pointer-events: none;
+}
+.brand > * {
+  position: relative;
+}
+.brandBody h2 {
+  margin: 0 0 var(--space-24);
+  max-width: 16em;
+  font-size: 30px;
+  line-height: 38px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.brandBody ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 28em;
+}
+.brandBody li {
+  display: flex;
+  gap: var(--space-12);
+  align-items: flex-start;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+.pointIcon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-medium);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-default);
+}
+.brandNote {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+/* ---------- Form side ---------- */
+.formSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: var(--space-24);
 }
-.head {
+.formTop {
+  align-self: stretch;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.field {
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 4px;
+  border-radius: var(--radius-medium);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+}
+.back:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+.card {
+  width: min(400px, 100%);
+  margin: auto 0;
+  padding: var(--space-32) 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  margin: var(--space-12) 0;
+  gap: var(--space-16);
 }
-.check {
-  display: flex;
-  gap: var(--space-8);
-  align-items: center;
+.card h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 32px;
 }
-.actions {
-  display: flex;
-  gap: var(--space-8);
-  margin-top: var(--space-16);
-  flex-wrap: wrap;
-}
-.muted {
+.subtitle {
+  margin: -8px 0 var(--space-8);
   color: var(--color-text-secondary);
+}
+.mobileLogo {
+  display: none;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-text-tertiary);
   font-size: 12px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-subtle);
+}
+.hint {
+  margin: -6px 0 0;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+.formFoot {
+  padding: var(--space-12) 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.formFoot a {
+  font-weight: 600;
+}
+.checking {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.rules span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.rules span[data-ok="true"] {
+  color: var(--color-status-success);
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    display: none;
+  }
+  .mobileLogo {
+    display: block;
+    margin-bottom: var(--space-8);
+  }
 }

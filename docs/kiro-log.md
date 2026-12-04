@@ -1097,7 +1097,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Results:** 13 tests pass; ruff check and format clean. No new error code (already documented).
 - **Lessons:** injecting the WebSocket transport behind a `Connection` protocol lets every relay
   test drive an in-memory fake, so reconnect and ping/pong are covered with no server and no network.
-## 2026-11-23 · Task E5.2 (Signed deployment packages: Ed25519 sign on the API, verify + quarantine on the daemon)
+## 2026-11-23 ï¿½ Task E5.2 (Signed deployment packages: Ed25519 sign on the API, verify + quarantine on the daemon)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design "Signed packages"),
   requirement E-R13, and the shared `NE1108` entry in `docs/errors/services.md`.
 - **Produced:** `synapse_core.packages` (manifest models, canonical bytes, `load_signing_key`,
@@ -1111,7 +1111,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   carry a human-readable pretty manifest while keeping one byte string under the signature; a fixed
   canonical vector asserted on both sides guarantees cross-package compatibility without importing one
   package into the other's test.
-## 2026-11-23 · Task E5.3 (Daemon command allowlist with per-command Pydantic args, NE1109/NE1111)
+## 2026-11-23 ï¿½ Task E5.3 (Daemon command allowlist with per-command Pydantic args, NE1109/NE1111)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design "Command allowlist"),
   requirement E-R13, the shared `NE1109`/`NE1111` catalogue entries.
 - **Produced:** `synapse_daemon.commands` -- `ALLOWED_COMMANDS` (five names -> Pydantic models),
@@ -1121,7 +1121,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** keeping the allowlist a name->model map makes "only these commands, only these args"
   one place to read and test; routing writes through the driver's own writability check means the
   command layer cannot be the hole that lets a non-writable tag be written.
-## 2026-11-23 · Task E5.4 (Deployment state machine in the API and the daemon, NE1110, property test)
+## 2026-11-23 ï¿½ Task E5.4 (Deployment state machine in the API and the daemon, NE1110, property test)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design "Deployment state
   machine"), requirement E-R14 and its "deployment gate" correctness criterion, shared `NE1110`.
 - **Produced:** `synapse_core.deploy` and `synapse_daemon.deploy` -- identical pure transition
@@ -1132,7 +1132,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** making the machine a pure function (no DB, no I/O) lets one Hypothesis property prove
   "no shortcut to applied" directly, and a shared fixed transition vector keeps the API and daemon
   tables from drifting apart without importing one package into the other.
-## 2026-11-23 · Task E5.5 (Serial driver over loop:// and the Flasher with fake avrdude/UF2)
+## 2026-11-23 ï¿½ Task E5.5 (Serial driver over loop:// and the Flasher with fake avrdude/UF2)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design "E5 Edge Daemon"
   driver table and "Flashing"), requirement E-R12; the core runner's fake-tool test pattern reused.
 - **Produced:** `synapse_daemon.drivers.serial.SerialDriver` (framed-ASCII over `pyserial`
@@ -1142,7 +1142,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** making the avrdude invocation a command list (not a bare path) lets the test inject a
   fake tool through `sys.executable` on every OS; keeping a confirmed-write cache for `loop://`
   reads gives a real round trip through the serial port object without a device answering the probe.
-## 2026-11-23 · Task E5.6 (Modbus TCP and RTU drivers against a pymodbus server and a pty loopback)
+## 2026-11-23 ï¿½ Task E5.6 (Modbus TCP and RTU drivers against a pymodbus server and a pty loopback)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design driver table),
   requirement E-R12.
 - **Produced:** `synapse_daemon.drivers.modbus` -- `_ModbusDriver` shared logic + `ModbusTcpDriver`
@@ -1153,7 +1153,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   at address 1 while the client reads 0-based; sharing one read/write path between the TCP and RTU
   subclasses means the TCP server test also exercises the RTU driver's logic, and the pty pair proves
   the serial transport where the OS allows it.
-## 2026-11-23 · Task E5.7 (S7 driver against a python-snap7 server or a mock)
+## 2026-11-23 ï¿½ Task E5.7 (S7 driver against a python-snap7 server or a mock)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design driver table,
   "or a mock when the library is not available"), requirement E-R12.
 - **Produced:** `synapse_daemon.drivers.s7.S7Driver` -- typed DB int/real/bool reads and writes,
@@ -1163,7 +1163,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** an injectable client factory lets the same driver run against the real native server
   when the wheel's library loads and against a dict-backed mock otherwise, so the suite is green on
   any machine without pretending the native path was exercised when it was not.
-## 2026-11-23 · Task E5.8 (TCP socket driver and MQTT driver)
+## 2026-11-23 ï¿½ Task E5.8 (TCP socket driver and MQTT driver)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design driver table),
   requirement E-R12.
 - **Produced:** `synapse_daemon.drivers.socket_tcp.TcpSocketDriver` (newline-framed ASCII over
@@ -1174,7 +1174,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   keeps a per-topic cache filled by a reader task and a read returns the latest value or `bad` -- it
   never blocks waiting or invents a value; a shared mock broker that fans a publish to subscribers lets
   two mock clients model a real pub/sub exchange with no broker process.
-## 2026-11-23 · Task E5.9 (CAN driver on the python-can virtual bus)
+## 2026-11-23 ï¿½ Task E5.9 (CAN driver on the python-can virtual bus)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design driver table),
   requirement E-R12.
 - **Produced:** `synapse_daemon.drivers.can.CanDriver` -- byte-slice tag mapping, a reader task that
@@ -1183,7 +1183,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** the virtual bus does not loop a sender's own frames back, so the driver updates its
   per-id cache on write; running the blocking `recv` in a worker thread keeps the async read path
   from stalling the event loop while still returning `bad` promptly when no frame has arrived.
-## 2026-11-23 · Task E5.10 (Heartbeat, read-only E-STOP input, estop_state, advisory handling, safe state)
+## 2026-11-23 ï¿½ Task E5.10 (Heartbeat, read-only E-STOP input, estop_state, advisory handling, safe state)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design "Heartbeat and
   E-STOP"), requirements E-R15/E-R20 and the relay.md safety rule.
 - **Produced:** `synapse_daemon.estop` -- `EstopState`/`EstopInput`/`SimulatedEstopInput`,
@@ -1193,7 +1193,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** making the advisory handler reply with `read_state()` and never a synthesised value
   keeps the contract's "report only what the daemon reads" structural; driving every safe output past a
   failing one means a single dead driver cannot stop the rest of the cell reaching its safe state.
-## 2026-11-23 · Task E5.11 (Serve the PWA on the LAN, offline operation, docs/daemon.md)
+## 2026-11-23 ï¿½ Task E5.11 (Serve the PWA on the LAN, offline operation, docs/daemon.md)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design "local mode serves
   the PWA"), requirements E-R12/E-R20 and the relay.md safety rule.
 - **Produced:** `synapse_daemon.lan.LanServer` (asyncio static server + `/health`, traversal-safe,
@@ -1204,7 +1204,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   `/../../x` to `/x` and would silently allow traversal; a tiny stdlib asyncio server is enough to
   serve the PWA offline without pulling a web framework into the daemon.
 
-## 2026-11-23 · Task E6.1 (Black box: ring buffer, fault window, local SQLite store, record schema)
+## 2026-11-23 ï¿½ Task E6.1 (Black box: ring buffer, fault window, local SQLite store, record schema)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E6 Black box and
   calibration`), requirement E-R16.
 - **Produced:** `synapse_daemon.blackbox` (Pydantic models `BlackBoxSample`/`BlackBoxEvent`/
@@ -1217,7 +1217,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** keeping an uploaded record in the store instead of deleting it lets a restart re-read
   the unuploaded rows and retry, which is exactly what E6.2 needs; generating the schema from the
   Pydantic model with a drift test keeps the committed JSON Schema from going stale.
-## 2026-11-23 · Task E6.2 (Black box upload route and table, retry on restart, replay conversion)
+## 2026-11-23 ï¿½ Task E6.2 (Black box upload route and table, retry on restart, replay conversion)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E6 Black box and
   calibration`), requirement E-R16.
 - **Produced:** Core API migration `0010_blackbox`, model `BlackBoxRecord`, `schemas/blackbox.py`,
@@ -1229,7 +1229,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** keying idempotency on the fault identity `(cell, device, at_ns)` lets a restarted
   daemon retry without tracking server ids; storing the record JSON verbatim means the twin replay
   (F9) needs no lossy server-side mapping, only the pure `blackbox_to_replay` conversion.
-## 2026-11-23 · Task E6.3 (Calibration pipeline, profile TOML, `neuron cell check --profile`, NE1112)
+## 2026-11-23 ï¿½ Task E6.3 (Calibration pipeline, profile TOML, `neuron cell check --profile`, NE1112)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E6 Black box and
   calibration`), requirement E-R17; the Rust diagnostics catalogue (chapter 10 + `docs/errors`).
 - **Produced:** `crates/neuron-cell/src/profile.rs` (`TimingProfile`, `TimingOverlay`, `NE1112`),
@@ -1238,12 +1238,12 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   and the `docs/cells.md`/`docs/daemon.md` sections.
 - **Results:** 9 cell + 3 CLI + 7 daemon tests; a synthetic profile flips an `NE0701` result both
   ways. `cargo fmt`/`clippy -D warnings` clean on neuron-cell and neuron-cli; both suites green;
-  daemon 113 pass / 1 skip; ruff clean. E6 software row (E6.1–E6.3) complete.
+  daemon 113 pass / 1 skip; ruff clean. E6 software row (E6.1ï¿½E6.3) complete.
 - **Lessons:** applying the profile as an overlay keyed on `(device, medium)` and falling back to
   the manifest keeps the no-profile path byte-identical (a test asserts it), so the feature adds no
   risk to existing budgets; a profile only measures the device's timing, so the link's overall
-  trust honestly stays `generic` until the medium is measured too — not forced to `measured`.
-## 2026-11-23 · Task E7.1 (Alembic on deploy, migration round-trip CI job, secrets list)
+  trust honestly stays `generic` until the medium is measured too ï¿½ not forced to `measured`.
+## 2026-11-23 ï¿½ Task E7.1 (Alembic on deploy, migration round-trip CI job, secrets list)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E7 Deployment`),
   requirement E-R18.
 - **Produced:** `render.yaml` `preDeployCommand: uv run --no-dev alembic upgrade head` and the
@@ -1256,7 +1256,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** Render's `preDeployCommand` runs after the build with the service env vars and
   blocks the deploy on failure, so a schema migration lands before the new code starts; proving the
   downgrade path in CI keeps a Render rollback safe (an old image can downgrade to its schema).
-## 2026-11-23 · Task E7.2 (Neon dev branch, per-environment settings, docs/deploy.md)
+## 2026-11-23 ï¿½ Task E7.2 (Neon dev branch, per-environment settings, docs/deploy.md)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E7 Deployment`),
   requirement E-R18.
 - **Produced:** `docs/deploy.md` (environments table, secrets list, migrations on deploy, pooled
@@ -1270,7 +1270,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** centralising "is this deployed" in `is_deployed` keeps the secret requirement in one
   place, so a `judging` deployment inherits it without a second environment-name check; the Neon
   branch itself is a human/CLI step because the MCP key may be revoked after setup.
-## 2026-11-23 · Task E7.3 (live smoke tool and scheduled GitHub Action)
+## 2026-11-23 ï¿½ Task E7.3 (live smoke tool and scheduled GitHub Action)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E7 Deployment`),
   requirements E-R18, E-R3.
 - **Produced:** `tools/live-smoke.py` (stdlib only: urllib for HTTP, a hand-written RFC 6455 WS
@@ -1284,7 +1284,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   with no board/toolchain; separating a transient connect failure (exit 2) from a service-answered
   check failure (exit 1) keeps the scheduled monitor from crying wolf when Render or the network
   hiccups.
-## 2026-11-23 · Task E7.4 (judge path: web public URL, CORS, guest flow)
+## 2026-11-23 ï¿½ Task E7.4 (judge path: web public URL, CORS, guest flow)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E7 Deployment`),
   requirements E-R3, E-R18.
 - **Produced:** `apps/web/src/lib/guest.ts` (`startGuestSession`, calls `POST /v1/guest`, shape-
@@ -1292,11 +1292,11 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   path; `apps/web/README.md` expanded with the public-URL config, the CORS requirement and the
   end-to-end guest flow (token ? project ? version ? build `check` ? poll ? relay).
 - **Results:** `pnpm install`/`lint`/`typecheck`/`build` all green; route `/` stays dynamic. No
-  API change — CORS is already applied from `SYNAPSE_CORS_ORIGINS`; the full guest UI is G6.
+  API change ï¿½ CORS is already applied from `SYNAPSE_CORS_ORIGINS`; the full guest UI is G6.
 - **Lessons:** following the local `health.ts` temporary-type pattern for `guest.ts` keeps the
   self-contained `apps/web` build untouched (no workspace dependency on `packages/sdk-ts`), while a
   comment marks the generated `GuestSessionOut` as the eventual source of truth.
-## 2026-11-23 · Task E7.5 (monitoring and runbook until 2027-01-29)
+## 2026-11-23 ï¿½ Task E7.5 (monitoring and runbook until 2027-01-29)
 - **Kiro features:** spec-driven task from `.kiro/specs/core-services/` (design `E7 Deployment`),
   requirement E-R18.
 - **Produced:** `docs/runbook.md` (what to watch, logs, Render deploy rollback with the Alembic
@@ -1305,13 +1305,13 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   a `/health` monitor) and `infra/monitoring/README.md`.
 - **Results:** the uptime check treats `degraded` as a failure so a DB outage alerts; creating the
   external account + alert channels + spending caps is E7-H (human). JSON stub parses; no code
-  change. Completes the E7 software/docs scope (E7.1–E7.5).
-- **Lessons:** two layers — a shallow external `/health` probe for paging and the deeper in-repo
-  functional smoke (E7.3) — keep alerting honest without an external account for the functional
+  change. Completes the E7 software/docs scope (E7.1ï¿½E7.5).
+- **Lessons:** two layers ï¿½ a shallow external `/health` probe for paging and the deeper in-repo
+  functional smoke (E7.3) ï¿½ keep alerting honest without an external account for the functional
   part; documenting the rollback's downgrade step is only safe because E7.1 proves migrations
   reversible in CI.
 
-## 2026-11-23 · Task E2.10 (Docker image and render.yaml) — Phase E E2 complete
+## 2026-11-23 ï¿½ Task E2.10 (Docker image and render.yaml) ï¿½ Phase E E2 complete
 - **Kiro features:** spec-driven development (E-R2, E-R18, design decision 1 and the
   deployment section), steering (secrets only from the environment, never in the image).
 - **Produced:** `services/core/Dockerfile` (Rust stage builds `neuron-cli`, Python stage
@@ -1322,7 +1322,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** Docker is not installed here, so the image first builds on Render. The
   change is reversible to the previous `runtime: python` if the Rust build times out; the
   compile runner already works without the binary, so a fallback image is safe.
-## 2026-11-23 · New boards: Nano 33 BLE Sense, Nano 33 IoT, UNO Q (chips, runtime ports, flashing)
+## 2026-11-23 ï¿½ New boards: Nano 33 BLE Sense, Nano 33 IoT, UNO Q (chips, runtime ports, flashing)
 - **Kiro features:** agentic session following a prepared spec (`out/new-boards-spec.md`,
   public register/memory data only), the STM32F4 port read as the template, steering
   (`tech`, `structure`, `rust-style`, `conventions`) enforcing English, `thiserror`, no
@@ -1349,12 +1349,12 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   left out. The C ports were **not compiled** (this machine has no `arm-none-eabi-gcc`); they
   were made compile-clean by inspection against `nrt.h`, matching the F4 port's HAL signatures.
 - **Lessons:** the registry embeds targets with an explicit `include_str!` `BUILTIN` list, so
-  adding a TOML file is not enough — each must be added there (and the tier test lists every
+  adding a TOML file is not enough ï¿½ each must be added there (and the tier test lists every
   runtime board). Placeholders are in each board `note`: the `uno_q` user LED pin (PA5), and
   the Serial/UART pins of all three are "to confirm on the board". Still needs the physical
   boards (session I2): flashing, LED/UART pin confirmation, and SAMD21 UART/EIC.
 
-## 2026-11-23 · Lab session: UNO Q firmware built, Nexys A7-100T added
+## 2026-11-23 ï¿½ Lab session: UNO Q firmware built, Nexys A7-100T added
 - **Kiro features:** steering (`docs/lab/`), the target model and HDL board registry.
 - **Produced:** `docs/lab/inventory.md` and the UNO Q row (detected COM6, firmware built
   with arm-none-eabi-gcc 15.2.1: `app.bin` 2412 B, valid reset vector 0x08000641 and stack
@@ -1364,11 +1364,11 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Results:** the STM32U5 and Nexys paths both produce correct artifacts; HDL, syntax,
   NIR and sema tests pass; goldens refreshed for the new example.
 - **Lessons:** the existing `artix7_35t_board` (35T/CPG236) does not fit a 100T/CSG324
-  board — different pinout — so a new board file was needed; FPGA boards are embedded in
+  board ï¿½ different pinout ï¿½ so a new board file was needed; FPGA boards are embedded in
   the binary, so a `.fpga.toml` must also be registered in `board.rs`. Flashing both the
   UNO Q (SWD via the Linux side) and the Nexys (bitstream) waits for the tool install.
 
-## 2026-11-23 · New board: EK-TM4C123GXL (Tiva C, TM4C123GH6PM runtime port)
+## 2026-11-23 ï¿½ New board: EK-TM4C123GXL (Tiva C, TM4C123GH6PM runtime port)
 - **Kiro features:** the target model (`neuron-target`) and the C backend/runtime
   (`neuron-codegen-c`, `neuron-rt`); a verified public register sheet (`out/tm4c-spec.md`,
   TM4C123GH6PM datasheet SPMS376) was used as the single source of addresses, with a strict
@@ -1382,16 +1382,16 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Results:** `cargo test -p neuron-target -p neuron-codegen-c` green (b1_targets 16,
   b2_codegen 15, b5_ports 8, plus doc-tests); the board list test updated to 9 runtime boards.
   `neuron targets ek_tm4c123gxl` shows it; `emit-c` writes the tm4c port; `neuron build` with
-  arm-none-eabi-gcc compiles clean — `app.bin` 2168 B, stack top 0x20008000, reset vector
+  arm-none-eabi-gcc compiles clean ï¿½ `app.bin` 2168 B, stack top 0x20008000, reset vector
   0x0000061d (flash at 0x00000000 with the Thumb bit). `cargo clippy ... -D warnings` clean.
-- **Lessons:** TM4C GPIO is not the STM32 layout — each port's clock must be enabled through
+- **Lessons:** TM4C GPIO is not the STM32 layout ï¿½ each port's clock must be enabled through
   SYSCTL RCGCGPIO and awaited on PRGPIO, the per-port bases are not a linear stride (a static
   base table, E/F at 0x40024000/0x40025000), and the data register is written address-masked.
   UART0 TX and the per-port edge interrupts were left out on purpose (the GPIO interrupt is
   per-port, not per-line like STM32 EXTI, risky to wire without the board), the same honesty
   rule the other ports apply to ADC/PWM. Not run on hardware yet; lm4flash not installed.
 
-## 2026-11-23 · VGA 640x480 colour bars for the Nexys A7-100T
+## 2026-11-23 ï¿½ VGA 640x480 colour bars for the Nexys A7-100T
 - **Kiro features:** the `hdl` dialect and the FPGA board model; honest diagnostics
   (`NE0003`, `NE0208`, `NE0610`) caught every mistake before any hardware.
 - **Produced:** `examples/nexys_a7_vga.neuron` (a 25 MHz pixel enable from the 100 MHz
@@ -1400,12 +1400,12 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   `top.v` and a complete `top.xdc` (clock E3, HSYNC B11, VSYNC B12, 4 bits each of R/G/B).
 - **Results:** check and emit pass; the XDC constrains all 15 signals; a self-contained
   Vivado/open-toolchain package, no third-party code to write.
-- **Lessons:** Neuron has no C ternary (`? :`) — use `if/then/else`; `~` is for bit vectors
+- **Lessons:** Neuron has no C ternary (`? :`) ï¿½ use `if/then/else`; `~` is for bit vectors
   and `not` for bool; the Verilog backend takes `wire` in a `comb:` block but not a local
   `var`, so the colour logic uses wires. A multi-bit port needs one pin per bit in
   `@ pin(...)`. Synthesis and the bitstream still need an FPGA toolchain (lab batch).
 
-## 2026-11-23 · New board: classic Arduino Nano (ATmega328P)
+## 2026-11-23 ï¿½ New board: classic Arduino Nano (ATmega328P)
 - **Kiro features:** the target model (a board reusing an existing chip), steering
   (honest notes: the CH340 driver and the 57600-baud old bootloader).
 - **Produced:** `targets/boards/arduino_nano.board.toml` (ATmega328P, 16 MHz, avrdude at
@@ -1414,13 +1414,13 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Results:** `neuron targets` lists it; C backend builds `app.hex` (2952 B) with
   avr-gcc, native backend builds 642 B; target and native tests pass; fmt and clippy clean.
 - **Lessons:** the connected clone uses a CH340 (VID 1A86 / PID 7523) and showed no COM
-  port until its driver is installed — a hardware prerequisite, not a tool gap. The
+  port until its driver is installed ï¿½ a hardware prerequisite, not a tool gap. The
   native backend gated on the board name, not the chip; fixed to gate on the chip.
 
-## 2026-11-23 · New board: FRDM-KL43Z (Kinetis KL43, Cortex-M0+ runtime port)
+## 2026-11-23 ï¿½ New board: FRDM-KL43Z (Kinetis KL43, Cortex-M0+ runtime port)
 - **Kiro features:** the target model (new chip + runtime + board TOMLs), a bare-metal
   runtime port copied from the SAMD21/STM32U5 Cortex-M0+ templates, steering (honest
-  subset notes, no invented registers — only the public KL43 reference manual data from
+  subset notes, no invented registers ï¿½ only the public KL43 reference manual data from
   the spec file), the C code generator and the arm-none-eabi-gcc toolchain driver.
 - **Produced:** `targets/chips/mkl43z256.chip.toml`, `targets/runtimes/baremetal-kl43.runtime.toml`,
   `targets/boards/frdm_kl43z.board.toml`; the port `runtime/neuron-rt/port/kl43/`
@@ -1438,20 +1438,20 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   (0x40E=0xFF FOPT, 0x40F=0xFE FSEC) so the part cannot lock. RAM straddles 0x20000000:
   linker RAM ORIGIN 0x1FFFE000 LENGTH 0x8000, stack top 0x20006000. Runs at 4 MHz FIRC.
 - **Results:** `neuron targets frdm_kl43z` lists it; `emit-c --board frdm_kl43z` writes the
-  kl43 port; a real build with arm-none-eabi-gcc compiles clean — `app.bin` 2536 B, first
+  kl43 port; a real build with arm-none-eabi-gcc compiles clean ï¿½ `app.bin` 2536 B, first
   8 bytes = stack top 0x20006000 and reset vector 0x00000789 (flash, Thumb bit set), and
   the flash-config field lands at 0x400 (0x40E=0xFF, 0x40F=0xFE, rest 0xFF). `neuron-target`
-  and `neuron-codegen-c` tests pass (16 + 15/8/… green); fmt and clippy (`-D warnings`) clean.
+  and `neuron-codegen-c` tests pass (16 + 15/8/ï¿½ green); fmt and clippy (`-D warnings`) clean.
 - **Honest subset:** GPIO in/out + input pull-up + 1 ms SysTick tick work. LPUART0 TX and
   PORT edge interrupts are left out (the LPUART clock-source select and the per-port NVIC
-  wiring — PORTB/PORTE lack a dedicated vector on some KL parts — are risky without the
+  wiring ï¿½ PORTB/PORTE lack a dedicated vector on some KL parts ï¿½ are risky without the
   board), so the build refuses `on interrupt`; ADC/PWM left out. LED = PTE31. Not run on
   hardware yet; flashing (copy app.bin to the OpenSDA drive) is a lab-session step.
 
-## 2026-11-23 · Lab session summary and promotion to main
+## 2026-11-23 ï¿½ Lab session summary and promotion to main
 - **Kiro features:** the target model and HDL/FPGA board registry, steering (`docs/lab/`),
   honest diagnostics catching mistakes before any hardware.
-- **Produced:** seven devices verified in software in one session — Arduino UNO Q
+- **Produced:** seven devices verified in software in one session ï¿½ Arduino UNO Q
   (STM32U585), Nexys A7-100T (Artix-7, blink + VGA), Nano 33 IoT (SAMD21), Nano 33 BLE
   Sense (nRF52840), EK-TM4C123GXL (Tiva C), classic Arduino Nano (ATmega328P) and
   FRDM-KL43Z (Kinetis KL43). Four new runtime ports (STM32U5, SAMD21, nRF52, TM4C, KL43),
@@ -1462,91 +1462,91 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   partition test (it assumed pwm8 was the only hdl module); made the assertion robust.
   Hardware flashing (drivers, bossac, lm4flash, FPGA toolchain) is the next batch.
 - **Pending hardware (future sessions):** Festo PLCs (I5), the Epson arm (I6), and a
-  Pixhawk-4 hexacopter (I9, not yet acquired, needs its own spec) — recorded in
+  Pixhawk-4 hexacopter (I9, not yet acquired, needs its own spec) ï¿½ recorded in
   `docs/lab/inventory.md` and the Phase I roadmap.
 
-## 2026-11-27 · F1 engine kernel (Martin, local)
+## 2026-11-27 ï¿½ F1 engine kernel (Martin, local)
 - **Kiro features:** spec-first (`.kiro/specs/synapse-engine/` requirements, design, tasks), steering (`docs/martin.md` contracts), property-based tests.
 - **Produced:** crate `crates/synapse-engine-core`: fixed-step clock in integer ns, ECS with ordered stores, staged signal bus with change trace, input journal, `VirtualDevice` trait for the F7 simulators, snapshot ring and `rewind_to`, FNV-1a state hash, SplitMix64 RNG. New error range `NE12xx` (`NE1201`-`NE1204`) in the catalogue, `docs/errors/engine.md` and `neuron explain`.
 - **Results:** 32 tests green (19 integration incl. 7 proptests for ENG-1 determinism, ENG-2 rewind, ENG-3 order independence; 4 unit; 9 doctests); clippy `-D warnings` clean; builds for `wasm32-unknown-unknown`; catalogue and explain tests green.
 - **Pending:** review by Hell.
 
-## 2026-11-27 · F2, F4, F5 (subset), F6 and F3 first slice (Martin, local)
+## 2026-11-27 ï¿½ F2, F4, F5 (subset), F6 and F3 first slice (Martin, local)
 - **Kiro features:** spec-first (`f2-scene-api.md`, `f4-kinematics.md`, `f5-f6-models.md` in `.kiro/specs/synapse-engine/`), steering rules (Rust and web style), property-based tests, hand-computed acceptance values.
 - **Produced:** `crates/synapse-engine` (`.scene.json` v1 + JSON Schema, device registry, JSON/WASM API, `NE1205`, contract `spec/engine/api.md`, `scenes/blink.scene.json`); `crates/synapse-engine-kinematics` (DH arms, LM IK, analytic SCARA, trapezoid, PTP, linear); `crates/synapse-engine-models` (cylinder + valves + reeds, DC motor, stepper, servo, ADC, conveyor with optical/inductive sensors, gripper); `apps/web` `/lab` page rendering the scene with Three.js from the WASM engine.
-- **Results:** F2 11 tests + Node smoke test on the wasm-pack build; F4 13 tests (FK(IK(p)) within 1e-6 on a 6-axis arm); F5/F6 13 tests (bottle stops at 270 250 µm in the same step every run); web typecheck, lint and build green, page and `.wasm` served. Two bugs found by the tests and fixed: PTP end value off by rounding, linear motion through unreachable poses.
+- **Results:** F2 11 tests + Node smoke test on the wasm-pack build; F4 13 tests (FK(IK(p)) within 1e-6 on a 6-axis arm); F5/F6 13 tests (bottle stops at 270 250 ï¿½m in the same step every run); web typecheck, lint and build green, page and `.wasm` served. Two bugs found by the tests and fixed: PTP end value off by rounding, linear motion through unreachable poses.
 - **Pending:** see `docs/martin-status.md` (overlays, worker, PWA, next-intl, rigid bodies, S-curve/arc, Vercel build of the engine).
 
-## 2026-11-28 · F8 route A bottling cell (Martin, local)
+## 2026-11-28 ï¿½ F8 route A bottling cell (Martin, local)
 - **Kiro features:** spec addendum first (`f2-scene-api.md` v1.1, `tasks.md` F8.1), hand-computed acceptance values, steering rules (colour-blind-safe colours, ARIA label on the canvas).
 - **Produced:** `models` and `entities[].motion` in `.scene.json` (optional, version 1), device kind `bottling_controller`, `scenes/bottling.scene.json`, scene picker in `/lab`, example `run_scene`.
-- **Results:** 13 tests in `synapse-engine` green (sensor at 351 ms, stop at 352 ms at 570 200 µm, capper at 1152 ms, three bottles counted); clippy clean natively and for wasm32; web typecheck, lint, build green; same state hash natively and in WASM (`f1f2d973525d38e3` at 6 s).
-- **Pending:** routes B–D with F7; replace the stand-in controller with the real PLC program.
+- **Results:** 13 tests in `synapse-engine` green (sensor at 351 ms, stop at 352 ms at 570 200 ï¿½m, capper at 1152 ms, three bottles counted); clippy clean natively and for wasm32; web typecheck, lint, build green; same state hash natively and in WASM (`f1f2d973525d38e3` at 6 s).
+- **Pending:** routes Bï¿½D with F7; replace the stand-in controller with the real PLC program.
 
-## 2026-11-28 · IDE microcontroller workbench, first slice (Martin, local)
+## 2026-11-28 ï¿½ IDE microcontroller workbench, first slice (Martin, local)
 - **Kiro features:** spec-first (`.kiro/specs/ide-mcu-workbench/` requirements, design with decision D-1, tasks), steering rules (next-intl, accessibility, colour-blind-safe colours, no vendor material).
 - **Produced:** `/ide` page with shell, board picker, pin configurator with conflicts, interactive procedural 3D board with an engine-driven LED, properties, bottom panel, status bar; `pnpm build:targets` turning `targets/` into JSON; `next-intl` with `en` and `es`.
 - **Results:** 14 boards and 12 chips load; typecheck, lint and build green; `/ide` served statically.
 - **Pending:** editor, run, serial monitor, debugger; MSPM0C1104 and PIC chip descriptions in the combine phase.
 
-## 2026-11-28 · IDE code editor and Run (Martin, local)
-- **Kiro features:** spec tasks W6–W8 updated before and after; steering (offline PWA rule: Monaco served locally; generated types kept out of hand-written code where the compiler documents them).
+## 2026-11-28 ï¿½ IDE code editor and Run (Martin, local)
+- **Kiro features:** spec tasks W6ï¿½W8 updated before and after; steering (offline PWA rule: Monaco served locally; generated types kept out of hand-written code where the compiler documents them).
 - **Produced:** Monaco editor with Neuron highlighting, live diagnostics, hover and format through Hell's compiler WASM (unchanged); Run plays the program on the 3D board LED; trace in Output; LOG events in the serial monitor.
 - **Results:** typecheck, lint, build green; compiler web package checked in Node (clean template, `NE0101` on a typo, LED toggles every 500 ms).
 
-## 2026-11-28 · Projects, folders and the system diagram (Martin, local)
+## 2026-11-28 ï¿½ Projects, folders and the system diagram (Martin, local)
 - **Kiro features:** spec-first (`.kiro/specs/projects-and-system/`), compiler checks of every template before coding it, property-based tests (fast-check) for the invariants.
 - **Produced:** `/projects` with the new-project wizard (one or more devices), IndexedDB store, `.zip` export/import, explorer with folders and devices, autosave, `/lab?project=` system diagram writing `link` lines into `system.neuron`; `docs/figma-brief.md`.
 - **Results:** 12 web tests green, typecheck/lint/build green, all pages static.
 - **Pending:** whole-system simulation and link checks with Hell's cell compiler; cloud projects.
 
-## 2026-11-28 · Our own system simulator and simple mode (Martin, local)
+## 2026-11-28 ï¿½ Our own system simulator and simple mode (Martin, local)
 - **Kiro features:** spec updated first (P-R8 interim, P-R10), real-compiler check of the co-simulation in Node before coding it, property-based tests.
 - **Produced:** `systemSim.ts` (link-ordered co-simulation through scenarios), Simulate with live wires and ports in the system diagram, "Show technical details" switch with simple mode across IDE, lab and diagram; PLC starter fixed for beginners.
 - **Results:** 18 web tests, typecheck, lint, build green; UNO ? PLC chain verified with the real compiler (motor on 20 ms after the LED).
 
-## 2026-12-03 · Blender board models in the IDE (Martin, local)
+## 2026-12-03 ï¿½ Blender board models in the IDE (Martin, local)
 - **Kiro features:** spec task W12 first; scripted checks of every model (naming, scale, sizes) and of every `pinout.json` against `targets/` before coding; property test for the output-to-LED logic.
 - **Produced:** `pnpm build:models` (gltf-transform, 39 MB -> 10.4 MB for 8 models), `ModelBoard.tsx` with pin hover/select and program-driven LEDs and output pins, procedural fallback.
 - **Results:** 21 web tests, typecheck, lint, build green; no chip-pin mismatch between the models and `targets/`.
 
-## 2026-12-03 · Figma design system applied; FPGA boards in the IDE (Martin, local)
+## 2026-12-03 ï¿½ Figma design system applied; FPGA boards in the IDE (Martin, local)
 - **Kiro features:** steering rules (tokens from the design source, no hard-coded colours, offline fonts, focus ring and errors never by colour alone); scripted token conversion and colour replacement.
 - **Produced:** `design/tokens/` + `pnpm build:tokens` -> `tokens.css`, `globals.css`, Inter/Roboto Mono via next/font, theme switch, diagram matched to the wiring masters; FPGA boards from `targets/fpga` in the picker and the wizard (the Nexys A7 model now shows).
 - **Results:** 21 web tests, typecheck, lint, build green; no Google font requests at run time; the Nexys model (2.3 MB) is served.
 
-## 2026-12-04 · Lab components, PLC I/O monitor, FPGA labels, Android spec (Martin, local)
+## 2026-12-04 ï¿½ Lab components, PLC I/O monitor, FPGA labels, Android spec (Martin, local)
 - **Kiro features:** specs updated first (P-R11, P-R12, `android-remote`), compiler probes before design (edge and analog inputs work; HDL circuits produce no events), property-based tests, an end-to-end test with the real compiler WASM.
 - **Produced:** `parts.ts` + `PartNode.tsx` (lab components with live interaction), `plc.ts` + `PlcMonitor.tsx`, FPGA model labels in the pin configurator, Android remote requirements and tasks.
 - **Results:** 28 web tests (button toggles the UNO LED end to end), typecheck, lint, build green.
 
-## 2026-12-04 · Android remote (Martin, local)
+## 2026-12-04 ï¿½ Android remote (Martin, local)
 - **Kiro features:** spec-first (`.kiro/specs/android-remote/`), generated types from Hell's relay schema (no hand-written protocol), safety rule turned into a unit test.
 - **Produced:** `apps/mobile` Compose app (cells, telemetry with trends, supplementary E-STOP, settings), relay client, demo cell exported by our engine, theme from the Figma tokens.
 - **Results:** 7 unit tests green, debug APK built and run on the emulator.
 
-## 2026-12-04 · Figma screens, problems, pin choices, offline, worker, S-curve and arc (Martin, local)
+## 2026-12-04 ï¿½ Figma screens, problems, pin choices, offline, worker, S-curve and arc (Martin, local)
 - **Kiro features:** Figma frames 3B, 3C, 3F, 3G as the source; steering rules (next-intl, offline PWA, Web Worker, focus and errors never by colour alone); property-based tests.
 - **Produced:** stepped wizard, IDE rail and splitters, Problems table with jump to line, error-line decorations, empty/not-found states, twin signal cards with force, `pinChoices.ts`, `sw.js` + manifest, compiler Web Worker with fallback, `SCurve` and `Arc` in the kinematics crate.
 - **Results:** 30 web tests, 18 kinematics tests, typecheck, lint, clippy, build green.
 
-## 2026-12-04 · Log in / log out (Martin, local)
+## 2026-12-04 ï¿½ Log in / log out (Martin, local)
 - **Kiro features:** spec-first (`.kiro/specs/web-auth/`), live checks of the deployed API before coding (health ok, auth routes 404), property test for session expiry.
 - **Produced:** `auth.ts` (login, guest, logout, session in session/local storage), `/login`, account menu, `/core` proxy rewrite.
 - **Results:** 33 web tests, typecheck, lint, build green; proxy verified against Render (`/core/health` 200).
-## 2026-12-04 · Qt desktop shell and pinout diagrams (Martin, local)
+## 2026-12-04 ï¿½ Qt desktop shell and pinout diagrams (Martin, local)
 - **Kiro features:** spec-first (`.kiro/specs/desktop-qt/`); a headless Qt WebEngine probe (`apps/desktop/tools/snapshot.py`) to click through the IDE and read the DOM; property test for diagram pin keys.
 - **Produced:** `apps/desktop` (PySide6 6.12.1: window with the web IDE, `synapse` QWebChannel bridge with serial ports and `neuron flash`, `run.ps1`); `build-models.mjs` now copies each model folder's `pinout.svg` (scripts stripped, texts in English) and the board picture as WebP (26 MB ? 2.2 MB); `PinDiagram.tsx` with the highlight bar, "Use as" panel, signal names and assigned list; conflicts also flag two pins on one chip pin (SDA and A4).
 - **Found:** Chromium's sandboxed renderer crashed (`0xC0000135`) with Qt installed on `D:\`; with the environment under `%LOCALAPPDATA%` it works with the sandbox on.
 - **Results:** 36 web tests, typecheck and lint green; 10 desktop tests and ruff green; the diagram, selection and conflict were checked in the running IDE.
-## 2026-12-04 · Front-end polish and Vercel build (Martin)
+## 2026-12-04 ï¿½ Front-end polish and Vercel build (Martin)
 - **Kiro features:** screenshots of every page through the Qt WebEngine probe, then fixes for what they showed; steering rules (next-intl, tokens, focus, signals never by colour alone).
 - **Changed:** start page `/` is now the product page (static; the Core API status is read in the browser through `/core`, so the page never waits on Render); board names as printed on the boards (`NUCLEO-F446RE`, `Raspberry Pi Pico 2 W`); IDE activity rail with icons and labels; problems with error/warning icons and keyboard access; simple mode hides the WCET note `NL0402` on the starter program; plain-language Output line; lab background follows the theme tokens (it was white: Three.js cannot read CSS variables); scene picker and way back from the lab and projects; WebGL-unavailable message instead of a crash; Projects header no longer wraps.
 - **Vercel:** `apps/web/vercel.json` + `scripts/vercel-install.sh` install Rust, `wasm32-unknown-unknown` and wasm-pack so `pnpm build:assets` can build the engine and compiler WASM on Vercel.
 - **Found before pushing:** the six-axis IK property test failed on random seeds (about 4 in 3000 poses, roughly a 30% chance per CI run). Three causes fixed in `synapse-engine-kinematics`: `angle_to` used `acos`, which cannot resolve angles below about 2e-8 rad (now `atan2(sin, cos)`); joints resting on a limit were clamped instead of taken out of the step, so the solver stalled on the limit; 200 iterations and 24 restarts were too few (now 2000 and 64; restarts only run when a start fails). New tests: the two proptest cases pinned, a seeded sample of 500 poses, and tiny-angle measurement. 3000 proptest cases pass.
 - **Results:** 36 web tests, typecheck, lint and `next build` green; engine crates fmt, clippy `-D warnings` and tests green; `neuron-sema` catalogue and `neuron explain` tests green.
 
-## 2026-11-23 · Integrated Phases F and G (Martin): engine, web IDE, desktop, mobile
+## 2026-11-23 ï¿½ Integrated Phases F and G (Martin): engine, web IDE, desktop, mobile
 - **Kiro features:** spec-driven development (Martin's specs: synapse-engine, ide-mcu-workbench,
   projects-and-system, desktop-qt, android-remote), a clean merge reviewed before landing.
 - **Produced:** merged `feat/martin-engine-ide` into develop then main (`f7bff1a`, tag
@@ -1562,7 +1562,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** CI builds the compiler WASM but not the full Next.js app, so the web build
   was validated locally before promoting. Each F/G task's end-to-end acceptance is Phase J.
 
-## 2026-12-04 · Characterized the Yaskawa training-cell bench rig (session I5 prep, Hell)
+## 2026-12-04 ï¿½ Characterized the Yaskawa training-cell bench rig (session I5 prep, Hell)
 - **Kiro features:** spec-first workflow (`.kiro/specs/yaskawa-cell/`), device-manifest schema and the built-in library, the golden-update flow (`UPDATE_GOLDEN=1`), `neuron fmt`/`check` on the new example.
 - **Context:** Hell connected a bench cell by Ethernet and asked to "characterize the PLC and HMI". Photos showed it is a full cell, not one device: Yaskawa MP2600iec (IEC 61131-3 controller, the real "PLC"), SGDV-1R6AE1A servopack (drive), a CGM servomotor, a Weintek HMI, and Advantech USB-4750 field I/O. The SGDV is a drive, not a PLC/HMI.
 - **Declined (honestly):** did not probe the live cell over the network from the agent. No network reach to the bench, a powered servo is a hardware-session risk, and vendor data is not copied. Provided a read-only discovery script the human runs instead.
@@ -1584,3 +1584,28 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** three separate deploy bugs, each found from a build log and verified by
   rebuilding the exact context locally. CI builds the compiler WASM but not the web app,
   so the Next.js build must be checked locally.
+## 2026-12-04 Â· Web design system and engineering-platform UI (G1, G2 palette, Martin)
+- **Kiro features:** spec-first workflow (`.kiro/specs/web-design-system/`, update of
+  `web-auth` L-R6), a new file-match steering rule (`.kiro/steering/web-design-system.md`),
+  a context-gatherer sub-agent to map `apps/web` before the redesign, property-based tests
+  (fast-check) that found a real ranking bug, and screenshots of every page in both themes
+  through the Qt WebEngine probe.
+- **Produced:** a layered palette (canvas/app/panel/raised/overlay/hover/active/inset,
+  three border strengths, tertiary and on-accent text, accent hover/pressed/subtle/muted,
+  scrim) in the DTCG token files; primitives in `src/components/ui` (Button, IconButton,
+  fields, Checkbox, Segmented, Badge, Kbd, Alert, PanelHeader, Dialog, Menu, Logo); a larger
+  line-icon set; one `AppHeader` for Projects, Editor and Lab with a Ctrl+K command palette
+  (`lib/commands.ts`, page commands for Run/Stop and play/rewind/restart); a new landing
+  page (hero with a product view drawn from tokens, workflow, capabilities, import/emit,
+  targets, safety statement); `/login` and the new `/register` on one auth layout; the
+  workbench, projects, lab and system views restyled (panel headers, property grid, status
+  bar with problem counts, Monaco theme that follows light/dark); a 404 page.
+- **Results:** `contrast.test.ts` (72 WCAG checks: text 4.5:1, control borders 3:1, both
+  themes) and `commands.test.ts` green; 112 web tests, typecheck, lint and `next build`
+  (7 static routes) clean.
+- **Open:** sign-up needs `POST /v1/auth/register` in the Core API (proposed contract in
+  `web-auth` L-R6; Hell decides). Until then `/register` says sign-up is off and offers the
+  guest path. Tailwind/shadcn and Storybook stay out (design D-1).
+- **Lessons:** the subsequence score could be negative for a scattered match, so the
+  "exactly the matching commands" property failed on the 14th case; matches now return a
+  number and misses `null`. Bare-element styles moved into `:where()` so primitives win.

@@ -17,7 +17,7 @@ export interface Session {
   expiresAt: string;
 }
 
-export type AuthError = "credentials" | "rate_limited" | "unreachable" | "invalid" | "server" | "unavailable";
+export type AuthError = "credentials" | "rate_limited" | "unreachable" | "invalid" | "server" | "unavailable" | "exists";
 
 export type AuthResult = { ok: true; session: Session } | { ok: false; error: AuthError; message?: string };
 
@@ -103,6 +103,7 @@ export function useSession(): Session | null {
 export function errorOf(status: number, code: unknown): AuthError {
   if (code === "NE1105" || status === 401) return "credentials";
   if (code === "NE1103" || status === 429) return "rate_limited";
+  if (status === 409) return "exists";
   // The deployed API has no such route (an older deployment).
   if (status === 404 || status === 405) return "unavailable";
   if (status >= 500) return "server";
@@ -153,6 +154,48 @@ export async function guest(): Promise<AuthResult> {
   if (r.status !== 200 && r.status !== 201) return { ok: false, error: errorOf(r.status, j.code) };
   if (typeof j.token !== "string" || typeof j.expires_at !== "string") return { ok: false, error: "invalid" };
   const session: Session = { token: j.token, role: "guest", email: null, expiresAt: j.expires_at };
+  save(session, false);
+  return { ok: true, session };
+}
+
+export const REGISTER_PATH = "/v1/auth/register";
+
+/** Password rules shown on the sign-up form (L-R6). */
+export function passwordRules(password: string): { length: boolean; letter: boolean; digit: boolean } {
+  return { length: password.length >= 10, letter: /\p{L}/u.test(password), digit: /\d/.test(password) };
+}
+
+let signup: Promise<"open" | "closed" | "unknown"> | null = null;
+
+/**
+ * Whether the deployed Core API accepts sign-ups: its OpenAPI document lists
+ * `POST /v1/auth/register`. "unknown" when the server does not answer.
+ */
+export function signupStatus(): Promise<"open" | "closed" | "unknown"> {
+  signup ??= (async () => {
+    try {
+      const r = await fetch(`${CORE}/openapi.json`, { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (!r.ok) return r.status === 404 ? "closed" : "unknown";
+      const doc = rec(await r.json());
+      const path = rec(rec(doc.paths)[REGISTER_PATH]);
+      return "post" in path ? "open" : "closed";
+    } catch {
+      return "unknown";
+    }
+  })();
+  return signup;
+}
+
+/** Creates an account and signs in with it (proposed contract in web-auth L-R6). */
+export async function register(email: string, password: string): Promise<AuthResult> {
+  const r = await call(REGISTER_PATH, { email: email.trim(), password });
+  if (!r) return { ok: false, error: "unreachable" };
+  const j = rec(r.json);
+  if (r.status !== 200 && r.status !== 201) return { ok: false, error: errorOf(r.status, j.code) };
+  if (typeof j.access_token !== "string" || typeof j.role !== "string" || typeof j.expires_at !== "string") {
+    return { ok: false, error: "invalid" };
+  }
+  const session: Session = { token: j.access_token, role: j.role, email: email.trim().toLowerCase(), expiresAt: j.expires_at };
   save(session, false);
   return { ok: true, session };
 }

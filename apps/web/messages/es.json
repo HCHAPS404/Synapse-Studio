@@ -102,7 +102,8 @@
     "status": {
       "board": "Placa",
       "simulated": "Simulado (sin hardware)",
-      "time": "Tiempo simulado"
+      "time": "Tiempo simulado",
+      "problems": "{errors} errores y {warnings} avisos. Abrir el panel de problemas."
     },
     "loading": "Cargando placas…",
     "error": "No se pudieron cargar las placas: {message}",
@@ -122,15 +123,17 @@
       "side": "Cambiar el ancho del explorador",
       "props": "Cambiar el ancho de propiedades",
       "bottom": "Cambiar la altura del panel inferior"
-    }
+    },
+    "show": "Mostrar",
+    "scratch": "Borrador"
   },
   "projects": {
     "title": "Proyectos",
-    "subtitle": "Cada proyecto tiene uno o más dispositivos, tus archivos y carpetas, y el sistema que los conecta. Se guarda en este navegador.",
+    "subtitle": "Cada proyecto contiene sus dispositivos, tus archivos y carpetas, y el sistema que los conecta.",
     "new": "Nuevo proyecto",
     "import": "Importar .zip",
     "importFailed": "No se pudo importar el archivo: {message}",
-    "empty": "Aún no hay proyectos. Crea uno para empezar.",
+    "empty": "Un proyecto contiene el código de uno o más dispositivos y el sistema que los enlaza. Empieza con un programa listo para ejecutar, o abre antes el laboratorio virtual.",
     "noDevices": "Sin dispositivos",
     "updated": "Actualizado {date}",
     "rename": "Renombrar",
@@ -190,7 +193,17 @@
       },
       "emptyAction": "Nuevo proyecto",
       "notFoundBack": "Volver a proyectos"
-    }
+    },
+    "search": "Buscar proyectos",
+    "searchPlaceholder": "Buscar por nombre o dispositivo…",
+    "count": "{count, plural, one {# proyecto} other {# proyectos}}",
+    "stored": "guardados en este navegador",
+    "emptyTitle": "Aún no hay proyectos",
+    "openLab": "Abrir el laboratorio virtual",
+    "noMatch": "Ningún proyecto coincide con «{query}».",
+    "open": "Abrir en el editor",
+    "openSystem": "Abrir el diagrama del sistema",
+    "actions": "Acciones de {name}"
   },
   "explorer": {
     "title": "Explorador",
@@ -281,6 +294,60 @@
     "light": "Tema claro",
     "dark": "Tema oscuro"
   },
+  "shell": {
+    "sections": "Secciones",
+    "projects": "Proyectos",
+    "editor": "Editor",
+    "lab": "Laboratorio",
+    "breadcrumb": "Ruta de navegación",
+    "search": "Buscar o ejecutar un comando",
+    "mode": {
+      "label": "Nivel de detalle",
+      "simple": "Simple",
+      "technical": "Técnico"
+    },
+    "theme": {
+      "toLight": "Cambiar al tema claro",
+      "toDark": "Cambiar al tema oscuro"
+    },
+    "account": {
+      "menu": "Cuenta",
+      "menuFor": "Menú de la cuenta de {who}",
+      "guest": "Sesión de invitado",
+      "role": "Rol: {role}",
+      "login": "Iniciar sesión",
+      "projects": "Mis proyectos",
+      "logout": "Cerrar sesión"
+    },
+    "palette": {
+      "label": "Paleta de comandos",
+      "placeholder": "Escribe un comando o una página…",
+      "empty": "Ningún comando coincide.",
+      "move": "mover",
+      "run": "ejecutar",
+      "close": "cerrar",
+      "groups": {
+        "navigate": "Ir a",
+        "view": "Vista",
+        "account": "Cuenta",
+        "project": "Proyectos",
+        "editor": "Editor",
+        "lab": "Laboratorio"
+      },
+      "cmd": {
+        "home": "Página de inicio",
+        "projects": "Proyectos",
+        "editor": "Editor",
+        "lab": "Laboratorio virtual",
+        "theme": "Cambiar tema claro / oscuro",
+        "simple": "Mostrar la vista simple",
+        "technical": "Mostrar detalles técnicos",
+        "login": "Iniciar sesión",
+        "register": "Crear una cuenta",
+        "logout": "Cerrar sesión"
+      }
+    }
+  },
   "plc": {
     "run": "Ejecutar",
     "stop": "Detener",
@@ -340,7 +407,17 @@
       "fault": "FALLA",
       "forced": "FORZADO",
       "unknown": "DESCONOCIDO"
-    }
+    },
+    "scenes": {
+      "bottling": "Celda de embotellado (ruta A)",
+      "blink": "Parpadeo"
+    },
+    "controls": "Controles de la simulación",
+    "inspector": "Inspector de la simulación",
+    "simulation": "Simulación",
+    "running": "En marcha",
+    "paused": "En pausa",
+    "orbitHint": "Arrastra para orbitar · Rueda para acercar"
   },
   "auth": {
     "title": "Iniciar sesión",
@@ -369,49 +446,156 @@
       "unreachable": "El servidor no respondió. Revisa tu conexión; el IDE y el laboratorio funcionan sin conexión.",
       "invalid": "El servidor respondió algo inesperado.",
       "server": "El servidor tuvo un problema. Inténtalo más tarde.",
-      "unavailable": "Las cuentas aún no están disponibles en este servidor. Continúa sin cuenta."
+      "unavailable": "Las cuentas aún no están disponibles en este servidor. Continúa sin cuenta.",
+      "exists": "Ya existe una cuenta con este correo. Inicia sesión.",
+      "invalidEmail": "Escribe un correo electrónico válido."
+    },
+    "subtitle": "Inicia sesión en tu espacio de trabajo.",
+    "show": "Mostrar la contraseña",
+    "hide": "Ocultar la contraseña",
+    "or": "o",
+    "guestHint": "Sin cuenta, los proyectos se guardan en este navegador.",
+    "newHere": "¿Nuevo en SYNAPSE Studio?",
+    "createAccount": "Crear una cuenta",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "back": "Página de inicio",
+    "brand": {
+      "title": "El entorno de ingeniería para automatización",
+      "verify": "Tipos, unidades, tiempos y el estado seguro se comprueban mientras escribes.",
+      "simulate": "Placas y celdas completas se ejecutan en tu navegador, paso a paso.",
+      "build": "Un solo código compila para microcontroladores, FPGA, PLC y controladores de robot."
+    },
+    "register": {
+      "title": "Crear una cuenta",
+      "subtitle": "Una cuenta para el editor, el laboratorio y tus dispositivos.",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "confirm": "Confirma la contraseña",
+      "rules": {
+        "label": "La contraseña necesita",
+        "length": "al menos 10 caracteres",
+        "letter": "una letra",
+        "digit": "un número"
+      },
+      "mismatch": "Las contraseñas no coinciden.",
+      "ack": "Entiendo que SYNAPSE Studio es una ayuda de diseño, no una herramienta de seguridad certificada.",
+      "submit": "Crear cuenta",
+      "busy": "Creando la cuenta…",
+      "checking": "Comprobando si este servidor acepta registros…",
+      "closedTitle": "El registro no está abierto en este servidor",
+      "closedBody": "Las cuentas las crea un ingeniero de tu equipo. Puedes usar el editor y el laboratorio virtual sin cuenta; los proyectos se guardan en este navegador.",
+      "unknownTitle": "El servidor no respondió",
+      "unknownBody": "Puedes intentar registrarte igualmente o seguir sin cuenta."
     }
   },
   "home": {
     "nav": {
       "label": "Principal",
-      "projects": "Proyectos",
-      "ide": "IDE",
-      "lab": "Laboratorio virtual"
+      "workflow": "Flujo de trabajo",
+      "capabilities": "Capacidades",
+      "interop": "Interoperabilidad",
+      "targets": "Destinos",
+      "source": "Código fuente",
+      "openLab": "Abrir el laboratorio"
     },
-    "kicker": "Lenguaje Neuron · gemelo digital · compilador multiplataforma",
+    "badge": "Código abierto · Apache-2.0",
     "title": "Diseña una vez. Simula en 3D. Compila para cualquier máquina.",
-    "lead": "Escribe un programa de control en Neuron, compruébalo mientras escribes, ejecútalo en una placa virtual o en una celda simulada y compílalo para microcontroladores, FPGA, PLC y controladores de robot.",
+    "lead": "SYNAPSE Studio es un entorno de ingeniería para automatización. Escribe un programa de control en Neuron, compruébalo mientras escribes, ejecútalo en una placa virtual o en una celda simulada y compílalo para microcontroladores, FPGA, PLC y controladores de robot.",
     "cta": {
       "lab": "Abrir el laboratorio virtual",
-      "project": "Crear un proyecto"
+      "project": "Empezar un proyecto"
     },
-    "noAccount": "No hace falta cuenta ni hardware. Los proyectos se guardan en este navegador.",
-    "sample": {
-      "caption": "El programa con el que empieza cada placa nueva",
-      "open": "Ábrelo en el IDE y pulsa Ejecutar"
+    "trust": {
+      "account": "Sin cuenta",
+      "browser": "Funciona en el navegador",
+      "hardware": "Sin hardware"
     },
-    "features": {
-      "label": "Qué puedes hacer",
-      "write": {
-        "title": "Escribir y comprobar",
-        "body": "Tareas con periodo y prioridad, E/S tipadas en pines con nombre y un estado seguro que el compilador exige. Los errores aparecen en el editor mientras escribes.",
-        "detail": "importar: ST · SCL · PLCopen XML · SPEL+ · C · Verilog"
+    "kinds": {
+      "label": "Un solo código para",
+      "mcu": "Microcontroladores",
+      "fpga": "FPGA",
+      "plc": "PLC",
+      "robot": "Controladores de robot",
+      "host": "Ordenadores host"
+    },
+    "visual": {
+      "label": "El editor con un programa de parpadeo para un Arduino Uno R3, la señal de su LED durante tres segundos de tiempo simulado y ningún problema",
+      "project": "blink",
+      "board": "Arduino Uno R3",
+      "simulated": "Simulado",
+      "code": "Código",
+      "pins": "Pines",
+      "board3d": "Placa 3D",
+      "trace": "Traza de señales",
+      "problems": "0 problemas",
+      "time": "3,00 s",
+      "run": "Ejecutar"
+    },
+    "workflow": {
+      "kicker": "Flujo de trabajo",
+      "title": "De una idea a una máquina en marcha en cuatro pasos",
+      "lead": "Cada paso usa el mismo programa: lo que simulas es lo que compilas.",
+      "design": {
+        "title": "Diseñar",
+        "body": "Escribe Neuron en el editor o importa un programa existente. Elige una placa y asigna sus pines en el diagrama de pines."
+      },
+      "verify": {
+        "title": "Verificar",
+        "body": "Tipos, unidades, tiempos y el estado seguro se comprueban mientras escribes. Los errores señalan la línea y dicen cómo corregirlos."
       },
       "simulate": {
-        "title": "Simular antes de cablear",
-        "body": "Ejecuta el programa en una placa virtual y mira su LED, o reproduce la celda de embotellado en 3D. Fuerza una señal, retrocede un segundo, reinicia.",
-        "detail": "paso fijo de 1 ms · mismo resultado en cada ejecución"
+        "title": "Simular",
+        "body": "Ejecútalo en una placa virtual o en el gemelo digital 3D. Fuerza una señal, retrocede un segundo, reinicia."
       },
-      "build": {
-        "title": "Compilar para el destino",
-        "body": "Un solo código fuente, el backend que necesita cada dispositivo. El informe de fidelidad dice qué conserva una traducción y qué no.",
-        "detail": "emitir: C · Verilog · ST · SCL · PLCopen XML · SPEL+ · Python"
+      "deploy": {
+        "title": "Desplegar",
+        "body": "Genera el código que necesita cada dispositivo y grábalo con la app de escritorio o la CLI neuron."
       }
     },
+    "capabilities": {
+      "kicker": "Capacidades",
+      "title": "Lo que el compilador y el gemelo hacen por ti",
+      "types": {
+        "title": "E/S tipadas y unidades",
+        "body": "Pines, buses y magnitudes físicas son tipos. Sumar milisegundos a milivoltios es un error de compilación, no una avería en planta.",
+        "detail": "ms · mV · °C"
+      },
+      "safety": {
+        "title": "Seguridad en el lenguaje",
+        "body": "Cada programa declara su estado seguro y los fallos van a él. Las máquinas de estados se verifican con model checking, con el contraejemplo más corto si una propiedad falla.",
+        "detail": "safe_state · on fault · verify"
+      },
+      "deterministic": {
+        "title": "Simulación determinista",
+        "body": "Paso fijo de 1 ms y orden de evaluación fijo: las mismas entradas dan la misma ejecución, así que una prueba es una repetición.",
+        "detail": "paso fijo · retroceso · repetición"
+      },
+      "pins": {
+        "title": "Configurador de pines",
+        "body": "Elige una función en el diagrama de pines de la placa. Dos usos de un mismo pin del chip se marcan antes de compilar.",
+        "detail": "GPIO · PWM · ADC · UART · SPI · I²C"
+      },
+      "cells": {
+        "title": "Celdas con varios dispositivos",
+        "body": "Coloca dispositivos, dibuja los enlaces entre ellos con un presupuesto de latencia y simula la celda completa antes de cablearla.",
+        "detail": "enlaces · presupuestos · cosimulación"
+      },
+      "modes": {
+        "title": "Simple o técnico",
+        "body": "Quien empieza ve solo lo necesario. Cambia a Técnico para ver datos del chip, trazas en bruto, hashes y notas de tiempo.",
+        "detail": "un interruptor, todas las páginas"
+      }
+    },
+    "interop": {
+      "kicker": "Interoperabilidad",
+      "title": "Trae el código que tienes. Genera el que necesita cada máquina.",
+      "lead": "Cada traducción incluye un informe de fidelidad que dice qué es exacto, qué es equivalente y qué no puede conservar.",
+      "import": "Importar",
+      "emit": "Generar"
+    },
     "targets": {
-      "label": "Destinos compatibles",
-      "title": "Destinos",
+      "kicker": "Destinos",
+      "title": "Placas y controladores",
       "mcu": {
         "kind": "Microcontroladores",
         "list": "Arduino Uno R3, Mega 2560, Nano · ESP32-S3 · Raspberry Pi Pico, Pico 2 W · NUCLEO-F446RE · Nano 33 BLE Sense, Nano 33 IoT · y más"
@@ -428,7 +612,29 @@
         "kind": "Controladores de robot",
         "list": "Programas estilo SPEL+ para brazos SCARA y de seis ejes"
       },
-      "note": "Todo esto funciona en el navegador. Para grabar una placa real hace falta la app de escritorio o la CLI neuron."
+      "note": "Todo lo de esta página funciona en el navegador. Para grabar una placa real hace falta la app de escritorio o la CLI neuron."
+    },
+    "safety": {
+      "title": "Una ayuda de diseño, no un sistema de seguridad",
+      "body": "SYNAPSE Studio comprueba y simula tu programa, pero no está certificado según IEC 61508 ni ISO 13849. Una parada de emergencia cableada es siempre la autoridad, y la IA nunca está en la ruta de seguridad."
+    },
+    "final": {
+      "title": "Pruébalo ahora",
+      "body": "Abre el laboratorio virtual o empieza un proyecto. Sin cuenta, sin hardware, sin instalar nada."
+    },
+    "footer": {
+      "tagline": "Diseña una vez. Simula en 3D. Compila para cualquier máquina.",
+      "product": "Producto",
+      "projects": "Proyectos",
+      "editor": "Editor",
+      "lab": "Laboratorio virtual",
+      "resources": "Recursos",
+      "source": "Código fuente",
+      "docs": "Documentación",
+      "license": "Licencia (Apache-2.0)",
+      "status": "Estado",
+      "rights": "SYNAPSE Studio · Apache-2.0 · Hecho para Kiroween 2026",
+      "safety": "Solo una ayuda de diseño, no una herramienta de seguridad certificada. Una parada de emergencia cableada es siempre la autoridad."
     },
     "api": {
       "label": "Core API",
@@ -436,10 +642,15 @@
       "online": "en línea ({version})",
       "onlineLatency": "en línea ({version}), base de datos {ms} ms",
       "degraded": "degradada",
-      "offline": "no responde (el IDE y el laboratorio siguen funcionando)"
-    },
-    "footer": {
-      "safety": "Solo es una ayuda de diseño, no una herramienta de seguridad certificada. Un paro de emergencia cableado manda siempre."
+      "offline": "sin respuesta (el IDE y el laboratorio siguen funcionando)"
     }
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "body": "El enlace puede ser antiguo o tener un error. Tus proyectos están a salvo: se guardan en este navegador.",
+    "home": "Página de inicio",
+    "projects": "Proyectos",
+    "lab": "Laboratorio virtual",
+    "hint": "Pulsa Ctrl K en cualquier página para buscar una página o un comando."
   }
 }

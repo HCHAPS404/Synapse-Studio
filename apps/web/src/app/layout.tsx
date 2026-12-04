@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import "@/styles/globals.css";
 import { RegisterSW } from "@/components/RegisterSW";
+import { CommandPalette } from "@/components/shell/CommandPalette";
 
 // Self-hosted at build time (no request to Google at run time; works offline).
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -28,7 +29,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <CommandPalette />
+        </NextIntlClientProvider>
         <RegisterSW />
       </body>
     </html>

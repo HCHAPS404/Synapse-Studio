@@ -178,8 +178,8 @@ on this phase.
 
 | ID | Task | Deliverable | Depends | Dates | Status |
 |---|---|---|---|---|---|
-| G1 | Design system | Tokens, theme, components (shadcn/ui), Storybook, English-first i18n, accessibility | — | 15–17 nov | ⬜ |
-| G2 | IDE shell (web PWA) | Docking panels, project explorer, command palette, problems panel, offline PWA | G1 | 17–20 nov | ⬜ |
+| G1 | Design system | Tokens, theme, components (shadcn/ui), Storybook, English-first i18n, accessibility | — | 15–17 nov | ✅ tokens (DTCG, contrast-tested), primitives on CSS modules, en/es; Storybook and shadcn dropped (spec `web-design-system` D-1) |
+| G2 | IDE shell (web PWA) | Docking panels, project explorer, command palette, problems panel, offline PWA | G1 | 17–20 nov | ✅ app header, resizable panels, explorer, Ctrl+K command palette, problems panel; dockview not used |
 | G3 | Text editor | Monaco with Neuron grammar, diagnostics from the WASM compiler, formatter | G2, E1 | 19–21 nov | ⬜ |
 | G4 | Graphical views | Blocks, FSM/GRAFCET, Ladder (bidirectional with text, property VIEW-1), chip/pin view, clock tree | G3, A9, B1 | 20–26 nov | ⬜ |
 | G5 | Inspectors | Generated code with source maps (running line highlighted), bus monitor, scope/plotter, timing diagram | G4, F7 | 24–28 nov | ⬜ |

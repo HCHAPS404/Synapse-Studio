@@ -4,8 +4,8 @@
   "description": "Design once. Simulate in 3D. Compile to any machine.",
   "start_url": "/projects",
   "display": "standalone",
-  "background_color": "#101419",
-  "theme_color": "#101419",
+  "background_color": "#0e1318",
+  "theme_color": "#0e1318",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]

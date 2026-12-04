@@ -39,9 +39,10 @@ import {
 import { loadTargets, friendlyName, type TargetIndex } from "@/lib/targets";
 import { runFiles } from "@/compiler/client";
 import { useDetails } from "@/lib/details";
-import { DetailsToggle } from "@/components/DetailsToggle";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { AccountMenu } from "@/components/auth/AccountMenu";
+import { useTheme } from "@/lib/theme";
+import { AppHeader } from "@/components/shell/AppHeader";
+import { Button, ButtonLink } from "@/components/ui";
+import { Icon } from "@/components/Icon";
 import { linkValueAt, simulateSystem, valueAt, type Runner, type SimResult } from "@/lib/systemSim";
 import styles from "./system.module.css";
 import { PartNode, type PartData } from "./PartNode";
@@ -151,7 +152,9 @@ interface Pending {
 
 export function SystemDiagram({ projectId }: { projectId: string }) {
   const t = useTranslations("system");
+  const tx = useTranslations("explorer");
   const tk = useTranslations("projects.kinds");
+  const theme = useTheme();
   const [project, setProject] = useState<Project | null>(null);
   const [targets, setTargets] = useState<TargetIndex | null>(null);
   const [missing, setMissing] = useState(false);
@@ -456,19 +459,32 @@ export function SystemDiagram({ projectId }: { projectId: string }) {
 
   return (
     <div className={styles.page}>
-      <header className={styles.toolbar}>
-        <Link href={`/ide?project=${encodeURIComponent(project.id)}`}>← {t("backToCode")}</Link>
-        <strong>{project.name}</strong>
-        <span className={styles.muted}>{t("hint")}</span>
+      <AppHeader
+        current="lab"
+        projectId={project.id}
+        crumbs={[
+          { label: tx("projects"), href: "/projects" },
+          { label: project.name, href: `/ide?project=${encodeURIComponent(project.id)}` },
+          { label: tx("openSystem") },
+        ]}
+      />
+      <div className={styles.toolbar} role="toolbar" aria-label={t("canvas")}>
+        <ButtonLink href={`/ide?project=${encodeURIComponent(project.id)}`} size="sm" variant="ghost" icon="code">
+          {t("backToCode")}
+        </ButtonLink>
+        <span className={styles.hint}>
+          <Icon name="info" size={14} />
+          {t("hint")}
+        </span>
         <span style={{ flex: 1 }} />
-        <button className={`${styles.run} btn-primary`} onClick={() => void simulate()} disabled={simulating || project.devices.length === 0}>
-          {simulating ? t("sim.running") : `▶ ${t("sim.run")}`}
-        </button>
-        <span className={styles.muted}>{saving ? t("saving") : t("saved")}</span>
-        <AccountMenu />
-        <ThemeToggle />
-        <DetailsToggle className={styles.muted} />
-      </header>
+        <span className={styles.muted}>
+          <Icon name={saving ? "clock" : "check"} size={13} />
+          {saving ? t("saving") : t("saved")}
+        </span>
+        <Button size="sm" variant="primary" icon="play" busy={simulating} onClick={() => void simulate()} disabled={simulating || project.devices.length === 0}>
+          {simulating ? t("sim.running") : t("sim.run")}
+        </Button>
+      </div>
       <div className={styles.body}>
         <div className={styles.canvas} aria-label={t("canvas")}>
           <ReactFlow
@@ -484,7 +500,7 @@ export function SystemDiagram({ projectId }: { projectId: string }) {
             snapToGrid
             snapGrid={[20, 20]}
             fitView
-            forceColorMode="dark"
+            forceColorMode={theme}
             deleteKeyCode={["Delete", "Backspace"]}
           >
             <Background gap={20} />

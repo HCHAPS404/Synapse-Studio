@@ -102,7 +102,8 @@
     "status": {
       "board": "Board",
       "simulated": "Simulated (no hardware)",
-      "time": "Sim time"
+      "time": "Sim time",
+      "problems": "{errors} errors and {warnings} warnings. Open the Problems panel."
     },
     "loading": "Loading boards…",
     "error": "Could not load the boards: {message}",
@@ -122,15 +123,17 @@
       "side": "Resize the explorer",
       "props": "Resize the properties panel",
       "bottom": "Resize the bottom panel"
-    }
+    },
+    "show": "Show",
+    "scratch": "Scratch pad"
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "Each project has one or more devices, your files and folders, and the system that connects them. Stored in this browser.",
+    "subtitle": "Each project holds its devices, your files and folders, and the system that connects them.",
     "new": "New project",
     "import": "Import .zip",
     "importFailed": "Could not import the file: {message}",
-    "empty": "No projects yet. Create one to start.",
+    "empty": "A project holds the code of one or more devices and the system that links them. Start from a ready-to-run program, or open the virtual lab first.",
     "noDevices": "No devices",
     "updated": "Updated {date}",
     "rename": "Rename",
@@ -190,7 +193,17 @@
       },
       "emptyAction": "New project",
       "notFoundBack": "Back to projects"
-    }
+    },
+    "search": "Search projects",
+    "searchPlaceholder": "Search by name or device…",
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "stored": "stored in this browser",
+    "emptyTitle": "No projects yet",
+    "openLab": "Open the virtual lab",
+    "noMatch": "No project matches “{query}”.",
+    "open": "Open in the editor",
+    "openSystem": "Open the system diagram",
+    "actions": "Actions for {name}"
   },
   "explorer": {
     "title": "Explorer",
@@ -281,6 +294,60 @@
     "light": "Light theme",
     "dark": "Dark theme"
   },
+  "shell": {
+    "sections": "Sections",
+    "projects": "Projects",
+    "editor": "Editor",
+    "lab": "Lab",
+    "breadcrumb": "Breadcrumb",
+    "search": "Search or run a command",
+    "mode": {
+      "label": "Detail level",
+      "simple": "Simple",
+      "technical": "Technical"
+    },
+    "theme": {
+      "toLight": "Switch to the light theme",
+      "toDark": "Switch to the dark theme"
+    },
+    "account": {
+      "menu": "Account",
+      "menuFor": "Account menu for {who}",
+      "guest": "Guest session",
+      "role": "Role: {role}",
+      "login": "Log in",
+      "projects": "My projects",
+      "logout": "Log out"
+    },
+    "palette": {
+      "label": "Command palette",
+      "placeholder": "Type a command or a page…",
+      "empty": "No matching command.",
+      "move": "move",
+      "run": "run",
+      "close": "close",
+      "groups": {
+        "navigate": "Go to",
+        "view": "View",
+        "account": "Account",
+        "project": "Projects",
+        "editor": "Editor",
+        "lab": "Lab"
+      },
+      "cmd": {
+        "home": "Home page",
+        "projects": "Projects",
+        "editor": "Editor",
+        "lab": "Virtual lab",
+        "theme": "Switch light / dark theme",
+        "simple": "Show the simple view",
+        "technical": "Show technical details",
+        "login": "Log in",
+        "register": "Create an account",
+        "logout": "Log out"
+      }
+    }
+  },
   "plc": {
     "run": "Run",
     "stop": "Stop",
@@ -340,7 +407,17 @@
       "fault": "FAULT",
       "forced": "FORCED",
       "unknown": "UNKNOWN"
-    }
+    },
+    "scenes": {
+      "bottling": "Bottling cell (route A)",
+      "blink": "Blink"
+    },
+    "controls": "Simulation controls",
+    "inspector": "Simulation inspector",
+    "simulation": "Simulation",
+    "running": "Running",
+    "paused": "Paused",
+    "orbitHint": "Drag to orbit · Scroll to zoom"
   },
   "auth": {
     "title": "Log in",
@@ -369,49 +446,156 @@
       "unreachable": "The server did not answer. Check your connection; the IDE and the lab work offline.",
       "invalid": "The server answered with something unexpected.",
       "server": "The server had a problem. Try again later.",
-      "unavailable": "Accounts are not available on this server yet. Continue without an account."
+      "unavailable": "Accounts are not available on this server yet. Continue without an account.",
+      "exists": "An account with this email already exists. Log in instead.",
+      "invalidEmail": "Enter a valid email address."
+    },
+    "subtitle": "Log in to your workspace.",
+    "show": "Show password",
+    "hide": "Hide password",
+    "or": "or",
+    "guestHint": "Without an account, projects stay in this browser.",
+    "newHere": "New to SYNAPSE Studio?",
+    "createAccount": "Create an account",
+    "haveAccount": "Already have an account?",
+    "back": "Home page",
+    "brand": {
+      "title": "The engineering workspace for automation",
+      "verify": "Types, units, timing and the safe state are checked as you type.",
+      "simulate": "Boards and whole cells run in your browser, step by step.",
+      "build": "One source builds for microcontrollers, FPGAs, PLCs and robot controllers."
+    },
+    "register": {
+      "title": "Create an account",
+      "subtitle": "One account for the editor, the lab and your devices.",
+      "email": "Email",
+      "password": "Password",
+      "confirm": "Confirm the password",
+      "rules": {
+        "label": "The password needs",
+        "length": "at least 10 characters",
+        "letter": "a letter",
+        "digit": "a number"
+      },
+      "mismatch": "The passwords do not match.",
+      "ack": "I understand that SYNAPSE Studio is a design aid, not a certified safety tool.",
+      "submit": "Create account",
+      "busy": "Creating the account…",
+      "checking": "Checking whether this server accepts sign-ups…",
+      "closedTitle": "Sign-up is not open on this server",
+      "closedBody": "Accounts are created by an engineer of your team. You can use the editor and the virtual lab without an account; projects stay in this browser.",
+      "unknownTitle": "The server did not answer",
+      "unknownBody": "You can still try to sign up, or continue without an account."
     }
   },
   "home": {
     "nav": {
       "label": "Main",
-      "projects": "Projects",
-      "ide": "IDE",
-      "lab": "Virtual lab"
+      "workflow": "Workflow",
+      "capabilities": "Capabilities",
+      "interop": "Interoperability",
+      "targets": "Targets",
+      "source": "Source code",
+      "openLab": "Open the lab"
     },
-    "kicker": "Neuron language · digital twin · multi-target compiler",
+    "badge": "Open source · Apache-2.0",
     "title": "Design once. Simulate in 3D. Compile to any machine.",
-    "lead": "Write a control program in Neuron, check it as you type, run it on a virtual board or a simulated cell, then build it for microcontrollers, FPGAs, PLCs and robot controllers.",
+    "lead": "SYNAPSE Studio is an engineering workspace for automation. Write a control program in Neuron, check it as you type, run it on a virtual board or a simulated cell, then build it for microcontrollers, FPGAs, PLCs and robot controllers.",
     "cta": {
       "lab": "Open the virtual lab",
       "project": "Start a project"
     },
-    "noAccount": "No account or hardware needed. Projects are saved in this browser.",
-    "sample": {
-      "caption": "The program every new board starts with",
-      "open": "Open it in the IDE and press Run"
+    "trust": {
+      "account": "No account needed",
+      "browser": "Runs in your browser",
+      "hardware": "No hardware required"
     },
-    "features": {
-      "label": "What you can do",
-      "write": {
-        "title": "Write and check",
-        "body": "Tasks with a period and a priority, typed I/O on named pins, and a safe state the compiler requires. Errors show in the editor as you type.",
-        "detail": "import: ST · SCL · PLCopen XML · SPEL+ · C · Verilog"
+    "kinds": {
+      "label": "One source for",
+      "mcu": "Microcontrollers",
+      "fpga": "FPGAs",
+      "plc": "PLCs",
+      "robot": "Robot controllers",
+      "host": "Host computers"
+    },
+    "visual": {
+      "label": "The editor with a blink program for an Arduino Uno R3, its LED signal over three seconds of simulated time, and no problems",
+      "project": "blink",
+      "board": "Arduino Uno R3",
+      "simulated": "Simulated",
+      "code": "Code",
+      "pins": "Pins",
+      "board3d": "3D board",
+      "trace": "Signal trace",
+      "problems": "0 problems",
+      "time": "3.00 s",
+      "run": "Run"
+    },
+    "workflow": {
+      "kicker": "Workflow",
+      "title": "From an idea to a running machine in four steps",
+      "lead": "Each step uses the same program, so what you simulate is what you build.",
+      "design": {
+        "title": "Design",
+        "body": "Write Neuron in the editor or import an existing program. Choose a board and assign its pins on the pinout diagram."
+      },
+      "verify": {
+        "title": "Verify",
+        "body": "Types, units, timing and the safe state are checked as you type. Errors point to the line and say how to fix them."
       },
       "simulate": {
-        "title": "Simulate before wiring",
-        "body": "Run the program on a virtual board and watch its LED, or play the 3D bottling cell. Force a signal, rewind a second, restart.",
-        "detail": "fixed 1 ms step · same result in every run"
+        "title": "Simulate",
+        "body": "Run it on a virtual board or in the 3D digital twin. Force a signal, rewind a second, restart."
       },
-      "build": {
-        "title": "Build for the target",
-        "body": "One source, the backend each device needs. The fidelity report says what a translation keeps and what it cannot.",
-        "detail": "emit: C · Verilog · ST · SCL · PLCopen XML · SPEL+ · Python"
+      "deploy": {
+        "title": "Deploy",
+        "body": "Build the code each device needs and flash it with the desktop app or the neuron CLI."
       }
     },
+    "capabilities": {
+      "kicker": "Capabilities",
+      "title": "What the compiler and the twin do for you",
+      "types": {
+        "title": "Typed I/O and units",
+        "body": "Pins, buses and physical quantities are types. Adding milliseconds to millivolts is a compile error, not a field bug.",
+        "detail": "ms · mV · °C"
+      },
+      "safety": {
+        "title": "Safety in the language",
+        "body": "Every program declares its safe state and faults go there. State machines are model-checked, with the shortest counterexample when a property fails.",
+        "detail": "safe_state · on fault · verify"
+      },
+      "deterministic": {
+        "title": "Deterministic simulation",
+        "body": "A fixed 1 ms step and a fixed evaluation order: the same inputs give the same run, so a test is a replay.",
+        "detail": "fixed step · rewind · replay"
+      },
+      "pins": {
+        "title": "Pin configurator",
+        "body": "Pick a function on the board's pinout diagram. Two uses of one chip pin are flagged before you build.",
+        "detail": "GPIO · PWM · ADC · UART · SPI · I²C"
+      },
+      "cells": {
+        "title": "Multi-device cells",
+        "body": "Place devices, draw the links between them with a latency budget, and simulate the whole cell before wiring it.",
+        "detail": "links · budgets · co-simulation"
+      },
+      "modes": {
+        "title": "Simple or technical",
+        "body": "Beginners see only what they need. Switch to Technical for chip data, raw traces, hashes and timing notes.",
+        "detail": "one switch, every page"
+      }
+    },
+    "interop": {
+      "kicker": "Interoperability",
+      "title": "Bring the code you have. Emit the code each machine needs.",
+      "lead": "Every translation comes with a fidelity report that says what is exact, what is equivalent and what it cannot keep.",
+      "import": "Import",
+      "emit": "Emit"
+    },
     "targets": {
-      "label": "Supported targets",
-      "title": "Targets",
+      "kicker": "Targets",
+      "title": "Boards and controllers",
       "mcu": {
         "kind": "Microcontrollers",
         "list": "Arduino Uno R3, Mega 2560, Nano · ESP32-S3 · Raspberry Pi Pico, Pico 2 W · NUCLEO-F446RE · Nano 33 BLE Sense, Nano 33 IoT · and more"
@@ -428,7 +612,29 @@
         "kind": "Robot controllers",
         "list": "SPEL+-style programs for SCARA and six-axis arms"
       },
-      "note": "Everything here runs in the browser. Writing to a real board needs the desktop app or the neuron CLI."
+      "note": "Everything on this page runs in the browser. Writing to a real board needs the desktop app or the neuron CLI."
+    },
+    "safety": {
+      "title": "A design aid, not a safety system",
+      "body": "SYNAPSE Studio checks and simulates your program, but it is not certified to IEC 61508 or ISO 13849. A hardwired emergency stop is always the authority, and AI is never in the safety path."
+    },
+    "final": {
+      "title": "Try it now",
+      "body": "Open the virtual lab or start a project. No account, no hardware, nothing to install."
+    },
+    "footer": {
+      "tagline": "Design once. Simulate in 3D. Compile to any machine.",
+      "product": "Product",
+      "projects": "Projects",
+      "editor": "Editor",
+      "lab": "Virtual lab",
+      "resources": "Resources",
+      "source": "Source code",
+      "docs": "Documentation",
+      "license": "License (Apache-2.0)",
+      "status": "Status",
+      "rights": "SYNAPSE Studio · Apache-2.0 · Built for Kiroween 2026",
+      "safety": "Design aid only, not a certified safety tool. A hardwired E-STOP is always the authority."
     },
     "api": {
       "label": "Core API",
@@ -437,9 +643,14 @@
       "onlineLatency": "online ({version}), database {ms} ms",
       "degraded": "degraded",
       "offline": "unreachable (the IDE and the lab still work)"
-    },
-    "footer": {
-      "safety": "Design aid only, not a certified safety tool. A hardwired E-STOP is always the authority."
     }
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "body": "The link may be old or mistyped. Your projects are safe: they are stored in this browser.",
+    "home": "Home page",
+    "projects": "Projects",
+    "lab": "Virtual lab",
+    "hint": "Press Ctrl K anywhere to search for a page or a command."
   }
 }

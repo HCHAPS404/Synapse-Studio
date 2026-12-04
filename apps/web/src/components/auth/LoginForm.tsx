@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { guest, login, logout, useSession, type AuthError } from "@/lib/auth";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { Alert, Button, ButtonLink, Checkbox, PasswordField, TextField } from "@/components/ui";
+import { AuthLayout } from "./AuthLayout";
 import styles from "./auth.module.css";
 
 export function LoginForm() {
@@ -16,15 +17,15 @@ export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [keep, setKeep] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"login" | "guest" | null>(null);
   const [error, setError] = useState<AuthError | null>(null);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    setBusy(true);
+    setBusy("login");
     setError(null);
     const r = await login(email, password, keep);
-    setBusy(false);
+    setBusy(null);
     if (r.ok) router.push("/projects");
     else {
       setError(r.error);
@@ -33,60 +34,75 @@ export function LoginForm() {
   };
 
   const asGuest = async () => {
-    setBusy(true);
+    setBusy("guest");
     setError(null);
     const r = await guest();
-    setBusy(false);
+    setBusy(null);
     // Offline or the server is down: the IDE and the lab still work without an account.
     if (r.ok || r.error === "unreachable" || r.error === "unavailable") router.push("/projects");
     else setError(r.error);
   };
 
-  return (
-    <main className={styles.page}>
-      <div className={styles.card}>
-        <div className={styles.head}>
-          <h1 className="type-ui-24" style={{ margin: 0 }}>SYNAPSE Studio</h1>
-          <ThemeToggle />
+  if (session) {
+    return (
+      <AuthLayout title={t("title")} subtitle={t("signedInAs", { who: session.email ?? t("guest"), role: session.role })}>
+        <div className={styles.stack}>
+          <ButtonLink href="/projects" variant="primary" size="lg" block iconRight="arrow">
+            {t("toProjects")}
+          </ButtonLink>
+          <Button size="lg" block icon="logout" onClick={logout}>
+            {t("logout")}
+          </Button>
         </div>
-        {session ? (
-          <>
-            <p>{t("signedInAs", { who: session.email ?? t("guest"), role: session.role })}</p>
-            <div className={styles.actions}>
-              <Link href="/projects" className="btn-primary" style={{ padding: "6px 12px", borderRadius: 8, textDecoration: "none" }}>
-                {t("toProjects")}
-              </Link>
-              <button onClick={logout}>{t("logout")}</button>
-            </div>
-          </>
-        ) : (
-          <form onSubmit={(e) => void submit(e)} noValidate>
-            <h2 className="type-ui-16">{t("title")}</h2>
-            <label className={styles.field}>
-              {t("email")}
-              <input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={error === "credentials"} />
-            </label>
-            <label className={styles.field}>
-              {t("password")}
-              <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={error === "credentials"} />
-            </label>
-            <label className={styles.check}>
-              <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} /> {t("keep")}
-            </label>
-            {error && <p role="alert">△ {t(`errors.${error}`)}</p>}
-            <div className={styles.actions}>
-              <button type="submit" className="btn-primary" disabled={busy || !email || !password}>
-                {busy ? t("busy") : t("login")}
-              </button>
-              <button type="button" onClick={() => void asGuest()} disabled={busy}>
-                {t("guestButton")}
-              </button>
-            </div>
-            <p className={styles.muted}>{t("noSignup")}</p>
-          </form>
-        )}
-        <p className={styles.muted}>{t("note")}</p>
+      </AuthLayout>
+    );
+  }
+
+  return (
+    <AuthLayout
+      title={t("title")}
+      subtitle={t("subtitle")}
+      footer={
+        <>
+          {t("newHere")} <Link href="/register">{t("createAccount")}</Link>
+        </>
+      }
+    >
+      <form onSubmit={(e) => void submit(e)} noValidate className={styles.stack}>
+        {error && <Alert tone="error">{t(`errors.${error}`)}</Alert>}
+        <TextField
+          label={t("email")}
+          type="email"
+          icon="mail"
+          autoComplete="username"
+          required
+          autoFocus
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          invalid={error === "credentials"}
+        />
+        <PasswordField
+          label={t("password")}
+          showLabel={t("show")}
+          hideLabel={t("hide")}
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          invalid={error === "credentials"}
+        />
+        <Checkbox label={t("keep")} checked={keep} onChange={(e) => setKeep(e.target.checked)} />
+        <Button type="submit" variant="primary" size="lg" block busy={busy === "login"} disabled={busy !== null || !email || !password}>
+          {busy === "login" ? t("busy") : t("login")}
+        </Button>
+      </form>
+      <div className={styles.divider}>
+        <span>{t("or")}</span>
       </div>
-    </main>
+      <Button size="lg" block icon="user" busy={busy === "guest"} disabled={busy !== null} onClick={() => void asGuest()}>
+        {t("guestButton")}
+      </Button>
+      <p className={styles.hint}>{t("guestHint")}</p>
+    </AuthLayout>
   );
 }

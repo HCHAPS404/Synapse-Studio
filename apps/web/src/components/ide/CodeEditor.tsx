@@ -3,16 +3,46 @@
 // Code editor (W-R5): Monaco with Neuron highlighting, diagnostics from the compiler
 // WASM (same NE#### codes as `neuron check`), hover, and format on Shift+Alt+F.
 // Monaco is served from /monaco/vs (copied at build time), so it works offline.
-import Editor, { loader, type OnMount } from "@monaco-editor/react";
+import Editor, { loader, type BeforeMount, type OnMount } from "@monaco-editor/react";
 import { useCallback, useEffect, useRef } from "react";
 import type * as Monaco from "monaco-editor";
 import { byteOffset, checkFiles, format, hover, type Diagnostic } from "@/compiler/client";
+import { tokenColor } from "@/lib/tokens";
+import { useTheme, type Theme } from "@/lib/theme";
 import { NEURON_ID, registerNeuron } from "./neuronLanguage";
 
 loader.config({ paths: { vs: "/monaco/vs" } });
 
 const CHECK_DELAY_MS = 300;
+const THEME = "synapse";
 let providersRegistered = false;
+
+/** Monaco theme on the design tokens (opaque colours only: Monaco needs hex). */
+function defineTheme(monaco: typeof Monaco, theme: Theme) {
+  const dark = theme === "dark";
+  const c = (name: string, fallback: string) => {
+    const v = tokenColor(name, fallback);
+    return v.startsWith("#") ? v : fallback;
+  };
+  monaco.editor.defineTheme(THEME, {
+    base: dark ? "vs-dark" : "vs",
+    inherit: true,
+    rules: [],
+    colors: {
+      "editor.background": c("color-bg-canvas", dark ? "#0a0e13" : "#eef1f4"),
+      "editorGutter.background": c("color-bg-canvas", dark ? "#0a0e13" : "#eef1f4"),
+      "editor.lineHighlightBackground": c("color-bg-hover", dark ? "#1d262f" : "#e9edf1"),
+      "editor.lineHighlightBorder": c("color-bg-hover", dark ? "#1d262f" : "#e9edf1"),
+      "editorLineNumber.foreground": c("color-text-disabled", dark ? "#6f7c89" : "#8a95a1"),
+      "editorLineNumber.activeForeground": c("color-text-secondary", dark ? "#a3b0bd" : "#3e4c5a"),
+      "editorCursor.foreground": c("color-accent-default", dark ? "#45d0c1" : "#097368"),
+      "editorWidget.background": c("color-bg-overlay", dark ? "#212b35" : "#ffffff"),
+      "editorWidget.border": c("color-border-subtle", dark ? "#212a34" : "#e0e5ea"),
+      "editorHoverWidget.background": c("color-bg-overlay", dark ? "#212b35" : "#ffffff"),
+      "editorHoverWidget.border": c("color-border-subtle", dark ? "#212a34" : "#e0e5ea"),
+    },
+  });
+}
 
 function severity(monaco: typeof Monaco, s: string): Monaco.MarkerSeverity {
   if (s === "error") return monaco.MarkerSeverity.Error;
@@ -70,6 +100,15 @@ export function CodeEditor({
   const contextRef = useRef(context);
   const hideRef = useRef(hide);
   const decorations = useRef<string[]>([]);
+  const theme = useTheme();
+  // The editor follows the dark/light switch.
+  useEffect(() => {
+    const monaco = monacoRef.current;
+    if (!monaco) return;
+    defineTheme(monaco, theme);
+    monaco.editor.setTheme(THEME);
+  }, [theme]);
+  const beforeMount: BeforeMount = (monaco) => defineTheme(monaco, theme);
   useEffect(() => {
     report.current = onDiagnostics;
     contextRef.current = context;
@@ -141,15 +180,19 @@ export function CodeEditor({
   return (
     <Editor
       height="100%"
-      theme="vs-dark"
+      theme={THEME}
       defaultLanguage="plaintext"
       path={file}
       value={value}
       onChange={(v) => onChange(v ?? "")}
+      beforeMount={beforeMount}
       onMount={onMount}
       options={{
         ariaLabel,
-        fontSize: 14,
+        fontSize: 13.5,
+        lineHeight: 22,
+        padding: { top: 10 },
+        renderLineHighlight: "all",
         minimap: { enabled: false },
         glyphMargin: true,
         tabSize: 2,
