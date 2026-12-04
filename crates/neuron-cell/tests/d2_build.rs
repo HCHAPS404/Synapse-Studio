@@ -107,7 +107,7 @@ fn backend_limits_in_the_bottling_cell_are_reported_per_device() {
         .filter(|p| p.extension().is_some_and(|x| x == "neuron"))
         .collect();
     files.sort();
-    let sources = files
+    let sources: Vec<SourceFile> = files
         .iter()
         .map(|f| {
             file(&format!(
@@ -116,7 +116,19 @@ fn backend_limits_in_the_bottling_cell_are_reported_per_device() {
             ))
         })
         .collect();
-    let e = run(sources).unwrap_err();
+    // The top-level examples hold more than one cell; this test is about the bottling
+    // cell, which places modules of other files. Select its plan by name rather than by
+    // position so that adding another example cell does not change which plan is built.
+    let a = analyze(sources.clone(), None, &SemaOptions::default());
+    assert!(a.errors().next().is_none(), "{}", a.render());
+    let nir = a.nir.clone().unwrap();
+    let lib = Library::builtin().unwrap();
+    let plan = partition(&nir, &lib)
+        .unwrap()
+        .into_iter()
+        .find(|p| p.cell == "BottlingLine")
+        .expect("the bottling cell is in the examples package");
+    let e = build(&plan, &nir, &sources, &lib).unwrap_err();
     assert!(
         e.iter().all(|d| ["NE0610", "NE0804"].contains(&d.code)),
         "{e:?}"

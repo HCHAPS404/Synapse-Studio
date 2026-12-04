@@ -83,6 +83,7 @@ fn check_passes_every_corpus_cell_and_prints_the_summary() {
         "x02_robot_zone",
         "x03_cycle_sequence",
         "x04_event_from_fpga",
+        "x05_yaskawa_cell",
     ] {
         let t = ok(&["cell", "check", &format!("{X}/{f}.neuron")]);
         assert!(t.contains("devices") && t.contains("verify:"), "{f}:\n{t}");

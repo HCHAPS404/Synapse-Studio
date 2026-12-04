@@ -47,7 +47,7 @@ fn every_cell_device_has_a_manifest() {
         })
         .collect();
     cells.sort_by(|a, b| a.0.cmp(&b.0));
-    assert_eq!(cells.len(), 4, "the corpus has four cells");
+    assert_eq!(cells.len(), 5, "the corpus has five cells");
     // The bottling cell places modules of other files, so the whole package is loaded.
     cells.push((
         "bottling_line".into(),
