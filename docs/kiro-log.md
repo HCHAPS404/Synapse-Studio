@@ -1584,3 +1584,20 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Lessons:** three separate deploy bugs, each found from a build log and verified by
   rebuilding the exact context locally. CI builds the compiler WASM but not the web app,
   so the Next.js build must be checked locally.
+
+## 2026-12-04 · Task H1 (AI provider layer)
+- **Kiro features:** spec-driven development (`.kiro/specs/ai-assistant/`, H-R1/H-R5),
+  steering (secrets only from the env, never logged; AI never on the safety path).
+- **Produced:** `services/core/src/synapse_core/ai/` with a `Provider` protocol, an
+  OpenAI-compatible HTTP provider (Meta `api.meta.ai/v1`, Neon Gateway, any OpenAI-shaped
+  API), a `DisabledProvider` for classic mode, and a `provider_for` factory (server,
+  bring-your-own one-shot key, or disabled). Settings `SYNAPSE_AI_*`. Codes `NE1301`
+  (not configured) and `NE1302` (request failed) in `docs/errors/ai.md`, chapter 10 and
+  `neuron explain`.
+- **Results:** 10 Python tests with a fake httpx transport (request shape, bearer auth,
+  4xx/5xx/timeout → NE1302, disabled → NE1301, factory modes, and a test that the key
+  never appears in logs); ruff clean; the Rust catalogue and explain tests pass with the
+  new NE13xx codes.
+- **Lessons:** the existing log-redaction filter already masks bearer tokens, so the key
+  is safe without extra work; the provider is deterministic (temperature 0) because the
+  compiler, not sampling luck, decides whether a proposal is correct.

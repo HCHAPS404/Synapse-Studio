@@ -6,8 +6,8 @@ and H4 are stretch. The provider key is a server env var, never in the repo or l
 
 | Id | Task | Requirements | Needs a real model | Status |
 |---|---|---|---|---|
-| H1.1 | `synapse_core/ai/` package: settings (`SYNAPSE_AI_*`), `Provider` protocol, `OpenAICompatibleProvider` (httpx), `DisabledProvider`, `provider_for` factory; `NE1301`/`NE1302` and `docs/errors/ai.md`; log redaction of the key | H-R1, H-R5 | no (fake transport) | open |
-| H1.2 | Unit tests of each provider with a fake transport: OpenAI-compatible request shape, timeout/4xx/5xx → `NE1302`, disabled → `NE1301`, key never logged | H-R1, H-R5 | no | open |
+| H1.1 | `synapse_core/ai/` package: settings (`SYNAPSE_AI_*`), `Provider` protocol, `OpenAICompatibleProvider` (httpx), `DisabledProvider`, `provider_for` factory; `NE1301`/`NE1302` and `docs/errors/ai.md`; log redaction of the key | H-R1, H-R5 | no (fake transport) | done |
+| H1.2 | Unit tests of each provider with a fake transport: OpenAI-compatible request shape, timeout/4xx/5xx → `NE1302`, disabled → `NE1301`, key never logged | H-R1, H-R5 | no | done |
 | H2.1 | Context assembly (`context.py`): grammar summary, dialect cheat-sheet, curated corpus examples, error catalogue, units/safety reminders; deterministic, token-budgeted | H-R4 | no | open |
 | H2.2 | `extract_code_block` and the verify-and-repair loop (`assistant.py`) over the existing compile runner (`neuron check`); bounded attempts; returns verified yes/no with diagnostics | H-R3 | no (fake provider + real runner) | open |
 | H2.3 | `POST /v1/ai/propose`: Pydantic request/response, auth + rate limit + guest quota, modes (classic/assistant/bring-your-own), audit row without the key; `NE1303` wiring | H-R2, H-R5, H-R6 | no | open |

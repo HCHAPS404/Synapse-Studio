@@ -29,6 +29,9 @@ class ErrorCode(StrEnum):
     DEPLOYMENT_BLOCKED = "NE1110"
     DEVICE_OFFLINE = "NE1111"
     PROFILE_INVALID = "NE1112"
+    AI_NOT_CONFIGURED = "NE1301"
+    AI_REQUEST_FAILED = "NE1302"
+    AI_UNVERIFIED = "NE1303"
 
 
 DEFAULT_STATUS: dict[ErrorCode, int] = {
@@ -44,6 +47,9 @@ DEFAULT_STATUS: dict[ErrorCode, int] = {
     ErrorCode.DEPLOYMENT_BLOCKED: 409,
     ErrorCode.DEVICE_OFFLINE: 409,
     ErrorCode.PROFILE_INVALID: 422,
+    ErrorCode.AI_NOT_CONFIGURED: 503,
+    ErrorCode.AI_REQUEST_FAILED: 502,
+    ErrorCode.AI_UNVERIFIED: 422,
 }
 
 _HTTP_TO_CODE: dict[int, ErrorCode] = {
