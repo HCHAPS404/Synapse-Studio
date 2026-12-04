@@ -1672,3 +1672,45 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Results:** 131 web tests, typecheck, lint and `next build` green. In the browser:
   tabs `Code | Pin configurator`, no WebGL canvas on the pinout, and a blink run reports
   "led changed 21 times" and "Run finished at 10 s".
+
+## 2026-12-04 · Task H1 (AI provider layer)
+- **Kiro features:** spec-driven development (`.kiro/specs/ai-assistant/`, H-R1/H-R5),
+  steering (secrets only from the env, never logged; AI never on the safety path).
+- **Produced:** `services/core/src/synapse_core/ai/` with a `Provider` protocol, an
+  OpenAI-compatible HTTP provider (Meta `api.meta.ai/v1`, Neon Gateway, any OpenAI-shaped
+  API), a `DisabledProvider` for classic mode, and a `provider_for` factory (server,
+  bring-your-own one-shot key, or disabled). Settings `SYNAPSE_AI_*`. Codes `NE1301`
+  (not configured) and `NE1302` (request failed) in `docs/errors/ai.md`, chapter 10 and
+  `neuron explain`.
+- **Results:** 10 Python tests with a fake httpx transport (request shape, bearer auth,
+  4xx/5xx/timeout → NE1302, disabled → NE1301, factory modes, and a test that the key
+  never appears in logs); ruff clean; the Rust catalogue and explain tests pass with the
+  new NE13xx codes.
+- **Lessons:** the existing log-redaction filter already masks bearer tokens, so the key
+  is safe without extra work; the provider is deterministic (temperature 0) because the
+  compiler, not sampling luck, decides whether a proposal is correct.
+## 2026-12-04 · 3D models published for testing (Martin)
+- **Committed:** the built models of the boards without third-party logos (Arduino Uno R3, Arduino Nano, ESP32-S3 DevKit): `.glb`, pinout data, pinout diagram and board picture, so CI and Vercel serve them (the model folders are not in the repository).
+- **Logos removed, then all 8 published:** the first check found third-party logos on five boards (Arduino logo and website on the Mega; Raspberry Pi logos, a copyright line and real certification IDs on the Pi 5 / Pico / Pico 2 W; Xilinx, Digilent and Analog Devices logos on the Nexys A7) and maker names on chip markings (ATMEL, BROADCOM, Micron, Trxcom, ISSI). They were removed in the board specs of Martin's pipeline (`D:\SYNAPSE\Modelos\_pipeline\boards`, backup `_pipeline.bak-2026-12-04`), and the boards rebuilt (`gen_textures.py`, Blender `build_board.py --only-top`, `gen_pinout.py`) and checked by eye. Part numbers and board names stay (descriptive). Only boards in `LOGO_FREE` (`build-models.mjs`) go into the committed `index.json`.
+
+## 2026-12-04 - Yaskawa training cell model (session I5/I6 prep)
+- **Kiro features:** spec-driven development (`.kiro/specs/yaskawa-cell/requirements.md`,
+  Y-R1..Y-R7), steering (no vendor data copied, generic models, descriptive names only;
+  no safety certification claim, hardwired E-STOP is the authority).
+- **Produced:** a generic `plc` manifest `devices/plcs/yaskawa_mp2600iec.toml`
+  (vendor class `iec_st`, `yaskawa` ST profile, placeholder timing/register numbers),
+  registered in the built-in library (`crates/neuron-cell/src/library.rs`); a cell
+  example `examples/corpus/cell/x05_yaskawa_cell.neuron` placing the MP2600iec with its
+  field-I/O and HMI tags; the characterization note `docs/lab/yaskawa-cell.md` (drive,
+  motor and HMI documented, since the manifest schema has no `drive`/`motor`/`hmi` kind);
+  a read-only discovery script `tools/lab/discover-cell.ps1` (ICMP, TCP connect scan, one
+  optional Modbus function-3 read, never writes to any device); and an isolated
+  experiment folder `lab-yaskawa-iec/` for a future own IEC ST toolchain.
+- **Results:** `neuron cell check x05_yaskawa_cell.neuron` passes; the file is
+  `neuron fmt`-clean; `cargo test -p neuron-cell` (d1_cells, d2_build) and
+  `cargo test -p neuron-cli` (d7_cell, corpus count 4 -> 5) green. `d2_build` was made
+  position-independent: it now selects the bottling-cell plan by name, so adding an
+  example cell no longer shifts which plan the backend-limits test builds.
+- **Pending (human, session I5/I6):** confirm IP/firmware, HMI model and register base,
+  motor nameplate, drive display state, the USB-4750 I/O map, and a safe decoupled jog.
+  Nothing here touches the powered cell.

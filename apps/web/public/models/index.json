@@ -1,0 +1,50 @@
+{
+ "arduino_mega_2560": {
+  "glb": "/models/arduino_mega_2560.glb",
+  "pinout": "/models/arduino_mega_2560.pinout.json",
+  "title": "Arduino Mega 2560 Rev3",
+  "svg": "/models/arduino_mega_2560/pinout.svg"
+ },
+ "arduino_nano": {
+  "glb": "/models/arduino_nano.glb",
+  "pinout": "/models/arduino_nano.pinout.json",
+  "title": "Arduino Nano",
+  "svg": "/models/arduino_nano/pinout.svg"
+ },
+ "arduino_uno_r3": {
+  "glb": "/models/arduino_uno_r3.glb",
+  "pinout": "/models/arduino_uno_r3.pinout.json",
+  "title": "Arduino Uno R3",
+  "svg": "/models/arduino_uno_r3/pinout.svg"
+ },
+ "nexys_a7_100t": {
+  "glb": "/models/nexys_a7_100t.glb",
+  "pinout": "/models/nexys_a7_100t.pinout.json",
+  "title": "Digilent Nexys A7-100T",
+  "svg": "/models/nexys_a7_100t/pinout.svg"
+ },
+ "esp32_s3_devkit": {
+  "glb": "/models/esp32_s3_devkit.glb",
+  "pinout": "/models/esp32_s3_devkit.pinout.json",
+  "title": "ESP32-S3 DevKitC-1 (YD-ESP32-S3 N16R8)",
+  "svg": "/models/esp32_s3_devkit/pinout.svg"
+ },
+ "raspberry_pi_5": {
+  "glb": "/models/raspberry_pi_5.glb",
+  "pinout": "/models/raspberry_pi_5.pinout.json",
+  "title": "Raspberry Pi 5",
+  "svg": "/models/raspberry_pi_5/pinout.svg"
+ },
+ "raspberry_pi_pico": {
+  "glb": "/models/raspberry_pi_pico.glb",
+  "pinout": "/models/raspberry_pi_pico.pinout.json",
+  "title": "Raspberry Pi Pico",
+  "svg": "/models/raspberry_pi_pico/pinout.svg"
+ },
+ "raspberry_pi_pico_2w": {
+  "glb": "/models/raspberry_pi_pico_2w.glb",
+  "pinout": "/models/raspberry_pi_pico_2w.pinout.json",
+  "title": "Raspberry Pi Pico 2 W",
+  "svg": "/models/raspberry_pi_pico_2w/pinout.svg"
+ }
+}

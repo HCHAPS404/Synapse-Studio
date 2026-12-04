@@ -73,6 +73,10 @@ const BUILTIN: &[(&str, &str)] = &[
         include_str!("../../../devices/plcs/generic_iec_plc.toml"),
     ),
     (
+        "plcs/yaskawa_mp2600iec.toml",
+        include_str!("../../../devices/plcs/yaskawa_mp2600iec.toml"),
+    ),
+    (
         "controllers/nucleo_f446re.toml",
         include_str!("../../../devices/controllers/nucleo_f446re.toml"),
     ),

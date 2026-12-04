@@ -1,0 +1,37 @@
+# Yaskawa MP2600iec machine controller (IEC 61131-3, MotionWorks IEC).
+# Modelled generically as the "PLC" of the training cell: it holds the logic/motion
+# program and commands the Sigma-V servopack. A third `iec_st` vendor class next to
+# `generic_iec_plc`. No vendor data copied; register and timing numbers are placeholders
+# confirmed in lab session I5. Names are descriptive only.
+#
+# Not modelled as manifests (the schema has no drive/motor/hmi kind): the SGDV-1R6AE1A
+# servopack, the CGM servomotor and the Weintek HMI. They are described in
+# `.kiro/specs/yaskawa-cell/` and `docs/lab/yaskawa-cell.md`.
+[device]
+name = "yaskawa_mp2600iec"
+kind = "plc"
+dialects = ["plc", "core"]
+backend = "st"
+profile = "yaskawa"
+trust = "generic"
+vendor_class = "iec_st"
+note = """Generic placeholder numbers. Programmed with MotionWorks IEC (not available on \
+the bench as of session planning). Ports observed on the unit: CN11A/CN11B Ethernet, \
+CN3, CN7 (USB/serial), boot DIP switches STOP/SUP/INIT/CONFIG/E-INIT/DHCP. Field I/O on \
+this cell is wired through an Advantech USB-4750 DIO module. Confirm IP, firmware and \
+the real I/O map in session I5."""
+
+[io]
+# Logical IEC addresses; the physical points come from the USB-4750 DIO block on this cell.
+digital_in = { prefix = "%IX", volts = 24.0, kind = "sink" }
+digital_out = { prefix = "%QX", volts = 24.0, max_ma = 500 }
+memory = { prefix = "%MW" }
+
+[timing]
+scan_min = "2 ms"
+modbus_tcp = { transport = "3 ms", jitter = "1 ms" }
+zero_hop = { transport = "2 ms", jitter = "1 ms" }
+
+[safety]
+# Advisory only; the hardwired E-STOP on the panel is the authority.
+safe_state_time = "20 ms"

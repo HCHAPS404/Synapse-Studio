@@ -42,6 +42,24 @@ class Settings(BaseSettings):
         default=None,
         description="Directory of the device manifests; default: the repo `devices/`",
     )
+    # --- AI assistant (Phase H). The key stays on the server; never in the repo or logs.
+    ai_mode: str = Field(default="classic", description="classic (no AI) | assistant")
+    ai_base_url: str | None = Field(
+        default=None, description="OpenAI-compatible base URL, e.g. https://api.meta.ai/v1"
+    )
+    ai_api_key: SecretStr | None = Field(default=None, description="Server AI key (never logged)")
+    ai_model: str = Field(default="muse-ember", description="Default model for the assistant")
+    ai_heavy_model: str | None = Field(
+        default=None, description="Stronger model for retries/hard tasks (e.g. muse-spark-1.3)"
+    )
+    ai_max_attempts: int = Field(
+        default=3, ge=1, le=6, description="Verify-and-repair attempts before giving up"
+    )
+    ai_max_output_tokens: int = Field(default=1536, ge=128, le=8192)
+    ai_context_token_budget: int = Field(
+        default=20000, ge=2000, description="Prompt budget for the assembled Neuron context"
+    )
+    ai_timeout_s: float = Field(default=60.0, gt=0, le=300)
     jwt_secret: SecretStr | None = Field(
         default=None,
         description="HMAC secret for guest tokens (E2.8) and JWTs (E3); required in production",

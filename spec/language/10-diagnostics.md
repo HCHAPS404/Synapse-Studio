@@ -34,6 +34,7 @@ error[NE0201]: cannot add a length to a duration
 | NE10xx | translation between languages (emitters, importers, state-table kernels) |
 | NE11xx | services: Core API and Edge Daemon (never emitted by the compiler) |
 | NE12xx | Synapse Engine and digital twin (never emitted by the compiler) |
+| NE13xx | AI assistant (never emitted by the compiler) |
 
 ## 10.2 Initial catalogue
 
@@ -138,6 +139,9 @@ error[NE0201]: cannot add a length to a duration
 | NE1203 | engine: rewind target outside the history |
 | NE1204 | engine: device cannot be snapshotted |
 | NE1205 | engine: invalid scene file |
+| NE1301 | ai: assistant not configured |
+| NE1302 | ai: request to the provider failed |
+| NE1303 | ai: proposal did not pass `neuron check` within the attempt budget |
 
 ## 10.3 Initial lints
 

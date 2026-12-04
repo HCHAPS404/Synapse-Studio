@@ -1,0 +1,22 @@
+## Yaskawa training cell (bench rig, session I5/I6).
+##
+## Models the part Neuron can target today: the MP2600iec controller (the "PLC") with
+## its field I/O and the tags the Weintek HMI reads over Modbus TCP. The HMI is a tag
+## client, not a device manifest (the manifest schema has no `hmi` kind), so it appears
+## here only as the destination of the exported tag list, documented in
+## `.kiro/specs/yaskawa-cell/` and `docs/lab/yaskawa-cell.md`. The SGDV servopack and the
+## CGM motor are the controller's motion axis, also documented there.
+##
+## Generic placeholder timing until lab session I1/I5 measures the real cell.
+cell YaskawaCell
+  device plc: yaskawa_mp2600iec @ ip(192.168.1.1)
+
+  ## Operator inputs and lamps wired through the Advantech USB-4750 (I-1..I-15, outputs).
+  tag start_cmd: bool @ plc.%IX0.0
+  tag stop_cmd: bool @ plc.%IX0.1
+  tag run_lamp: bool @ plc.%QX0.0
+
+  ## Tags the Weintek HMI reads/writes over Modbus TCP (holding registers).
+  tag setpoint: u16 @ plc.%MW10
+  tag actual_speed: u16 @ plc.%MW11
+  tag fault_code: u16 @ plc.%MW12
