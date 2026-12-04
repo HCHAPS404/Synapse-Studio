@@ -1,0 +1,26 @@
+# Design: the 3D lab bench
+
+- **Files.** `system.bench.json` `{version: 1, items: {<id>: {x, z, rot}}}` in metres on
+  the bench (x right, z towards the user) and degrees about the vertical. Devices and
+  parts are keyed by id; an item without a position gets a free spot (devices at the
+  back, parts at the front). Parts and wires stay in `system.parts.json` (P-R11), links
+  in `system.neuron`, so the diagram keeps working unchanged.
+- **Parts.** `PartKind` gains `limit` (digital source), `temp`, `light`, `distance`
+  (analog sources set by an environment value), `relay` and `motor` (driven). A sensor
+  action stores the ADC code the program reads; the bench shows the environment value.
+- **Wiring.** The inspector lists the device's pins (board pins with their `io` name
+  when used). Choosing a pin without an `io` line writes one with `setIo` (pin
+  configurator, W-R3 v2) and wires the part to that port.
+- **View.** React Three Fiber: a bench table, items as GLB boards (`loadBoardModel`) or
+  generic meshes, cables as tubes along a raised curve from the part to the board pin
+  (`pin_<label>` node of the model) or the device centre. Dragging raycasts the bench
+  plane; the orbit controls pause while dragging (disabled in the grab handler itself).
+- **Scale and camera.** The bench is 1.0 × 0.6 m with a 5 cm grid. Footprints are
+  130 mm for devices and 50 mm for parts (30 mm module plates), and the layout uses them.
+  The camera frames the bounding box of all items from the front, about 50° above the
+  bench: on load, after a click-add, and on F or the toolbar button.
+- **Run.** `simulateSystem` for 30 s, played in real time; each action re-runs from the
+  start with all actions (as the diagram does).
+- **Components.** `lib/bench.ts` (layout, library, conversions, roles),
+  `components/lab/bench/BenchView.tsx` (page), `BenchScene.tsx` (canvas),
+  `models.tsx` (meshes), `bench.module.css`; `system/LabFromQuery.tsx` switches views.

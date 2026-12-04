@@ -21,7 +21,19 @@ export interface PartData extends Record<string, unknown> {
 }
 
 const LED_COLOR: Record<string, string> = { red: "#e5484d", green: "#30a46c", yellow: "#f5d90a", blue: "#3e63dd" };
-const ICON: Record<string, string> = { led: "◉", button: "⏺", switch: "⇆", pot: "⟳", buzzer: "♪" };
+const ICON: Record<string, string> = {
+  led: "◉",
+  button: "⏺",
+  switch: "⇆",
+  pot: "⟳",
+  buzzer: "♪",
+  limit: "⊣",
+  temp: "°",
+  light: "☼",
+  distance: "↔",
+  relay: "⎍",
+  motor: "⚙",
+};
 
 export function PartNode({ data, selected }: NodeProps<Node<PartData>>) {
   const t = useTranslations("system.parts");
@@ -53,6 +65,23 @@ export function PartNode({ data, selected }: NodeProps<Node<PartData>>) {
           />
         )}
         {part.kind === "buzzer" && <span className={styles.muted}>{on ? `♪ ${t("beeping")}` : t("silent")}</span>}
+        {part.kind === "limit" && (
+          <button className="nodrag" disabled={!live} aria-pressed={on} onClick={() => data.onToggle(part.id)}>
+            {on ? t("on") : t("off")}
+          </button>
+        )}
+        {(part.kind === "temp" || part.kind === "light" || part.kind === "distance") && (
+          <input
+            className="nodrag"
+            type="range"
+            min={0}
+            max={POT_MAX}
+            disabled={!live}
+            value={Number(value ?? 0)}
+            aria-label={t(`kind.${part.kind}`)}
+            onChange={(e) => data.onPot(part.id, Number(e.target.value))}
+          />
+        )}
         {part.kind === "button" && (
           <button className="nodrag" disabled={!live} onClick={() => data.onPress(part.id)}>
             {t("press")}

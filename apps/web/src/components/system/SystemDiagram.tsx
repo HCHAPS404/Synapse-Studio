@@ -41,7 +41,8 @@ import { runFiles } from "@/compiler/client";
 import { useDetails } from "@/lib/details";
 import { useTheme } from "@/lib/theme";
 import { AppHeader } from "@/components/shell/AppHeader";
-import { Button, ButtonLink } from "@/components/ui";
+import { Button, ButtonLink, Segmented } from "@/components/ui";
+import { useRouter } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { linkValueAt, simulateSystem, valueAt, type Runner, type SimResult } from "@/lib/systemSim";
 import styles from "./system.module.css";
@@ -152,9 +153,11 @@ interface Pending {
 
 export function SystemDiagram({ projectId }: { projectId: string }) {
   const t = useTranslations("system");
+  const tb = useTranslations("bench");
   const tx = useTranslations("explorer");
   const tk = useTranslations("projects.kinds");
   const theme = useTheme();
+  const router = useRouter();
   const [project, setProject] = useState<Project | null>(null);
   const [targets, setTargets] = useState<TargetIndex | null>(null);
   const [missing, setMissing] = useState(false);
@@ -469,6 +472,15 @@ export function SystemDiagram({ projectId }: { projectId: string }) {
         ]}
       />
       <div className={styles.toolbar} role="toolbar" aria-label={t("canvas")}>
+        <Segmented
+          label={tb("view")}
+          value="diagram"
+          onChange={(v) => v === "bench" && router.push(`/lab?project=${encodeURIComponent(project.id)}`)}
+          options={[
+            { value: "bench", label: tb("viewBench"), icon: "cube" },
+            { value: "diagram", label: tb("viewDiagram"), icon: "system" },
+          ]}
+        />
         <ButtonLink href={`/ide?project=${encodeURIComponent(project.id)}`} size="sm" variant="ghost" icon="code">
           {t("backToCode")}
         </ButtonLink>
@@ -547,7 +559,7 @@ export function SystemDiagram({ projectId }: { projectId: string }) {
           )}
           <h2 className={styles.heading}>{t("parts.title")}</h2>
           <div className={styles.palette}>
-            {(["led", "button", "switch", "pot", "buzzer"] as const).map((k) => (
+            {(["led", "button", "switch", "pot", "buzzer", "limit", "temp", "light", "distance", "relay", "motor"] as const).map((k) => (
               <button key={k} onClick={() => addComponent(k)}>
                 + {t(`parts.kind.${k}`)}
               </button>

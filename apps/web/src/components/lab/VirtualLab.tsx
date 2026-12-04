@@ -12,7 +12,10 @@ import { useDetails } from "@/lib/details";
 import { useTranslations } from "next-intl";
 import { Icon, type IconName } from "@/components/Icon";
 import { AppHeader } from "@/components/shell/AppHeader";
-import { Alert, Badge, IconButton, PanelHeader } from "@/components/ui";
+import { Alert, Badge, Button, IconButton, PanelHeader } from "@/components/ui";
+import { useRouter } from "next/navigation";
+import { createProject, saveProject } from "@/lib/projects";
+import { loadTargets } from "@/lib/targets";
 import { useCommands, type Command } from "@/lib/commands";
 import { useWebGL } from "@/lib/webgl";
 import { useTokenColor } from "@/lib/tokens";
@@ -161,7 +164,43 @@ export function LabWithScenes({ scenes }: { scenes: SceneChoice[] }) {
       </select>
     </label>
   );
-  return <VirtualLab key={choice.file} scene={choice.file} camera={choice.camera} sceneName={tl(`scenes.${choice.id}`)} picker={picker} />;
+  return (
+    <VirtualLab
+      key={choice.file}
+      scene={choice.file}
+      camera={choice.camera}
+      sceneName={tl(`scenes.${choice.id}`)}
+      picker={picker}
+      actions={<NewBench />}
+    />
+  );
+}
+
+/** One click from the demo scenes to an empty 3D bench (lab-bench B-R8). */
+function NewBench() {
+  const t = useTranslations("bench");
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button
+      size="sm"
+      variant="primary"
+      icon="plus"
+      busy={busy}
+      onClick={() => {
+        setBusy(true);
+        void loadTargets()
+          .then(async (targets) => {
+            const p = createProject(t("newName"), "system", [], targets);
+            await saveProject(p);
+            router.push(`/lab?project=${encodeURIComponent(p.id)}`);
+          })
+          .finally(() => setBusy(false));
+      }}
+    >
+      {t("newBench")}
+    </Button>
+  );
 }
 
 export function VirtualLab({
@@ -169,11 +208,13 @@ export function VirtualLab({
   camera = [0.15, 0.12, 0.18],
   sceneName,
   picker,
+  actions,
 }: {
   scene: string;
   camera?: [number, number, number];
   sceneName?: string;
   picker?: ReactNode;
+  actions?: ReactNode;
 }) {
   const twin = useRef<Twin | null>(null);
   const [clock] = useState(() => new SimClock());
@@ -275,7 +316,7 @@ export function VirtualLab({
 
   return (
     <div className={styles.frame}>
-    <AppHeader current="lab" crumbs={[{ label: t("title") }, ...(sceneName ? [{ label: sceneName }] : [])]} />
+    <AppHeader current="lab" crumbs={[{ label: t("title") }, ...(sceneName ? [{ label: sceneName }] : [])]} actions={actions} />
     <main className={styles.body}>
       <section aria-label={t("view")} className={styles.viewport}>
         <div className={styles.toolbar} role="toolbar" aria-label={t("controls")}>

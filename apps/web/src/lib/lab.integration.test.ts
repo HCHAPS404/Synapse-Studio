@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { SENSORS } from "@/lib/bench";
 import type { Project } from "@/lib/projects";
 import { press, scenarios, type PartsFile } from "@/lib/parts";
 import { simulateSystem, valueAt, type Runner } from "@/lib/systemSim";
@@ -57,5 +58,57 @@ describe.skipIf(!existsSync(wasm) || !existsSync(glue))("lab with the real compi
     expect(valueAt(r.events.uno, "led", 0.5e9)).not.toBe("true");
     expect(valueAt(r.events.uno, "led", 1.5e9)).toBe("true");
     expect(valueAt(r.events.uno, "led", 2.5e9)).toBe("false");
+  });
+
+  // Bench sensors (lab-bench B-R6, B-R7): the environment the user sets reaches the
+  // program as the ADC code, and the program's output follows it.
+  it("a temperature sensor above 30 °C switches the fan on", async () => {
+    const neuron = await import(/* @vite-ignore */ glue);
+    await neuron.default({ module_or_path: readFileSync(wasm) });
+    const run: Runner = async (files, endNs, scenario) => {
+      const r = JSON.parse(neuron.run(JSON.stringify(files), endNs, scenario || undefined));
+      return r.ok ? { ok: true, events: r.events } : { ok: false, message: r.error.message };
+    };
+    const project: Project = {
+      id: "p",
+      name: "bench",
+      created: 0,
+      updated: 0,
+      devices: [{ id: "uno", kind: "mcu", type: "arduino_uno_r3" }],
+      folders: [],
+      files: {
+        "src/uno.neuron": [
+          "module uno for mcu on arduino_uno_r3",
+          "io temp: adc(resolution: 10) @ A0",
+          "io fan: gpio.output @ D7",
+          "task control every 100 ms (prio 1):",
+          `  fan.write(temp.read() > ${SENSORS.temp.toCode(30)})`,
+          "",
+          "safety:",
+          "  safe_state:",
+          "    fan.write(false)",
+          "",
+        ].join("\n"),
+      },
+    };
+    const parts: PartsFile = {
+      version: 1,
+      parts: [
+        { id: "temp", kind: "temp", x: 0, y: 0 },
+        { id: "fan", kind: "motor", x: 0, y: 0 },
+      ],
+      wires: [
+        { from: { node: "temp", port: "out" }, to: { node: "uno", port: "temp" } },
+        { from: { node: "uno", port: "fan" }, to: { node: "fan", port: "in" } },
+      ],
+    };
+    const actions = [
+      { t_ns: 0, part: "temp", value: String(SENSORS.temp.toCode(25)) },
+      { t_ns: 1e9, part: "temp", value: String(SENSORS.temp.toCode(40)) },
+    ];
+    const r = await simulateSystem(project, 2e9, run, scenarios(parts, actions));
+    expect(r.errors).toEqual([]);
+    expect(valueAt(r.events.uno, "fan", 0.5e9)).not.toBe("true");
+    expect(valueAt(r.events.uno, "fan", 1.5e9)).toBe("true");
   });
 });

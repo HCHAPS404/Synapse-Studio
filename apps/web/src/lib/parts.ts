@@ -3,7 +3,20 @@
 // cell links devices only. The user's actions during a simulation (press, toggle, turn)
 // become scenario inputs of the device the component is wired to.
 
-export type PartKind = "led" | "button" | "switch" | "pot" | "buzzer";
+export type PartKind =
+  | "led"
+  | "button"
+  | "switch"
+  | "pot"
+  | "buzzer"
+  // 3D lab bench (lab-bench B-R2): a limit switch, sensors set by their environment,
+  // and driven actuators.
+  | "limit"
+  | "temp"
+  | "light"
+  | "distance"
+  | "relay"
+  | "motor";
 
 export interface Part {
   id: string;
@@ -38,9 +51,15 @@ export const PARTS = "system.parts.json";
 export const PART_PINS: Record<PartKind, { pin: "in" | "out"; analog: boolean }> = {
   led: { pin: "in", analog: false },
   buzzer: { pin: "in", analog: false },
+  relay: { pin: "in", analog: false },
+  motor: { pin: "in", analog: false },
   button: { pin: "out", analog: false },
   switch: { pin: "out", analog: false },
+  limit: { pin: "out", analog: false },
   pot: { pin: "out", analog: true },
+  temp: { pin: "out", analog: true },
+  light: { pin: "out", analog: true },
+  distance: { pin: "out", analog: true },
 };
 
 /** How long a click on a push button holds it down. */

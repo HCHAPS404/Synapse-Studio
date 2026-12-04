@@ -169,7 +169,7 @@ on this phase.
 | F5 | Physics | Rigid bodies with contacts and friction, conveyors, grippers; Rapier as test oracle only | F1 | 19–24 nov | 🚧 conveyor with contact (no overlap) and stoppers, gripper, gravity drop (1-D, exact, tested); 3-D rigid bodies (F5.2) not started |
 | F6 | Pneumatics, drives, sensors, electrical | Cylinders/valves/reed switches, DC/stepper/servo, optical/inductive/ADC sensors, rule-based electrical model | F1 | 22–25 nov | ✅ cylinders, DC/stepper/servo, optical/inductive/distance sensors, ADC, thermal body, transducer, threshold switch, encoder (hand-computed tests); electrical model left to the cell compiler (`NE0801`) |
 | F7 | Virtual devices (with Hell) | PLC (ST subset), robot (SPEL+ core), FPGA (Verilog subset), MCU (B6 simulators), bus; fidelity badges | F2, A10, B6, C2, C3 | 24–29 nov | ⬜ |
-| F8 | Scenarios | Bottling cell (route A), legacy Ladder import (B), FPGA master + robot (C), bare-metal debug (D); free builder; fault injection | F3–F7 | 23–28 nov | ⬜ |
+| F8 | Scenarios | Bottling cell (route A), legacy Ladder import (B), FPGA master + robot (C), bare-metal debug (D); free builder; fault injection | F3–F7 | 23–28 nov | 🚧 4 dec: free builder as a 3D lab bench (spec `lab-bench`): any board, PLC, robot, host and part from a library, placed, wired to pins (writes the `io` line) and run with the system simulator; sensors set by environment value. Scenarios A–D and fault injection open |
 | F9 | Recording and replay | Replays of real lab sessions on top of the twin | F8, E6 | 27–29 nov | ⬜ |
 
 ---
@@ -183,7 +183,7 @@ on this phase.
 | G3 | Text editor | Monaco with Neuron grammar, diagnostics from the WASM compiler, formatter | G2, E1 | 19–21 nov | ⬜ |
 | G4 | Graphical views | Blocks, FSM/GRAFCET, Ladder (bidirectional with text, property VIEW-1), chip/pin view, clock tree | G3, A9, B1 | 20–26 nov | ⬜ |
 | G5 | Inspectors | Generated code with source maps (running line highlighted), bus monitor, scope/plotter, timing diagram | G4, F7 | 24–28 nov | ⬜ |
-| G6 | Virtual lab for judges | "Try the virtual lab" without login, guided 3-minute tour, live-hardware indicator, offline | F8, G5 | 26–30 nov | ⬜ |
+| G6 | Virtual lab for judges | "Try the virtual lab" without login, guided 3-minute tour, live-hardware indicator, offline | F8, G5 | 26–30 nov | 🚧 4 dec: `/lab` demo scenes, sensor bench and "New bench" (3D bench, no login, runs in the browser). Guided tour and live-hardware indicator open |
 | G7 | Desktop app | DG-1 (Tauri vs Qt) on 24 nov, then USB/serial flashing and embedded daemon; Windows/Linux installers | G2, E5 | 24–30 nov | ⬜ |
 | G8 | Android remote control | Kotlin Multiplatform: cells, telemetry, settings, supplementary E-STOP, 3D viewer; APK in Releases | E4 | 26–30 nov | ⬜ |
 

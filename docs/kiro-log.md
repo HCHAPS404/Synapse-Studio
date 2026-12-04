@@ -1633,3 +1633,30 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   `targets/fpga/nexys_a7_100t.fpga.toml`; Artix-7 35T and iCE40 have no 3D model.
 - **Results:** 17 model tests (2 proptests) and 13 scene API tests green, clippy clean;
   125 web tests, typecheck, lint and `next build` green.
+## 2026-12-04 · 3D lab bench: place, wire and run any device and part (Martin)
+- **Kiro features:** spec-first (`.kiro/specs/lab-bench/`, B-R1..B-R9), property-based
+  tests (fast-check) for the layout and the sensor conversions, an end-to-end test with
+  the real compiler WASM, and real mouse drags plus scripted flows in Qt WebEngine to
+  check the bench, the run and the view switch.
+- **Bench:** `/lab?project=<id>` opens a 3D bench (the diagram stays one click away,
+  `&view=diagram`, same files). Library: every board in `targets/`, the PLC, robot and
+  host manifests, inputs (button, switch, potentiometer, limit switch), outputs (LED,
+  buzzer, relay, DC motor) and sensors (temperature, light, distance); click or drag to
+  add. Boards use their GLB model; other devices and parts are generic models without
+  vendor marks. Drag, rotate, remove, arrow keys, F to frame; positions in
+  `system.bench.json`.
+- **Wiring:** the inspector wires a part to a pin; a pin without an `io` line gets one
+  with the role the part needs (checked: a button on D2 writes
+  `io button: gpio.input(pull: up) @ D2`). Cables end on the pin of the board model.
+- **Run:** the system simulator of the diagram (reference interpreter, parts as
+  scenario inputs); press buttons on the bench, flip switches, set knobs and sensor
+  environments (°C, lux, cm, converted to 10-bit ADC codes); LEDs glow, motors spin,
+  digital-high cables light. `/lab` has "New bench".
+- **Results:** 131 web tests, 2 of them with the real compiler (button toggles LED;
+  a temperature over 30 °C switches a fan), typecheck, lint and `next build` green; en/es
+  message keys match. Checked in the browser: Uno + button + LED + temperature sensor
+  wired and run without errors; PLC, robot, host and Nexys on one bench; drag with a real
+  mouse; diagram view of the same project.
+- **Open:** parts do not collide or fall; robot and PLC are generic until Martin's GLBs
+  are in the repo; sensors are user-set values, not the engine models; one signal cable
+  per part (no power or ground wires).

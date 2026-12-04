@@ -149,7 +149,7 @@ const BOARD_NAMES: Record<string, string> = {
   ice40up5k_breakout: "iCE40 UP5K breakout",
   nexys_a7_100t: "Nexys A7-100T",
 };
-const WORDS: Record<string, string> = { pi: "Pi", iot: "IoT", ble: "BLE", plc: "PLC", io: "I/O", scara: "SCARA", hmi: "HMI" };
+const WORDS: Record<string, string> = { pi: "Pi", iot: "IoT", ble: "BLE", plc: "PLC", io: "I/O", scara: "SCARA", hmi: "HMI", iec: "IEC", "6axis": "6-axis" };
 
 /** `arduino_uno_r3` -> `Arduino Uno R3`, for people who do not read identifiers. */
 export function friendlyName(name: string): string {

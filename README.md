@@ -433,7 +433,10 @@ The whole product works **without any physical machinery**:
   - **B:** legacy Ladder importing.
   - **C:** robot program with an FPGA master.
   - **D:** bare-metal STM32 with step-by-step debugging.
-  - A free builder for custom scenes.
+  - A free builder for custom scenes: the **3D lab bench** (`/lab`, "New bench", built
+    on 4 Dec). It lets you take any board, PLC, robot, host computer, input, output or
+    sensor, place it on a workbench, wire it to a pin and run it in the browser. The
+    system diagram is a second view of the same project.
 - A guided 3-minute tour with fault injection (jam, PLC disconnect, light barrier,
   E-STOP).
 - A **"Live hardware: online/offline"** indicator. When the lab is offline the twin
