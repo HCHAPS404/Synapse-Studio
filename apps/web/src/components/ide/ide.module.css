@@ -10,8 +10,8 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 56px 260px 1fr 280px;
-  grid-template-rows: 1fr 200px 24px;
+  grid-template-columns: 56px 260px minmax(0, 1fr) 280px;
+  grid-template-rows: minmax(0, 1fr) 200px 24px;
   grid-template-areas:
     "activity side main props"
     "activity bottom bottom bottom"
@@ -96,7 +96,9 @@
 .props {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
   background: var(--color-bg-panel);
 }
 .side {
@@ -144,6 +146,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   background: var(--color-bg-canvas);
 }
 .bottom {
@@ -151,7 +155,9 @@
   border-top: var(--border-width) solid var(--color-border-subtle);
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
   background: var(--color-bg-panel);
 }
 .status {

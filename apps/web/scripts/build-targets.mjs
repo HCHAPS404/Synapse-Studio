@@ -114,7 +114,8 @@ for (const cls of readdirSync(devicesDir).sort()) {
       index.devices.push({
         name: data.device.name,
         kind: data.device.kind,
-        target: data.device.target ?? null,
+        // The board it runs on: `target` (controllers) or `board` (FPGA manifests).
+        target: data.device.target ?? data.device.board ?? null,
         dialects: data.device.dialects ?? [],
         note: data.device.note ?? "",
       });

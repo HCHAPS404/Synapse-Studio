@@ -35,6 +35,7 @@ import {
 } from "@/lib/pinChoices";
 import { diagramPins, loadBoardModel, type DiagramPin } from "@/lib/models";
 import { PinDiagram } from "./PinDiagram";
+import { PinView } from "./PinView";
 import { Icon } from "@/components/Icon";
 import { PlcMonitor } from "./PlcMonitor";
 import { isPlc } from "@/lib/plc";
@@ -42,7 +43,6 @@ import { AppHeader } from "@/components/shell/AppHeader";
 import { Badge, Button, PanelHeader } from "@/components/ui";
 import { useCommands, type Command } from "@/lib/commands";
 import { useDetails } from "@/lib/details";
-import { PinView } from "./PinView";
 import styles from "./ide.module.css";
 
 // Monaco only runs in the browser.
@@ -128,10 +128,15 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     }, 500);
   };
 
-  // In a project the board is the one of the device whose file is open.
+  // In a project the board is the one of the device whose file is open: an MCU or FPGA
+  // board itself, or the board a device manifest names (generic_artix7_board ->
+  // artix7_35t_board). Other files (PLC, robot, system) have no board.
   const activeDevice = project?.devices.find((d) => activeFile === `src/${d.id}.neuron`) ?? null;
-  const projectBoard = activeDevice?.kind === "mcu" ? activeDevice.type : null;
-  const effectiveBoard = project ? (projectBoard ?? boardName) : boardName;
+  const projectBoard =
+    activeDevice && (activeDevice.kind === "mcu" || activeDevice.kind === "fpga")
+      ? (targets?.devices.find((d) => d.name === activeDevice.type)?.target ?? activeDevice.type)
+      : null;
+  const effectiveBoard = project ? projectBoard : boardName;
   const file = project ? (activeFile ?? FILE) : FILE;
   const context = useMemo(() => {
     if (!project) return undefined;
@@ -140,7 +145,8 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     return others;
   }, [project, file]);
 
-  const board: Board | undefined = targets?.boards.find((b) => b.name === effectiveBoard) ?? targets?.boards[0];
+  // Never another board as a stand-in: a device without a known board shows none.
+  const board: Board | undefined = effectiveBoard ? targets?.boards.find((b) => b.name === effectiveBoard) : undefined;
   const chip: Chip | undefined = targets?.chips.find((c) => c.name === board?.chip);
   // FPGA boards: the pin labels of the board model (LD0, SW0, BTNC…), when there is one.
   // Boards with a model also have Martin's pinout diagram, used as the pin configurator.
@@ -155,7 +161,11 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     if (!board) return;
     let alive = true;
     void loadBoardModel(board.name).then((m) => {
-      if (!alive || !m) return;
+      if (!alive) return;
+      if (!m) {
+        setModelPins(null);
+        return;
+      }
       setModelPins({
         board: board.name,
         pins: m.pinout.pins
@@ -176,14 +186,21 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     return board && chip ? boardPins(board, chip) : [];
   }, [board, chip, model]);
   const pinFile = project && activeDevice && (activeDevice.kind === "mcu" || activeDevice.kind === "fpga") ? `src/${activeDevice.id}.pins.json` : null;
-  const pinChoices = pinFile && project ? parsePinChoices(project.files[pinFile]) : scratchPins.board === effectiveBoard ? scratchPins : readScratchPins(effectiveBoard);
+  const pinChoices =
+    pinFile && project
+      ? parsePinChoices(project.files[pinFile])
+      : !effectiveBoard
+        ? EMPTY_PINS
+        : scratchPins.board === effectiveBoard
+          ? scratchPins
+          : readScratchPins(effectiveBoard);
   const assigned = pinChoices.assigned;
   const names = pinChoices.names;
   const savePins = (next: PinChoices) => {
     if (pinFile && project) {
       updateProject(writeFile(project, pinFile, pinChoicesText(next)));
     } else {
-      const withBoard = { ...next, board: effectiveBoard };
+      const withBoard = { ...next, board: effectiveBoard ?? undefined };
       setScratchPins(withBoard);
       writeScratchPins(withBoard);
     }
@@ -199,7 +216,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   // The starting program follows the board until the user edits it.
   const template = board && chip ? (board.kind === "fpga" ? fpgaTemplate(board) : blinkTemplate(board, pins)) : "";
   const code = project ? (activeFile ? (project.files[activeFile] ?? "") : "") : (source ?? template);
-  const isMcuFile = !project || activeDevice?.kind === "mcu" || activeDevice?.kind === "fpga";
+  const isMcuFile = !!board && (!project || activeDevice?.kind === "mcu" || activeDevice?.kind === "fpga");
   const isPlcFile = isPlc(code);
   const hasErrors = diagnostics.some((d) => d.severity === "error");
 
@@ -305,7 +322,9 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     <AppHeader current="editor" projectId={project?.id ?? projectId} crumbs={crumbs} />
     <div
       className={styles.shell}
-      style={{ gridTemplateColumns: `${RAIL}px ${sideW}px 1fr ${propsW}px`, gridTemplateRows: `1fr ${bottomH}px ${STATUS}px` }}
+      // minmax(0, 1fr): the editor area may shrink below its content, so resizing a side
+      // panel never pushes the bottom panel out of the window.
+      style={{ gridTemplateColumns: `${RAIL}px ${sideW}px minmax(0, 1fr) ${propsW}px`, gridTemplateRows: `minmax(0, 1fr) ${bottomH}px ${STATUS}px` }}
     >
       <nav className={styles.activity} aria-label={t("activity.label")}>
         <button className={styles.activityButton} aria-pressed={rail === "files"} onClick={() => setRail("files")}>
