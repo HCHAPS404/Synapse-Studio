@@ -25,6 +25,7 @@ from synapse_core.settings import Settings
 
 log = logging.getLogger(__name__)
 
+
 class CatalogError(RuntimeError):
     """A manifest under `devices/` is missing or does not parse."""
 

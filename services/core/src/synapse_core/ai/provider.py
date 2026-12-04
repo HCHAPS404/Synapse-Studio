@@ -152,7 +152,7 @@ def provider_for(
     - classic mode or no base URL/key: `DisabledProvider` (callers get `NE1301`).
     `heavy` selects `ai_heavy_model` when set (for retries or hard tasks).
     """
-    model = (settings.ai_heavy_model if heavy and settings.ai_heavy_model else settings.ai_model)
+    model = settings.ai_heavy_model if heavy and settings.ai_heavy_model else settings.ai_model
     if byo_key is not None:
         if not settings.ai_base_url:
             return DisabledProvider()
