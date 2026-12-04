@@ -60,6 +60,7 @@ COPY spec/schemas /opt/synapse/spec/schemas
 
 ENV SYNAPSE_NEURON_BIN=/usr/local/bin/neuron \
     SYNAPSE_DEVICES_DIR=/opt/synapse/devices \
+    SYNAPSE_SCHEMA_DIR=/opt/synapse/spec/schemas \
     PATH="/app/.venv/bin:${PATH}"
 
 EXPOSE 8000

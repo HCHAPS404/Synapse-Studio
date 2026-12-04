@@ -6,8 +6,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from synapse_core.devices.catalog import (
-    _REPO_ROOT,
     CatalogError,
+    _default_devices,
     devices_root,
     get_catalog,
     load_device,
@@ -17,7 +17,7 @@ from synapse_core.devices.models import Kind
 from synapse_core.main import create_app
 from synapse_core.settings import Settings, get_settings
 
-DEVICES = _REPO_ROOT / "devices"
+DEVICES = _default_devices()
 
 
 def _client(settings: Settings | None = None, *, as_viewer: bool = False) -> TestClient:

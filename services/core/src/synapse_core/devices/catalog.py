@@ -25,18 +25,31 @@ from synapse_core.settings import Settings
 
 log = logging.getLogger(__name__)
 
-# …/services/core/src/synapse_core/devices/catalog.py -> the repository root is six up.
-_REPO_ROOT = Path(__file__).resolve().parents[5]
-_DEFAULT_DEVICES = _REPO_ROOT / "devices"
-
-
 class CatalogError(RuntimeError):
     """A manifest under `devices/` is missing or does not parse."""
 
 
+def _default_devices() -> Path:
+    """Best guess at the repo `devices/` when `SYNAPSE_DEVICES_DIR` is unset.
+
+    In development the file sits at
+    `…/services/core/src/synapse_core/devices/catalog.py`, so the repo root is five
+    parents up and `devices/` is beside `services/`. In the Docker image the service is
+    copied to `/app` with no repo above it, so that walk is impossible; there
+    `SYNAPSE_DEVICES_DIR` is set (to `/opt/synapse/devices`) and this default is never
+    used. Computed lazily and never raising, so importing this module cannot fail.
+    """
+    here = Path(__file__).resolve()
+    if len(here.parents) > 5:
+        candidate = here.parents[5] / "devices"
+        if candidate.is_dir():
+            return candidate
+    return Path("devices")
+
+
 def devices_root(settings: Settings) -> Path:
-    """The directory to read manifests from."""
-    return Path(settings.devices_dir) if settings.devices_dir else _DEFAULT_DEVICES
+    """The directory to read manifests from (the setting wins; else the repo guess)."""
+    return Path(settings.devices_dir) if settings.devices_dir else _default_devices()
 
 
 def _device_from_toml(path: Path, raw: dict[str, object]) -> DeviceManifest:

@@ -11,16 +11,13 @@ image copies `spec/schemas/` into the image, as the design states.
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
-
-# …/services/core/src/synapse_core/relay/validate.py -> the repository root is six up.
-_REPO_ROOT = Path(__file__).resolve().parents[5]
-_DEFAULT_SCHEMA_DIR = _REPO_ROOT / "spec" / "schemas" / "relay"
 
 
 class FrameError(Exception):
@@ -32,8 +29,22 @@ class VersionError(Exception):
 
 
 def schema_dir() -> Path:
-    """The directory holding `message.schema.json` (overridable in tests by monkeypatch)."""
-    return _DEFAULT_SCHEMA_DIR
+    """The directory holding `message.schema.json`.
+
+    `SYNAPSE_SCHEMA_DIR` wins (the Docker image sets it to the copied
+    `/opt/synapse/spec/schemas`). Otherwise, in development, the repo root is five
+    parents up and the schemas sit under `spec/schemas/relay`. Computed lazily and never
+    raising at import time, so a layout without a repo above cannot break the import.
+    """
+    env = os.environ.get("SYNAPSE_SCHEMA_DIR")
+    if env:
+        return Path(env) / "relay"
+    here = Path(__file__).resolve()
+    if len(here.parents) > 5:
+        candidate = here.parents[5] / "spec" / "schemas" / "relay"
+        if candidate.is_dir():
+            return candidate
+    return Path("spec") / "schemas" / "relay"
 
 
 @lru_cache(maxsize=1)
