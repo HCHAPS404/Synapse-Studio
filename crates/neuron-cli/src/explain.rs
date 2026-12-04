@@ -10,6 +10,7 @@ const HDL: &str = include_str!("../../../docs/errors/hdl.md");
 const TRANSLATE: &str = include_str!("../../../docs/errors/translate.md");
 const CELL: &str = include_str!("../../../docs/errors/cell.md");
 const SERVICES: &str = include_str!("../../../docs/errors/services.md");
+const ENGINE: &str = include_str!("../../../docs/errors/engine.md");
 const RESERVED: &str = include_str!("../../../docs/errors/reserved.md");
 
 /// Number of `#` that start a Markdown heading, and the heading text.
@@ -80,6 +81,7 @@ pub fn explain(code: &str) -> Option<String> {
         .or_else(|| section(TRANSLATE, &code))
         .or_else(|| section(CELL, &code))
         .or_else(|| section(SERVICES, &code))
+        .or_else(|| section(ENGINE, &code))
         .or_else(|| reserved(&code))
 }
 
@@ -101,6 +103,7 @@ mod tests {
         assert!(explain("NE0704").is_some_and(|t| t.contains("place m on d")));
         assert!(explain("NE1101").is_some_and(|t| t.contains("nothing was executed")));
         assert!(explain("ne1112").is_some_and(|t| t.starts_with("NE1112")));
+        assert!(explain("NE1203").is_some_and(|t| t.contains("oldest snapshot")));
         assert_eq!(explain("NE9999"), None);
     }
 

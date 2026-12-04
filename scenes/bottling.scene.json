@@ -1,0 +1,101 @@
+{
+  "format": "synapse-scene",
+  "version": 1,
+  "name": "bottling",
+  "description": "Route A bottling cell (generic): a belt carries three bottles to a filling station; a beam sensor stops the belt, the valve fills for 0.8 s, a pneumatic capper presses the cap and returns, and the bottle moves on.",
+  "engine": { "dt_ns": 1000000, "seed": 0, "snapshot_every": 100, "snapshot_capacity": 200 },
+  "signals": [
+    { "name": "start", "kind": "bool", "initial": true },
+    { "name": "conveyor", "kind": "bool" },
+    { "name": "fill", "kind": "bool" },
+    { "name": "cap", "kind": "bool" },
+    { "name": "at_station", "kind": "bool" },
+    { "name": "bottles_done", "kind": "int" }
+  ],
+  "models": [
+    {
+      "type": "conveyor",
+      "motor": "conveyor",
+      "speed_um_s": 200000,
+      "length_um": 1200000,
+      "items": [
+        { "name": "bottle_a", "pos_um": 500000, "radius_um": 30000 },
+        { "name": "bottle_b", "pos_um": 300000, "radius_um": 30000 },
+        { "name": "bottle_c", "pos_um": 100000, "radius_um": 30000 }
+      ],
+      "sensors": [{ "signal": "at_station", "pos_um": 600000, "kind": "optical" }]
+    },
+    {
+      "type": "cylinder",
+      "name": "capper",
+      "coil": "cap",
+      "stroke_um": 80000,
+      "speed_um_s": 400000
+    }
+  ],
+  "devices": [
+    {
+      "id": "plc",
+      "kind": "bottling_controller",
+      "params": { "fill_ms": 800 },
+      "inputs": {
+        "start": "start",
+        "at_station": "at_station",
+        "cap_extended": "capper.extended",
+        "cap_retracted": "capper.retracted"
+      },
+      "outputs": { "conveyor": "conveyor", "fill": "fill", "cap": "cap", "count": "bottles_done" }
+    }
+  ],
+  "entities": [
+    {
+      "id": "belt",
+      "name": "Conveyor belt",
+      "transform": { "position": [0.0, 0.01, 0.0] },
+      "visual": { "shape": { "type": "box", "size": [1.2, 0.02, 0.15] }, "color": "#3a4048" },
+      "indicator": { "signal": "conveyor", "on_color": "#4f5a66", "off_color": "#3a4048" }
+    },
+    {
+      "id": "bottle_a",
+      "name": "Bottle A",
+      "transform": { "position": [-0.6, 0.07, 0.0] },
+      "visual": { "shape": { "type": "cylinder", "radius": 0.03, "height": 0.1 }, "color": "#7fb8e6" },
+      "motion": { "signal": "bottle_a.position_um", "axis": "x", "scale": 0.000001 }
+    },
+    {
+      "id": "bottle_b",
+      "name": "Bottle B",
+      "transform": { "position": [-0.6, 0.07, 0.0] },
+      "visual": { "shape": { "type": "cylinder", "radius": 0.03, "height": 0.1 }, "color": "#7fb8e6" },
+      "motion": { "signal": "bottle_b.position_um", "axis": "x", "scale": 0.000001 }
+    },
+    {
+      "id": "bottle_c",
+      "name": "Bottle C",
+      "transform": { "position": [-0.6, 0.07, 0.0] },
+      "visual": { "shape": { "type": "cylinder", "radius": 0.03, "height": 0.1 }, "color": "#7fb8e6" },
+      "motion": { "signal": "bottle_c.position_um", "axis": "x", "scale": 0.000001 }
+    },
+    {
+      "id": "capper",
+      "name": "Capping cylinder",
+      "transform": { "position": [0.0, 0.25, 0.0] },
+      "visual": { "shape": { "type": "box", "size": [0.05, 0.08, 0.05] }, "color": "#b0b7bf" },
+      "motion": { "signal": "capper.position_um", "axis": "y", "scale": -0.000001 }
+    },
+    {
+      "id": "nozzle",
+      "name": "Fill valve",
+      "transform": { "position": [0.0, 0.31, 0.06] },
+      "visual": { "shape": { "type": "sphere", "radius": 0.012 }, "color": "#555b63" },
+      "indicator": { "signal": "fill", "on_color": "#0072b2", "off_color": "#555b63" }
+    },
+    {
+      "id": "beam",
+      "name": "Beam sensor",
+      "transform": { "position": [0.0, 0.07, 0.09] },
+      "visual": { "shape": { "type": "sphere", "radius": 0.01 }, "color": "#555b63" },
+      "indicator": { "signal": "at_station", "on_color": "#e69f00", "off_color": "#555b63" }
+    }
+  ]
+}

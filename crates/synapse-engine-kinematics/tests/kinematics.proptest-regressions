@@ -1,0 +1,11 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc c6306f8b6ba83753fe981241dd5d027d4f63e8271244f75f485d4fb89b12be5e # shrinks to from = [0.0, 0.0, 0.0, -2.4372770885033463], to = [0.0, 0.0, 0.0, 1.8885380334471995], vmax = [0.1, 0.1, 0.1, 0.1]
+cc 241df8e3aa727707e1bf4fdfe8fcbfffdc5320ecd0f4467322140aafd4a605b6 # shrinks to dx = 0.1496085723469294, dy = 0.0, dz = 0.08368297029217783
+cc ec64a04582f4d2fe833fc17178470e19d5a2209b5e3768d12db33d18c721b932 # shrinks to q1 = 0.5698934583506232, q2 = 2.215960198094278, q3 = 0.7068449673858248, q4 = 2.1364090200096273, q5 = -1.0175579922465678, q6 = 0.0
+cc 21f30d92a882d9c3392c9e64467ffcfcec8c9b2d5a02c5674490e65363977f50 # shrinks to q1 = 0.0, q2 = -0.764526415233843, q3 = -2.375386098743462, q4 = 0.0, q5 = -1.7977463894533985, q6 = 2.101252104774487
+cc 768235956547b4cffa5eafacfc7c779a5d050a1633d2fd0995ff435085e87c53 # shrinks to q1 = 0.0, q2 = -0.9022026104356443, q3 = -2.4418683154972904, q4 = 0.0, q5 = 0.3, q6 = -1.7546735171290897

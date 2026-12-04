@@ -1,0 +1,36 @@
+[package]
+name = "synapse-engine"
+description = "Synapse Engine scenes (.scene.json), device registry and the JSON/WASM API of the digital twin (task F2)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# `cdylib` for wasm-bindgen / wasm-pack, `rlib` for tests and other crates.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# Same lints as the workspace, with `unsafe_code` at `deny` instead of `forbid`: the code
+# that wasm-bindgen generates contains `unsafe`, so only `src/wasm.rs` (wasm32 only)
+# allows it. The hand-written modules have none. Same approach as `neuron-wasm`.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
+[dependencies]
+synapse-engine-core = { path = "../synapse-engine-core" }
+synapse-engine-models = { path = "../synapse-engine-models" }
+synapse-protocol = { path = "../synapse-protocol" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+schemars = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

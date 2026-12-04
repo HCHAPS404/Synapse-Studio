@@ -1,0 +1,16 @@
+[package]
+name = "synapse-engine-models"
+description = "Machine models for the Synapse Engine: pneumatics, drives, sensors, conveyors and grippers (tasks F5, F6)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+synapse-engine-core = { path = "../synapse-engine-core" }
+
+[dev-dependencies]
+proptest = { workspace = true }

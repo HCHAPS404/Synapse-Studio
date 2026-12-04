@@ -1,0 +1,19 @@
+[package]
+name = "synapse-engine-kinematics"
+description = "Robot kinematics for the Synapse Engine: DH arms, numeric and SCARA IK, profiles, PTP and linear motion (task F4)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Pure-Rust math: the same bits on every platform (std's sin/cos call the system libm).
+libm = { workspace = true }
+thiserror = { workspace = true }
+synapse-engine-core = { path = "../synapse-engine-core" }
+
+[dev-dependencies]
+proptest = { workspace = true }
