@@ -2,12 +2,13 @@
 // (`system.bench.json`), the library of things the user can take, the conversion of a
 // sensor's environment to the ADC code the program reads, and the pin role each part
 // needs. Parts, wires and links stay in their own files, so the diagram is unchanged.
+import { BENCH } from "@/lib/layout";
 import type { IoRole } from "@/lib/pinRoles";
 import type { DeviceKind } from "@/lib/projects";
 import type { PartKind } from "@/lib/parts";
 import type { BoardPin, TargetIndex } from "@/lib/targets";
 
-export const BENCH = "system.bench.json";
+export { BENCH };
 
 /**
  * Bench top in metres: x from −W/2 to W/2 (left to right), z from −D/2 (back) to D/2.

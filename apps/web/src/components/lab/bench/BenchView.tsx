@@ -31,10 +31,13 @@ import {
   type LibraryGroup,
 } from "@/lib/bench";
 import { useCommands, type Command } from "@/lib/commands";
+import { newLabSpace } from "@/lib/labSpace";
+import { poseAt } from "@/lib/robotPose";
 import { loadBoardModel, loadDeviceModels, type BoardModel, type DeviceModel } from "@/lib/models";
 import { PARTS, PART_PINS, POT_MAX, addPart, addWire, driverOf, parseParts, partValueAt, partsText, press, removePart, scenarios, type Action, type Part, type PartKind } from "@/lib/parts";
 import { ioType, parseIo, setIo } from "@/lib/pinRoles";
-import { addDevice, getProject, saveProject, toIdent, writeFile, type DeviceKind, type Project, type ProjectDevice } from "@/lib/projects";
+import { deviceFile } from "@/lib/layout";
+import { addDevice, freeDeviceId, getProject, saveProject, toIdent, writeFile, type DeviceKind, type Project, type ProjectDevice } from "@/lib/projects";
 import { devicePorts } from "@/lib/system";
 import { simulateSystem, valueAt, type Runner, type SimResult } from "@/lib/systemSim";
 import { boardPins, friendlyName, loadTargets, type TargetIndex } from "@/lib/targets";
@@ -166,7 +169,7 @@ export function BenchView({ projectId }: { projectId: string }) {
     if (!project || !kits) return out;
     for (const d of devices) {
       const kit = kits[d.type];
-      if (kit) out[d.id] = portNodes(devicePorts(project, d), project.files[`src/${d.id}.neuron`] ?? "", kit);
+      if (kit) out[d.id] = portNodes(devicePorts(project, d), project.files[deviceFile(d.id)] ?? "", kit);
     }
     return out;
   }, [project, devices, kits]);
@@ -177,7 +180,7 @@ export function BenchView({ projectId }: { projectId: string }) {
     if (!project) return [];
     const b = boardOf(d);
     const chip = b ? targets?.chips.find((c) => c.name === b.chip) : undefined;
-    const ios = parseIo(project.files[`src/${d.id}.neuron`] ?? "");
+    const ios = parseIo(project.files[deviceFile(d.id)] ?? "");
     if (b && chip && b.kind === "mcu") return boardPins(b, chip).map((p) => ({ ...p, port: ios.find((l) => l.pin === p.label)?.name ?? null }));
     return devicePorts(project, d).map((p) => ({ label: p.name, port: p.name, functions: p.direction === "in" ? ["in"] : ["out"] }));
   };
@@ -193,7 +196,7 @@ export function BenchView({ projectId }: { projectId: string }) {
 
   const wireOf = (id: string) => parts.wires.find((w) => w.from.node === id || w.to.node === id) ?? null;
   const pinOfPort = (deviceId: string, port: string) => {
-    const src = project?.files[`src/${deviceId}.neuron`] ?? "";
+    const src = project?.files[deviceFile(deviceId)] ?? "";
     return parseIo(src).find((l) => l.name === port)?.pin ?? port;
   };
 
@@ -210,8 +213,10 @@ export function BenchView({ projectId }: { projectId: string }) {
     let id: string;
     if (entry.what === "device") {
       const base = toIdent(entry.kind === "mcu" ? (entry.type.split("_")[0] ?? "mcu") : entry.kind);
-      id = base;
-      for (let i = 2; ids.includes(id) || project.files[`src/${id}.neuron`] !== undefined; i++) id = `${base}${i}`;
+      // Free in the project, not reserved, and different from every part (they share the bench).
+      let candidate = freeDeviceId(project, base);
+      for (let i = 2; ids.includes(candidate); i++) candidate = freeDeviceId(project, `${base}${i}`);
+      id = candidate;
       next = addDevice(next, { id, kind: entry.kind, type: entry.type }, targets);
     } else {
       // Its block in the diagram view: a grid of four per row under the devices.
@@ -260,7 +265,7 @@ export function BenchView({ projectId }: { projectId: string }) {
     if (!project) return;
     const d = devices.find((x) => x.id === deviceId);
     if (!d) return;
-    const path = `src/${d.id}.neuron`;
+    const path = deviceFile(d.id);
     const src = project.files[path] ?? "";
     let next = project;
     const option = pinsOf(d).find((p) => p.label === pin);
@@ -323,9 +328,15 @@ export function BenchView({ projectId }: { projectId: string }) {
     if (!sim) return;
     void act([{ t_ns: simT, part: panelId(deviceId, port), value: inputOn(deviceId, port) ? "false" : "true" }]);
   };
+  /** A push button of a device's panel: pressed, then released (B-R11). */
+  const pushPanel = (deviceId: string, port: string) => {
+    if (sim) void act(press(panelId(deviceId, port), simT));
+  };
   const flipPanelNode = (deviceId: string, node: string) => {
     const port = Object.entries(kitNodes[deviceId] ?? {}).find(([, n]) => n === node)?.[0];
-    if (port) flipPanel(deviceId, port);
+    if (!port) return;
+    if (node.startsWith("btn_")) pushPanel(deviceId, port);
+    else flipPanel(deviceId, port);
   };
 
   const use = (id: string) => {
@@ -358,6 +369,13 @@ export function BenchView({ projectId }: { projectId: string }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+
+  /** An empty workspace for `/lab`; the current one stays in Projects. */
+  const startNewSpace = async () => {
+    if (!targets) return;
+    const p = await newLabSpace(t("workspaceName"), targets);
+    router.push(`/lab?project=${encodeURIComponent(p.id)}`);
+  };
 
   const commands = useMemo<Command[]>(
     () => [
@@ -405,7 +423,7 @@ export function BenchView({ projectId }: { projectId: string }) {
       model: models[boardOf(d)?.name ?? targets.devices.find((m) => m.name === d.type)?.target ?? d.type],
       pins: kit ? Object.keys(nodes) : pinsOf(d).map((p) => p.label),
       at: placed[d.id] ?? { x: 0, z: 0, rot: 0 },
-      kit: kit ? { model: kit, nodes, on: kitOn(d, nodes) } : kit,
+      kit: kit ? { model: kit, nodes, on: kitOn(d, nodes), pose: kit.kind === "robot" ? poseAt(sim?.events[d.id], simT) : undefined } : kit,
     };
   });
   const sceneParts: ScenePart[] = parts.parts.map((p) => ({ id: p.id, part: p, value: sim ? partValue(p.id) : null, at: placed[p.id] ?? { x: 0, z: 0, rot: 0 } }));
@@ -465,6 +483,12 @@ export function BenchView({ projectId }: { projectId: string }) {
           {sim ? t("hintRun") : t("hintEdit")}
         </span>
         <span style={{ flex: 1 }} />
+        <Button size="sm" variant="ghost" icon="plus" onClick={() => void startNewSpace()}>
+          {t("newWorkspace")}
+        </Button>
+        <ButtonLink size="sm" variant="ghost" href="/lab?demo=1" icon="layers">
+          {t("demoScenes")}
+        </ButtonLink>
         <span className={styles.muted}>
           <Icon name={saving ? "clock" : "check"} size={13} />
           {saving ? tx("saving") : tx("saved")}
@@ -618,6 +642,17 @@ export function BenchView({ projectId }: { projectId: string }) {
                   <dd>
                     <kbd>F</kbd>
                   </dd>
+                  <dt>{t("keys.pan")}</dt>
+                  <dd>
+                    <kbd>W</kbd>
+                    <kbd>A</kbd>
+                    <kbd>S</kbd>
+                    <kbd>D</kbd>
+                  </dd>
+                  <dt>{t("keys.orbit")}</dt>
+                  <dd>{t("keys.orbitHow")}</dd>
+                  <dt>{t("keys.zoom")}</dt>
+                  <dd>{t("keys.zoomHow")}</dd>
                 </dl>
               </div>
             )}
@@ -648,11 +683,18 @@ export function BenchView({ projectId }: { projectId: string }) {
                       {selPanel.map(({ port, node, dir }) => {
                         const on = sim ? (dir === "in" ? inputOn(selDevice.id, port) : isOn(valueAt(sim.events[selDevice.id], port, simT))) : false;
                         const word = on ? t("on") : t("off");
+                        const push = node.startsWith("btn_");
                         return (
                           <li key={port}>
                             <span className="mono">{port}</span>
-                            <span className={styles.muted}>{t(dir === "in" ? "panelSwitch" : "panelLamp", { n: node.replace(/^(sw_|pilot_)/, "") })}</span>
-                            {dir === "in" ? (
+                            <span className={styles.muted}>
+                              {push ? t("panelButton", { n: node.replace(/^btn_/, "").toUpperCase() }) : t(dir === "in" ? "panelSwitch" : "panelLamp", { n: node.replace(/^(sw_|pilot_)/, "") })}
+                            </span>
+                            {dir === "in" && push ? (
+                              <Button size="sm" variant={on ? "primary" : "secondary"} icon="circle" disabled={!sim} onClick={() => pushPanel(selDevice.id, port)}>
+                                {t("press")}
+                              </Button>
+                            ) : dir === "in" ? (
                               <Button size="sm" variant={on ? "primary" : "secondary"} icon="sliders" disabled={!sim} onClick={() => flipPanel(selDevice.id, port)}>
                                 {word}
                               </Button>
@@ -868,7 +910,7 @@ function PartPanel({
               </select>
             </label>
             {device && pin && !options.find((o) => o.label === pin)?.port && device.kind === "mcu" && (
-              <p className={styles.note}>{t("willAddIo", { pin, file: `src/${device.id}.neuron` })}</p>
+              <p className={styles.note}>{t("willAddIo", { pin, file: deviceFile(device.id) })}</p>
             )}
             <Button size="sm" variant="primary" icon="link" disabled={!device || !pin} onClick={() => device && onConnect(device.id, pin)}>
               {t("connect")}

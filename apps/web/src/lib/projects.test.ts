@@ -50,18 +50,18 @@ describe("wizard", () => {
       { id: "plc", kind: "plc", type: "generic_s7_1200" },
     ], targets);
     expect(Object.keys(p.files).sort()).toEqual(
-      ["neuron.toml", "src/plc.neuron", "src/uno.neuron", "system.layout.json", "system.neuron"],
+      ["plc/plc.neuron", "sources/neuron.toml", "sources/system.layout.json", "sources/system.neuron", "uno/uno.neuron"],
     );
-    expect(p.files["src/uno.neuron"]).toContain("module uno for mcu on arduino_uno_r3");
-    expect(p.files["src/uno.neuron"]).toContain("io led: gpio.output @ D13");
-    expect(p.files["system.neuron"]).toContain("  device plc: generic_s7_1200 @ ip(192.168.0.11)");
+    expect(p.files["uno/uno.neuron"]).toContain("module uno for mcu on arduino_uno_r3");
+    expect(p.files["uno/uno.neuron"]).toContain("io led: gpio.output @ D13");
+    expect(p.files["sources/system.neuron"]).toContain("  device plc: generic_s7_1200 @ ip(192.168.0.11)");
   });
 
   it("adding a device writes its file and a device line (P-R4)", () => {
     const p = createProject("line", "system", [{ id: "uno", kind: "mcu", type: "arduino_uno_r3" }], targets);
     const q = addDevice(p, { id: "arm", kind: "robot", type: "generic_scara" }, targets);
-    expect(q.files["src/arm.neuron"]).toContain("module arm for robot");
-    const lines = (q.files["system.neuron"] ?? "").split("\n");
+    expect(q.files["arm/arm.neuron"]).toContain("module arm for robot");
+    const lines = (q.files["sources/system.neuron"] ?? "").split("\n");
     expect(lines.indexOf("  device arm: generic_scara @ ip(192.168.0.11)")).toBe(lines.indexOf("  device uno: arduino_uno_r3 @ usb") + 1);
   });
 
@@ -104,7 +104,7 @@ describe("file operations (P-R3)", () => {
 
   it("a move onto an existing path is refused", () => {
     const p = createProject("x", "blink", [{ id: "uno", kind: "mcu", type: "arduino_uno_r3" }], targets);
-    expect(movePath(p, "src/uno.neuron", "neuron.toml")).toBeNull();
+    expect(movePath(p, "uno/uno.neuron", "sources/neuron.toml")).toBeNull();
   });
 });
 

@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { SENSORS } from "@/lib/bench";
+import { plcBenchSource } from "@/lib/plcBench";
 import type { Project } from "@/lib/projects";
 import { press, scenarios, type PartsFile } from "@/lib/parts";
 import { simulateSystem, valueAt, type Runner } from "@/lib/systemSim";
@@ -27,7 +28,7 @@ describe.skipIf(!existsSync(wasm) || !existsSync(glue))("lab with the real compi
       devices: [{ id: "uno", kind: "mcu", type: "arduino_uno_r3" }],
       folders: [],
       files: {
-        "src/uno.neuron": [
+        "uno/uno.neuron": [
           "module uno for mcu on arduino_uno_r3",
           "io led: gpio.output @ D13",
           "io button: gpio.input @ D2",
@@ -77,7 +78,7 @@ describe.skipIf(!existsSync(wasm) || !existsSync(glue))("lab with the real compi
       devices: [{ id: "uno", kind: "mcu", type: "arduino_uno_r3" }],
       folders: [],
       files: {
-        "src/uno.neuron": [
+        "uno/uno.neuron": [
           "module uno for mcu on arduino_uno_r3",
           "io temp: adc(resolution: 10) @ A0",
           "io fan: gpio.output @ D7",
@@ -110,5 +111,22 @@ describe.skipIf(!existsSync(wasm) || !existsSync(glue))("lab with the real compi
     expect(r.errors).toEqual([]);
     expect(valueAt(r.events.uno, "fan", 0.5e9)).not.toBe("true");
     expect(valueAt(r.events.uno, "fan", 1.5e9)).toBe("true");
+  });
+  // The PLC bench (lab-bench B-R11): every panel port is in the starter program.
+  it("the PLC bench program: switches light their lamps, ON and OFF latch the servo enable", async () => {
+    const neuron = await import(/* @vite-ignore */ glue);
+    await neuron.default({ module_or_path: readFileSync(wasm) });
+    const files = JSON.stringify({ "plc/plc.neuron": plcBenchSource("plc") });
+    const at = (ms: number, port: string, v: boolean) => `at ${ms * 1e6} ns: ${port} = ${v}`;
+    const scenario = [at(100, "i1", true), at(200, "i1", false), at(300, "btn_on", true), at(350, "btn_on", false), at(500, "btn_off", true), at(550, "btn_off", false)].join("\n");
+    const r = JSON.parse(neuron.run(files, 1e9, scenario)) as { ok: boolean; diagnostics: unknown[]; events: { t_ns: number; kind: string; name: string; value: string }[] };
+    expect(r.ok).toBe(true);
+    expect(r.diagnostics).toEqual([]);
+    const lamp = (name: string, ms: number) => valueAt(r.events, name, ms * 1e6);
+    expect(lamp("o1", 150)).toBe("true");
+    expect(lamp("o1", 250)).not.toBe("true");
+    expect(lamp("o11", 320)).toBe("true");
+    expect(lamp("o11", 450)).toBe("true");
+    expect(lamp("o11", 600)).not.toBe("true");
   });
 });

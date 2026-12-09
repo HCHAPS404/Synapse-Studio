@@ -1755,3 +1755,29 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   Insert (it wrote the file) and an unchecked one with `NE0802` and no Insert.
 - **Open:** no real answer seen until H2.3; `byo_base_url`/`byo_model` proposed to Hell;
   types move to `sdk-ts` in H2.4; colours stay on the current palette (next step).
+
+## 2026-12-04 · Web: no generic "AI" look (Martin)
+- **Kiro features:** spec-first (`web-design-system` DS-R12, task DS9), grep checks for the
+  rule, and a scripted screenshot tour in Qt WebEngine (landing, login, 404, bench, diagram).
+- **Change:** flat surfaces with no texture, glow, blur or pulse (landing, login, 404); icons
+  inline instead of tinted tiles; no blinking "running" dot; `Icon` instead of Unicode glyphs
+  (Explorer, PLC monitor, system diagram ports and parts); landing headings without kicker
+  labels or slogans (en and es); a quiet bench grid; the landing mock's rail matches the IDE;
+  inline icons centred on the text in plain controls. Martin's flat-design pass (landing,
+  auth, 404, shadows, scrim token, bench token colours) is part of the same commit.
+- **Results:** 141 web tests, typecheck, lint and `next build` green. Grep: `@keyframes` only
+  in spinners and dialogs, no Unicode icon glyph in `.tsx`, `accent-subtle` only for
+  selection, the live run panel and the avatar.
+
+## 2026-12-04 · Lab opens as a blank workspace (Martin)
+- **Kiro features:** spec-first (`lab-bench` B-R8 v2, task LB8) and a scripted browser tour in Qt WebEngine.
+- **Change:** `/lab` now opens an empty 3D bench with the library, with no demo scene and no "New bench" step. The workspace is a project this browser keeps; New workspace starts another empty one; the demo scenes are at `/lab?demo=1`; the Diagram view shows the same project. The bench table, mat and grid use token colours that read in dark mode.
+- **Results:** 141 web tests, typecheck and lint green. In the browser: empty bench on open, devices kept after a reload, diagram on the same project, New workspace and Demo scenes routes.
+
+## 2026-12-09 · Lab navigation, PLC bench ports, arm motion and project folders (Martin)
+- **Kiro features:** spec-first (`lab-bench` B-R10..B-R12, new `project-layout` and `plc-motionworks`), a context-gatherer sub-agent to map the robot and PLC paths and every hard-coded project path, property-based tests, and scripted browser flows (real mouse drags, an old-layout project injected into IndexedDB).
+- **Lab:** the view pans with a left-drag, turns with a right-drag, zooms to the pointer, pans with W A S D, centres with a double-click. The PLC bench has all its switches, ON and OFF buttons and lamps as ports of the starter program. The SCARA arm follows the MOVE events of its program.
+- **IDE:** robot, PLC and host files now have the code editor and Run (they needed a board before). A robot run lists its moves.
+- **Folders:** `sources/` holds `neuron.toml`, `system.*` and the bench, layout and parts files; each device has its own folder with `<id>/<id>.neuron` and `<id>/<id>.pins.json`. Old projects and zips migrate on load; only `.neuron` sources and the manifest are sent to the compiler.
+- **Results:** 155 web tests, typecheck, lint green; Spanish and English keys equal.
+- **Open:** MotionWorks IEC (Ladder and GRAFCET views, ST and PLCopen export) is only specified (`plc-motionworks`, phases 2 to 4); the Yaskawa profile is untested on the vendor tool. The arm's motion has a fixed 1 s per move.

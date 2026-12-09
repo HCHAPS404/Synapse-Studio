@@ -250,7 +250,8 @@ for (const descPath of findAll(src, (f) => f === "robot.json" || f === "bench.js
     glb: `/models/${name}.glb`,
     title: spec.title,
     size,
-    inputs: (desc.digital_inputs?.items ?? []).map((i) => i.node),
+    // The toggle switches, then the push buttons (ON, OFF): a port on %I<byte>.<bit> takes the node at byte * 8 + bit.
+    inputs: [...(desc.digital_inputs?.items ?? []).map((i) => i.node), ...(desc.nodes?.buttons ?? [])],
     outputs: (desc.digital_outputs?.items ?? []).map((o) => o.node),
     plug: spec.plug,
   };

@@ -42,9 +42,9 @@ describe("context", () => {
         { id: "uno", kind: "mcu", type: "arduino_uno_r3" },
         { id: "fpga", kind: "fpga", type: "nexys_a7_100t" },
       ],
-      files: { "src/uno.neuron": "", "src/fpga.neuron": "", "system.neuron": "" },
+      files: { "uno/uno.neuron": "", "fpga/fpga.neuron": "", "sources/system.neuron": "" },
     };
-    expect(targetsOf(p).map((t) => `${t.file}:${t.dialect}`)).toEqual(["src/uno.neuron:mcu", "src/fpga.neuron:hdl", "system.neuron:cell"]);
+    expect(targetsOf(p).map((t) => `${t.file}:${t.dialect}`)).toEqual(["uno/uno.neuron:mcu", "fpga/fpga.neuron:hdl", "sources/system.neuron:cell"]);
   });
 });
 

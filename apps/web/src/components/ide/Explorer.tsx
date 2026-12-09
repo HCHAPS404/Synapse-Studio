@@ -10,6 +10,7 @@ import {
   addFolder,
   allFolders,
   cleanPath,
+  freeDeviceId,
   movePath,
   removePath,
   toIdent,
@@ -17,7 +18,9 @@ import {
   type DeviceKind,
   type Project,
 } from "@/lib/projects";
+import { deviceFile } from "@/lib/layout";
 import type { TargetIndex } from "@/lib/targets";
+import { Icon } from "@/components/Icon";
 import styles from "./ide.module.css";
 
 interface Node {
@@ -154,11 +157,10 @@ export function Explorer({
     const opt = options.find((o) => `${o.kind}:${o.type}` === newType);
     if (!opt) return;
     const base = toIdent(opt.kind === "mcu" ? opt.type.split("_")[0] ?? "mcu" : opt.kind);
-    let id = base;
-    for (let i = 2; project.devices.some((d) => d.id === id) || project.files[`src/${id}.neuron`] !== undefined; i++) id = `${base}${i}`;
+    const id = freeDeviceId(project, base);
     const next = addDevice(project, { id, kind: opt.kind, type: opt.type }, targets);
     onChange(next);
-    onOpen(`src/${id}.neuron`);
+    onOpen(deviceFile(id));
     setNewType("");
   };
 
@@ -211,16 +213,16 @@ export function Explorer({
         <h2 className={styles.heading}>{t("title")}</h2>
         <span style={{ flex: 1 }} />
         <button onClick={newFile} title={t("newFile")} aria-label={t("newFile")}>
-          ＋
+          <Icon name="plus" size={14} />
         </button>
         <button onClick={newFolder} title={t("newFolder")} aria-label={t("newFolder")}>
-          ▣
+          <Icon name="files" size={14} />
         </button>
         <button onClick={rename} disabled={!selected} title={t("rename")} aria-label={t("rename")}>
-          ✎
+          <Icon name="edit" size={14} />
         </button>
         <button onClick={remove} disabled={!selected} title={t("delete")} aria-label={t("delete")}>
-          🗑
+          <Icon name="trash" size={14} />
         </button>
       </div>
       <ul
@@ -246,7 +248,7 @@ export function Explorer({
       <ul className={styles.tree}>
         {project.devices.map((d) => (
           <li key={d.id}>
-            <button className={styles.treeItem} onClick={() => onOpen(`src/${d.id}.neuron`)}>
+            <button className={styles.treeItem} onClick={() => onOpen(deviceFile(d.id))}>
               <strong>{d.id}</strong> <span className={styles.muted}>{tk(d.kind)} · {d.type}</span>
             </button>
           </li>
@@ -268,7 +270,7 @@ export function Explorer({
           ))}
         </select>
         <button onClick={addDev} disabled={!newType}>
-          ＋
+          <Icon name="plus" size={14} />
         </button>
       </div>
         </>

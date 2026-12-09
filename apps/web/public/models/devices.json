@@ -36,7 +36,9 @@
    "sw_I12",
    "sw_I13",
    "sw_I14",
-   "sw_I15"
+   "sw_I15",
+   "btn_on",
+   "btn_off"
   ],
   "outputs": [
    "pilot_O1",

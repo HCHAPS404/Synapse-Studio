@@ -3,10 +3,11 @@
 // One header for Projects, Editor, Lab and Assistant (DS-R4): logo, section tabs, breadcrumb,
 // page actions, command search, detail level, theme and account.
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Fragment, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Icon, type IconName } from "@/components/Icon";
-import { Kbd, Logo } from "@/components/ui";
+import { IconButton, Kbd, Logo } from "@/components/ui";
 import { DetailsToggle } from "@/components/DetailsToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AccountMenu } from "@/components/auth/AccountMenu";
@@ -29,6 +30,8 @@ export interface Crumb {
 
 const noop = () => () => undefined;
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
+/** Whether this tab has a page to go back to (false on the server and in a tab that just opened). */
+const hasHistory = () => window.history.length > 1;
 
 export function AppHeader({
   current,
@@ -44,10 +47,13 @@ export function AppHeader({
 }) {
   const t = useTranslations("shell");
   const mac = useSyncExternalStore(noop, isMac, () => false);
+  const canGoBack = useSyncExternalStore(noop, hasHistory, () => false);
+  const router = useRouter();
   const href = (s: (typeof SECTIONS)[number]) =>
     projectId && s.id !== "projects" ? `${s.path}?project=${encodeURIComponent(projectId)}` : s.path;
   return (
     <header className={styles.header}>
+      <IconButton icon="chevronLeft" label={t("back")} variant="ghost" disabled={!canGoBack} onClick={() => router.back()} />
       <Logo />
       <nav aria-label={t("sections")} className={styles.sections}>
         {SECTIONS.map((s) => (

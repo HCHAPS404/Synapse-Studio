@@ -2,6 +2,7 @@
 // shapes documented in packages/wasm-glue/README.md). The JS glue in ./pkg is generated
 // by `pnpm build:engine`.
 import init, * as neuron from "./pkg/neuron_wasm";
+import { compilerFiles } from "@/lib/layout";
 
 export interface Pos {
   line: number;
@@ -71,7 +72,7 @@ export async function check(name: string, text: string): Promise<Reply<CheckRepl
 /** Checks a whole package (`{path: text}`, may include `neuron.toml`). */
 export async function checkFiles(all: Record<string, string>): Promise<Reply<CheckReply>> {
   await loadCompiler();
-  return JSON.parse(neuron.check(JSON.stringify(all))) as Reply<CheckReply>;
+  return JSON.parse(neuron.check(JSON.stringify(compilerFiles(all)))) as Reply<CheckReply>;
 }
 
 export async function format(text: string): Promise<Reply<{ text: string; changed: boolean }>> {
@@ -134,7 +135,7 @@ export async function runFiles(all: Record<string, string>, endNs: number, scena
   const w = runWorker();
   if (w) {
     const id = nextJob++;
-    const job: [string, number, string | undefined] = [JSON.stringify(all), endNs, scenario || undefined];
+    const job: [string, number, string | undefined] = [JSON.stringify(compilerFiles(all)), endNs, scenario || undefined];
     const reply = await new Promise<string>((resolve) => {
       waiting.set(id, { resolve, job });
       w.postMessage({ id, files: job[0], endNs, scenario: job[2] });
@@ -142,7 +143,7 @@ export async function runFiles(all: Record<string, string>, endNs: number, scena
     return JSON.parse(reply) as Reply<RunReply>;
   }
   await loadCompiler();
-  return JSON.parse(neuron.run(JSON.stringify(all), endNs, scenario || undefined)) as Reply<RunReply>;
+  return JSON.parse(neuron.run(JSON.stringify(compilerFiles(all)), endNs, scenario || undefined)) as Reply<RunReply>;
 }
 
 /** UTF-8 byte offset of a UTF-16 string index. */

@@ -1,7 +1,10 @@
 // The system of a project (P-R6): devices, their ports and the links of `system.neuron`,
 // plus diagram positions in `system.layout.json`. Only the lines the diagram owns
 // (`device`, `link`) are rewritten; every other line of the cell is kept as written.
+import { CELL, LAYOUT, deviceFile } from "@/lib/layout";
 import type { Project, ProjectDevice } from "@/lib/projects";
+
+export { CELL, LAYOUT };
 
 export type Direction = "in" | "out" | "inout";
 
@@ -22,9 +25,6 @@ export interface Layout {
   version: 1;
   nodes: Record<string, { x: number; y: number }>;
 }
-
-export const CELL = "system.neuron";
-export const LAYOUT = "system.layout.json";
 
 const LINK_RE =
   /^\s*link\s+(\w+)\.(\w+)\s*->\s*(\w+)\.(\w+)\s+via\s+(\w+)(?:\([^)]*\))?(?:\s+every\s+([\d.]+\s*\w+))?(?:\s+within\s+([\d.]+\s*\w+))?\s*$/;
@@ -108,7 +108,7 @@ export function ports(source: string): Port[] {
 }
 
 export function devicePorts(p: Project, d: ProjectDevice): Port[] {
-  return ports(p.files[`src/${d.id}.neuron`] ?? "");
+  return ports(p.files[deviceFile(d.id)] ?? "");
 }
 
 export function parseLayout(text: string | undefined): Layout {

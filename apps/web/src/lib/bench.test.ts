@@ -1,6 +1,7 @@
 // The 3D lab bench data (lab-bench B-R4, B-R7).
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { plcBenchPorts, plcBenchSource } from "./plcBench";
 import { FOOTPRINT, SENSORS, TABLE, benchText, moveItem, panelId, parseBench, partRole, placeAll, portNodes, withPanelInputs, type SensorKind } from "./bench";
 
 const kinds: SensorKind[] = ["temp", "light", "distance"];
@@ -100,6 +101,25 @@ describe("bench layout", () => {
     expect(nodes).toEqual({ start: "sw_I2", stop: "sw_I1", motor: "pilot_O1", lamp: "pilot_O2", data: "terminals" });
   });
 
+  it("puts every port of the PLC bench program on its own switch, button or lamp", () => {
+    const model = {
+      inputs: [...Array.from({ length: 15 }, (_, i) => `sw_I${i + 1}`), "btn_on", "btn_off"],
+      outputs: Array.from({ length: 11 }, (_, i) => `pilot_O${i + 1}`),
+      plug: "aux_terminals",
+    };
+    const { inputs, outputs } = plcBenchPorts();
+    const ports = [...inputs.map(([name]) => ({ name, direction: "in" })), ...outputs.map(([name]) => ({ name, direction: "out" }))];
+    const nodes = portNodes(ports, plcBenchSource("plc"), model);
+    // The first switch is I1 at %I0.0, ON and OFF follow the 15 switches, lamp N is %Q at position N - 1.
+    expect(nodes.i1).toBe("sw_I1");
+    expect(nodes.i15).toBe("sw_I15");
+    expect(nodes.btn_on).toBe("btn_on");
+    expect(nodes.btn_off).toBe("btn_off");
+    expect(nodes.o1).toBe("pilot_O1");
+    expect(nodes.o11).toBe("pilot_O11");
+    expect(new Set(Object.values(nodes)).size).toBe(ports.length);
+    expect(Object.values(nodes)).not.toContain("aux_terminals");
+  });
   it("adds panel switch actions to the scenario of their device, in time order", () => {
     const base = { plc: ["at 5 ns: start = true"] };
     const out = withPanelInputs(base, [

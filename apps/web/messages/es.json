@@ -211,7 +211,8 @@
       "editor": "Editor de código de {file}",
       "format": "Formatear (Mayús+Alt+F)",
       "changed": "{name} cambió {count} veces",
-      "ranFor": "Se simularon {seconds} s."
+      "ranFor": "Se simularon {seconds} s.",
+      "moved": "A los {seconds} s: mover {kind} a {target}"
     },
     "splitter": {
       "side": "Cambiar el ancho del explorador",
@@ -445,10 +446,12 @@
         "login": "Iniciar sesión",
         "register": "Crear una cuenta",
         "logout": "Cerrar sesión",
-        "assistant": "Asistente"
+        "assistant": "Asistente",
+        "back": "Volver atrás"
       }
     },
-    "assistant": "Asistente"
+    "assistant": "Asistente",
+    "back": "Volver a la página anterior"
   },
   "plc": {
     "run": "Ejecutar",
@@ -639,8 +642,7 @@
       "run": "Ejecutar"
     },
     "workflow": {
-      "kicker": "Flujo de trabajo",
-      "title": "De una idea a una máquina en marcha en cuatro pasos",
+      "title": "Cómo llega un programa a una máquina",
       "lead": "Cada paso usa el mismo programa: lo que simulas es lo que compilas.",
       "design": {
         "title": "Diseñar",
@@ -660,11 +662,10 @@
       }
     },
     "capabilities": {
-      "kicker": "Capacidades",
-      "title": "Lo que el compilador y el gemelo hacen por ti",
+      "title": "Lo que hacen el editor, el compilador y el gemelo",
       "types": {
         "title": "E/S tipadas y unidades",
-        "body": "Pines, buses y magnitudes físicas son tipos. Sumar milisegundos a milivoltios es un error de compilación, no una avería en planta.",
+        "body": "Los pines, los buses y las magnitudes físicas son tipos. Sumar milisegundos a milivoltios es un error de compilación.",
         "detail": "ms · mV · °C"
       },
       "safety": {
@@ -690,18 +691,16 @@
       "modes": {
         "title": "Simple o técnico",
         "body": "Quien empieza ve solo lo necesario. Cambia a Técnico para ver datos del chip, trazas en bruto, hashes y notas de tiempo.",
-        "detail": "un interruptor, todas las páginas"
+        "detail": "Simple · Técnico"
       }
     },
     "interop": {
-      "kicker": "Interoperabilidad",
-      "title": "Trae el código que tienes. Genera el que necesita cada máquina.",
+      "title": "Importa programas existentes y genera código para cada máquina",
       "lead": "Cada traducción incluye un informe de fidelidad que dice qué es exacto, qué es equivalente y qué no puede conservar.",
       "import": "Importar",
       "emit": "Generar"
     },
     "targets": {
-      "kicker": "Destinos",
       "title": "Placas y controladores",
       "mcu": {
         "kind": "Microcontroladores",
@@ -726,8 +725,8 @@
       "body": "SYNAPSE Studio comprueba y simula tu programa, pero no está certificado según IEC 61508 ni ISO 13849. Una parada de emergencia cableada es siempre la autoridad, y la IA nunca está en la ruta de seguridad."
     },
     "final": {
-      "title": "Pruébalo ahora",
-      "body": "Abre el laboratorio virtual o empieza un proyecto. Sin cuenta, sin hardware, sin instalar nada."
+      "title": "Empieza en el navegador",
+      "body": "El laboratorio virtual y el editor funcionan sin cuenta y sin hardware."
     },
     "footer": {
       "tagline": "Diseña una vez. Simula en 3D. Compila para cualquier máquina.",
@@ -767,7 +766,7 @@
     "view": "Vista",
     "viewBench": "Banco 3D",
     "viewDiagram": "Diagrama",
-    "hintEdit": "Arrastra elementos de la biblioteca al banco. Selecciona uno para conectarlo a un pin.",
+    "hintEdit": "Arrastra el banco para moverte, con el botón derecho para girar. Arrastra elementos desde la biblioteca.",
     "hintRun": "En marcha: pulsa botones e interruptores en el banco; ajusta potenciómetros y sensores en el inspector.",
     "run": "Ejecutar",
     "rerun": "Ejecutar de nuevo",
@@ -787,7 +786,7 @@
     },
     "canvas": "Banco 3D: arrastra para orbitar, rueda para acercar, arrastra un elemento para moverlo",
     "emptyTitle": "Un banco vacío",
-    "emptyBody": "Toma una placa de la biblioteca y añade botones, LED y sensores conectados a sus pines.",
+    "emptyBody": "Arrastra una placa o un controlador de la biblioteca al banco, añade botones, LEDs y sensores y conéctalos a sus pines. Usa la vista Diagrama para comprobar qué está conectado y ver cómo funciona.",
     "runErrors": "Algunos dispositivos no pudieron ejecutarse",
     "inspector": "Inspector",
     "selectHint": "Selecciona un elemento del banco o añade uno desde la biblioteca.",
@@ -795,7 +794,12 @@
       "move": "Mover",
       "rotate": "Girar",
       "remove": "Quitar",
-      "fit": "Encuadrar"
+      "fit": "Encuadrar",
+      "pan": "Desplazarse",
+      "orbit": "Girar",
+      "orbitHow": "Botón derecho o Mayús + arrastrar",
+      "zoom": "Zoom",
+      "zoomHow": "Rueda del ratón"
     },
     "rotate": "Girar 90°",
     "remove": "Quitar",
@@ -851,7 +855,15 @@
     "panelHint": "Cambia un interruptor aquí o haz clic en él sobre el banco; las lámparas muestran las salidas.",
     "panelRunFirst": "Pulsa Ejecutar para usar los interruptores. Cada puerto del programa está en el interruptor o la lámpara de su dirección.",
     "panelSwitch": "interruptor {n}",
-    "panelLamp": "lámpara {n}"
+    "panelLamp": "lámpara {n}",
+    "workspaceName": "Espacio de laboratorio",
+    "openingWorkspace": "Abriendo el espacio de trabajo…",
+    "workspaceFailed": "No se pudo abrir el espacio de trabajo en este navegador.",
+    "toProjects": "Ir a proyectos",
+    "newWorkspace": "Nuevo espacio",
+    "demoScenes": "Escenas de demostración",
+    "blankWorkspace": "Espacio en blanco",
+    "panelButton": "botón {n}"
   },
   "assistant": {
     "title": "Asistente",

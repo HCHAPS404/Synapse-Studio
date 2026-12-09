@@ -64,20 +64,20 @@ describe("simulateSystem", () => {
     ],
     folders: [],
     files: {
-      "neuron.toml": "[package]\n",
-      "src/uno.neuron": "uno",
-      "src/plc.neuron": "plc",
-      "system.neuron": "cell line\n  link uno.led -> plc.start via modbus_tcp every 20 ms within 10 ms\n",
+      "sources/neuron.toml": "[package]\n",
+      "uno/uno.neuron": "uno",
+      "plc/plc.neuron": "plc",
+      "sources/system.neuron": "cell line\n  link uno.led -> plc.start via modbus_tcp every 20 ms within 10 ms\n",
     },
   };
 
   it("delivers the outputs of one device as scenario inputs of the next", async () => {
     const scenarios: Record<string, string> = {};
     const run: Runner = async (files, _end, scenario) => {
-      const name = Object.keys(files).find((f) => f.startsWith("src/")) ?? "";
+      const name = Object.keys(files).find((f) => f.endsWith(".neuron")) ?? "";
       scenarios[name] = scenario;
       const events: TraceEvent[] =
-        name === "src/uno.neuron"
+        name === "uno/uno.neuron"
           ? [
               { t_ns: 0, kind: "OUT", name: "led", value: "true" },
               { t_ns: 500_000_000, kind: "OUT", name: "led", value: "false" },
@@ -86,7 +86,7 @@ describe("simulateSystem", () => {
       return { ok: true, events };
     };
     const r = await simulateSystem(project, 1_000_000_000, run);
-    expect(scenarios["src/plc.neuron"]).toBe("at 20000000 ns: start = true\nat 520000000 ns: start = false");
+    expect(scenarios["plc/plc.neuron"]).toBe("at 20000000 ns: start = true\nat 520000000 ns: start = false");
     expect(r.deliveries.map((d) => d.arrivesNs)).toEqual([20_000_000, 520_000_000]);
     // 20 ms of latency against a 10 ms budget.
     expect(r.overBudget).toEqual([{ link: 0, worstNs: 20_000_000, budgetNs: 10_000_000 }]);
@@ -95,7 +95,7 @@ describe("simulateSystem", () => {
 
   it("a failing device is reported and the others still run", async () => {
     const run: Runner = async (files) =>
-      files["src/uno.neuron"] ? { ok: false, message: "syntax error" } : { ok: true, events: [] };
+      files["uno/uno.neuron"] ? { ok: false, message: "syntax error" } : { ok: true, events: [] };
     const r = await simulateSystem(project, 1e9, run);
     expect(r.errors).toEqual([{ device: "uno", message: "syntax error" }]);
     expect(r.events.plc).toEqual([]);

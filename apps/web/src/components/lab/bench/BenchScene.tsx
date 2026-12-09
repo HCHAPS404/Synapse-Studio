@@ -4,7 +4,7 @@
 // their pins, dragging on the bench plane and dropping from the library.
 import { Canvas, useThree } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, PerspectiveCamera, Plane, Raycaster, Vector2, Vector3, type Camera, type Object3D } from "three";
+import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, MOUSE, PerspectiveCamera, Plane, Raycaster, TOUCH, Vector2, Vector3, type Camera, type Object3D } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { FOOTPRINT, TABLE, type BenchItem } from "@/lib/bench";
 import type { BoardModel, DeviceModel } from "@/lib/models";
@@ -22,7 +22,7 @@ export interface SceneDevice {
   pins: string[];
   at: BenchItem;
   /** A model of the device itself (robot arm, PLC bench), drawn instead of a board. */
-  kit?: { model: DeviceModel; nodes: Record<string, string>; on: Record<string, boolean> } | null;
+  kit?: { model: DeviceModel; nodes: Record<string, string>; on: Record<string, boolean>; pose?: readonly number[] } | null;
 }
 
 export interface ScenePart {
@@ -57,22 +57,81 @@ const EMPTY_VIEW: Box = [-0.22, -0.14, 0.22, 0.14];
  * Orbit controls that pause while an item is dragged. Each new `fitKey` frames `box`
  * from the front, about 50° above the bench (lab-bench B-R2).
  */
-function Controls({ enabled, fitKey, box, onControls }: { enabled: boolean; fitKey: number; box: Box; onControls: (c: OrbitControls | null) => void }) {
+function Controls({
+  enabled,
+  fitKey,
+  box,
+  arrows,
+  onControls,
+}: {
+  enabled: boolean;
+  fitKey: number;
+  box: Box;
+  /** Arrow keys pan the view (they move the selected item otherwise). */
+  arrows: boolean;
+  onControls: (c: OrbitControls | null) => void;
+}) {
   const { camera, gl } = useThree();
   const ref = useRef<OrbitControls | null>(null);
   const latest = useRef(box);
+  const arrowsRef = useRef(arrows);
   useEffect(() => {
     latest.current = box;
+    arrowsRef.current = arrows;
   });
   useEffect(() => {
     const c = new OrbitControls(camera, gl.domElement);
     c.maxPolarAngle = Math.PI * 0.47;
     c.minDistance = 0.12;
-    c.maxDistance = 1.8;
+    c.maxDistance = 3;
     c.enableDamping = false;
+    // Navigation (lab-bench B-R10): drag on the bench to move across it, right-drag or
+    // Shift + drag to turn around the point, wheel to zoom towards the pointer.
+    c.mouseButtons = { LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE };
+    c.touches = { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE };
+    c.screenSpacePanning = false;
+    c.zoomToCursor = true;
+    c.panSpeed = 1.2;
+    // The point the view turns around stays over the table.
+    const hold = () => {
+      const x = Math.min(TABLE.w / 2, Math.max(-TABLE.w / 2, c.target.x));
+      const z = Math.min(TABLE.d / 2, Math.max(-TABLE.d / 2, c.target.z));
+      if (x !== c.target.x || z !== c.target.z) {
+        camera.position.x += x - c.target.x;
+        camera.position.z += z - c.target.z;
+        c.target.x = x;
+        c.target.z = z;
+      }
+    };
+    c.addEventListener("change", hold);
+    // W A S D (and the arrows when nothing is selected) pan along the ground.
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target;
+      if ((el instanceof Element && el.closest("input, select, textarea, [contenteditable]")) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      const wasd = ["w", "a", "s", "d"].includes(k);
+      const arrow = arrowsRef.current && ["arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k);
+      if (!wasd && !arrow) return;
+      e.preventDefault();
+      const step = camera.position.distanceTo(c.target) * (e.shiftKey ? 0.25 : 0.08);
+      const ahead = c.target.clone().sub(camera.position).setY(0).normalize();
+      const right = new Vector3().crossVectors(ahead, new Vector3(0, 1, 0)).normalize();
+      const move = new Vector3();
+      if (k === "w" || k === "arrowup") move.add(ahead);
+      if (k === "s" || k === "arrowdown") move.sub(ahead);
+      if (k === "d" || k === "arrowright") move.add(right);
+      if (k === "a" || k === "arrowleft") move.sub(right);
+      move.multiplyScalar(step);
+      c.target.add(move);
+      camera.position.add(move);
+      c.update();
+    };
+    window.addEventListener("keydown", onKey);
     ref.current = c;
     onControls(c);
     return () => {
+      window.removeEventListener("keydown", onKey);
+      c.removeEventListener("change", hold);
       onControls(null);
       c.dispose();
     };
@@ -191,6 +250,11 @@ export function BenchScene({
   const accent = useTokenColor("color-accent-default", "#45d0c1");
   const focus = useTokenColor("color-focus-ring", "#b8a4ff");
   const signalOn = useTokenColor("color-signal-on", "#009e73");
+  // The work surface must read against the canvas in both themes: a table, a lighter mat
+  // and a 5 cm grid as a guide (DS-R12: one flat tone, no pattern or glow).
+  const tableColor = useTokenColor("color-bg-overlay", "#212b35");
+  const matColor = useTokenColor("color-bg-active", "#25303b");
+  const gridColor = useTokenColor("color-border-default", "#617185");
   const pick = useRef<((x: number, y: number) => Vector3 | null) | null>(null);
   const drag = useRef<{ id: string; dx: number; dz: number; moved: boolean } | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -204,6 +268,18 @@ export function BenchScene({
   const onControls = useCallback((c: OrbitControls | null) => {
     orbit.current = c;
   }, []);
+  // Double-click on an item moves the view over it (the target and the camera together).
+  const focusOn = (x: number, z: number) => {
+    const c = orbit.current;
+    if (!c) return;
+    const dx = x - c.target.x;
+    const dz = z - c.target.z;
+    c.target.x += dx;
+    c.target.z += dz;
+    c.object.position.x += dx;
+    c.object.position.z += dz;
+    c.update();
+  };
   // The model's shape is memoized, so the same value arriving again changes nothing.
   const setShape = useCallback((id: string, s: DeviceShape) => setShapes((all) => (all[id] === s ? all : { ...all, [id]: s })), []);
 
@@ -293,13 +369,13 @@ export function BenchScene({
         {/* The bench: a mat on a table, with a 5 cm grid. */}
         <mesh position={[0, -0.02, 0]} receiveShadow>
           <boxGeometry args={[TABLE.w + 0.08, 0.04, TABLE.d + 0.08]} />
-          <meshStandardMaterial color="#2a2f35" roughness={0.9} />
+          <meshStandardMaterial color={tableColor} roughness={0.9} />
         </mesh>
         <mesh position={[0, 0.0002, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[TABLE.w, TABLE.d]} />
-          <meshStandardMaterial color="#243a33" roughness={0.95} />
+          <meshStandardMaterial color={matColor} roughness={0.95} />
         </mesh>
-        <Grid color="#335047" />
+        <Grid color={gridColor} />
 
         {devices.map((d) => {
           const size = shapes[d.id]?.size ?? d.kit?.model.size ?? [0.07, 0.054];
@@ -317,10 +393,14 @@ export function BenchScene({
                 onHover(d.id);
               }}
               onPointerOut={() => onHover(null)}
+              onDoubleClick={(e) => {
+                e.stopPropagation();
+                focusOn(d.at.x, d.at.z);
+              }}
             >
               <Suspense fallback={<Footprint w={size[0]} d={size[1]} color={accent} opacity={0.12} />}>
                 {d.kit ? (
-                  <GlbDevice model={d.kit.model} nodes={d.kit.nodes} on={d.kit.on} onReady={(s) => setShape(d.id, s)} />
+                  <GlbDevice model={d.kit.model} nodes={d.kit.nodes} on={d.kit.on} pose={d.kit.pose} onReady={(s) => setShape(d.id, s)} />
                 ) : d.kit === undefined || d.model === undefined ? (
                   <Footprint w={size[0]} d={size[1]} color={accent} opacity={0.12} />
                 ) : d.model ? (
@@ -348,6 +428,10 @@ export function BenchScene({
               onHover(p.id);
             }}
             onPointerOut={() => onHover(null)}
+            onDoubleClick={(e) => {
+              e.stopPropagation();
+              focusOn(p.at.x, p.at.z);
+            }}
           >
             <PartModel part={p.part} value={p.value} />
             <Footprint w={PART_HALF * 2 + 0.008} d={PART_HALF * 2 + 0.008} color={selected === p.id ? focus : accent} opacity={selected === p.id ? 0.4 : 0.06} />
@@ -359,7 +443,7 @@ export function BenchScene({
         ))}
 
         <Picker onPicker={onPicker} />
-        <Controls enabled={!dragging} fitKey={fitKey} box={box} onControls={onControls} />
+        <Controls enabled={!dragging} fitKey={fitKey} box={box} arrows={selected === null} onControls={onControls} />
       </Canvas>
       {overlay}
     </div>

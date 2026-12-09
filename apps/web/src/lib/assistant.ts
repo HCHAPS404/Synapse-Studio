@@ -5,6 +5,7 @@
 // design doc until H2.4 generates them in `sdk-ts` from the OpenAPI.
 import { useSyncExternalStore } from "react";
 import { CORE, currentSession, guest } from "@/lib/auth";
+import { CELL, deviceFile } from "@/lib/layout";
 import type { DeviceKind, Project } from "@/lib/projects";
 
 export const PROPOSE_PATH = "/v1/ai/propose";
@@ -159,8 +160,8 @@ const DIALECT: Record<DeviceKind, Dialect> = { mcu: "mcu", plc: "plc", fpga: "hd
 
 /** The files of a project the assistant can work on: each device's module and the cell. */
 export function targetsOf(p: Project): Target[] {
-  const out: Target[] = p.devices.map((d) => ({ file: `src/${d.id}.neuron`, dialect: DIALECT[d.kind], board: d.type, label: d.id }));
-  if (p.files["system.neuron"] !== undefined) out.push({ file: "system.neuron", dialect: "cell", label: "system" });
+  const out: Target[] = p.devices.map((d) => ({ file: deviceFile(d.id), dialect: DIALECT[d.kind], board: d.type, label: d.id }));
+  if (p.files[CELL] !== undefined) out.push({ file: CELL, dialect: "cell", label: "system" });
   return out.filter((t) => p.files[t.file] !== undefined);
 }
 

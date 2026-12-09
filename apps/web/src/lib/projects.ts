@@ -1,7 +1,10 @@
 // Projects stored in the browser (IndexedDB), with folders, devices and templates.
-// Spec: .kiro/specs/projects-and-system/. The file layout is the same as the
-// repository and the CLI: neuron.toml, src/<device>.neuron, system.neuron, system.layout.json.
+// Spec: .kiro/specs/projects-and-system/ and project-layout/. The files of the whole system
+// are in `sources/` and each device has its own folder (see `lib/layout.ts`); projects
+// saved in the old flat layout are migrated when they are read.
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
+import { CELL, LAYOUT, MANIFEST, RESERVED, deviceFile, migrateLayout } from "@/lib/layout";
+import { plcBenchSource } from "@/lib/plcBench";
 import { blinkTemplate, fpgaTemplate } from "@/lib/program";
 import { boardPins, type TargetIndex } from "@/lib/targets";
 
@@ -49,13 +52,21 @@ async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBReq
   });
 }
 
-export async function listProjects(): Promise<Project[]> {
-  const all = await tx<Project[]>("readonly", (s) => s.getAll() as IDBRequest<Project[]>);
-  return all.sort((a, b) => b.updated - a.updated);
+/** A stored project in the current layout; an old one is migrated and saved (PL-R5). */
+async function current(p: Project): Promise<Project> {
+  const { project, changed } = migrateLayout(p);
+  if (changed) await tx("readwrite", (s) => s.put(project));
+  return project;
 }
 
-export function getProject(id: string): Promise<Project | undefined> {
-  return tx<Project | undefined>("readonly", (s) => s.get(id) as IDBRequest<Project | undefined>);
+export async function listProjects(): Promise<Project[]> {
+  const all = await tx<Project[]>("readonly", (s) => s.getAll() as IDBRequest<Project[]>);
+  return (await Promise.all(all.map(current))).sort((a, b) => b.updated - a.updated);
+}
+
+export async function getProject(id: string): Promise<Project | undefined> {
+  const p = await tx<Project | undefined>("readonly", (s) => s.get(id) as IDBRequest<Project | undefined>);
+  return p ? current(p) : undefined;
 }
 
 export async function saveProject(p: Project): Promise<Project> {
@@ -117,6 +128,8 @@ export function deviceSource(d: ProjectDevice, targets: TargetIndex): string {
       return blinkTemplate(board, boardPins(board, chip)).replace(/^module \w+/m, `module ${d.id}`);
     }
     case "plc":
+      // The training bench has a panel of switches, buttons and lamps: all of them are ports.
+      if (d.type === "yaskawa_mp2600iec") return plcBenchSource(d.id);
       return [
         "## Start/stop latch on a PLC (IEC 61131-3 scan).",
         `module ${d.id} for plc`,
@@ -153,6 +166,20 @@ export function deviceSource(d: ProjectDevice, targets: TargetIndex): string {
       ].join("\n");
     }
     case "robot":
+      // The SCARA has four axes: J1 and J2 in degrees, J3 (vertical) in millimetres, J4 in degrees.
+      if (d.type.includes("scara")) {
+        return [
+          "## Home, a point in front of the arm, and back. J3 is the vertical axis in mm.",
+          `module ${d.id} for robot`,
+          "point home = joints(0, 0, 0, 0) deg",
+          "point pick = joints(40, 60, -80, 0) deg",
+          "sequence demo():",
+          "  move ptp to home speed 50 %",
+          "  move ptp to pick speed 50 %",
+          "  move ptp to home speed 50 %",
+          "",
+        ].join("\n");
+      }
       return [
         "## Move to the home position.",
         `module ${d.id} for robot`,
@@ -198,13 +225,13 @@ export function createProject(
   devices: ProjectDevice[],
   targets: TargetIndex,
 ): Project {
-  const files: Record<string, string> = { "neuron.toml": manifest(name) };
+  const files: Record<string, string> = { [MANIFEST]: manifest(name) };
   if (template !== "blank") {
-    for (const d of devices) files[`src/${d.id}.neuron`] = deviceSource(d, targets);
+    for (const d of devices) files[deviceFile(d.id)] = deviceSource(d, targets);
   }
   if (template === "system" || devices.length > 1) {
-    files["system.neuron"] = cellSource(name, devices);
-    files["system.layout.json"] = layoutSource(devices);
+    files[CELL] = cellSource(name, devices);
+    files[LAYOUT] = layoutSource(devices);
   }
   const now = Date.now();
   return {
@@ -213,7 +240,8 @@ export function createProject(
     created: now,
     updated: now,
     devices,
-    folders: template === "blank" ? ["src"] : [],
+    // Each device has its folder even before it has code.
+    folders: template === "blank" ? devices.map((d) => d.id) : [],
     files,
   };
 }
@@ -221,10 +249,10 @@ export function createProject(
 /** Adds a device after creation: its source file and a `device` line in the cell. */
 export function addDevice(p: Project, d: ProjectDevice, targets: TargetIndex): Project {
   const devices = [...p.devices, d];
-  const files = { ...p.files, [`src/${d.id}.neuron`]: deviceSource(d, targets) };
-  if (files["system.neuron"] !== undefined) {
+  const files = { ...p.files, [deviceFile(d.id)]: deviceSource(d, targets) };
+  if (files[CELL] !== undefined) {
     const line = `  device ${d.id}: ${d.type} @ ${address(d, devices.length - 1)}`;
-    const cell = files["system.neuron"];
+    const cell = files[CELL];
     // After the last device line, or after the `cell` line.
     const lines = cell.split("\n");
     let at = lines.findIndex((l) => /^cell\s/.test(l)) + 1;
@@ -232,10 +260,10 @@ export function addDevice(p: Project, d: ProjectDevice, targets: TargetIndex): P
       if (/^\s+device\s/.test(l)) at = i + 1;
     });
     lines.splice(at, 0, line);
-    files["system.neuron"] = lines.join("\n");
+    files[CELL] = lines.join("\n");
   } else if (devices.length > 1) {
-    files["system.neuron"] = cellSource(p.name, devices);
-    files["system.layout.json"] = layoutSource(devices);
+    files[CELL] = cellSource(p.name, devices);
+    files[LAYOUT] = layoutSource(devices);
   }
   return { ...p, devices, files };
 }
@@ -306,5 +334,14 @@ export function importZip(data: Uint8Array, fallbackName: string): Project {
     }
   }
   const now = Date.now();
-  return { id: newId(), name: common ? top : fallbackName, created: now, updated: now, devices, folders, files };
+  // A zip in the old layout is migrated like a stored project (PL-R5).
+  return migrateLayout({ id: newId(), name: common ? top : fallbackName, created: now, updated: now, devices, folders, files }).project;
+}
+
+/** A device id that is free in the project and not reserved (PL-R3). */
+export function freeDeviceId(p: Project, base: string): string {
+  const taken = (id: string) => RESERVED.includes(id) || p.devices.some((d) => d.id === id) || p.files[deviceFile(id)] !== undefined;
+  let id = RESERVED.includes(base) ? `${base}1` : base;
+  for (let i = 2; taken(id); i++) id = `${base}${i}`;
+  return id;
 }

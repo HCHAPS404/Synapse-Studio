@@ -211,7 +211,8 @@
       "editor": "Code editor for {file}",
       "format": "Format (Shift+Alt+F)",
       "changed": "{name} changed {count} times",
-      "ranFor": "Simulated {seconds} s."
+      "ranFor": "Simulated {seconds} s.",
+      "moved": "At {seconds} s: move {kind} to {target}"
     },
     "splitter": {
       "side": "Resize the explorer",
@@ -445,10 +446,12 @@
         "login": "Log in",
         "register": "Create an account",
         "logout": "Log out",
-        "assistant": "Assistant"
+        "assistant": "Assistant",
+        "back": "Go back"
       }
     },
-    "assistant": "Assistant"
+    "assistant": "Assistant",
+    "back": "Back to the previous page"
   },
   "plc": {
     "run": "Run",
@@ -639,8 +642,7 @@
       "run": "Run"
     },
     "workflow": {
-      "kicker": "Workflow",
-      "title": "From an idea to a running machine in four steps",
+      "title": "How a program reaches a machine",
       "lead": "Each step uses the same program, so what you simulate is what you build.",
       "design": {
         "title": "Design",
@@ -660,11 +662,10 @@
       }
     },
     "capabilities": {
-      "kicker": "Capabilities",
-      "title": "What the compiler and the twin do for you",
+      "title": "What the editor, the compiler and the twin do",
       "types": {
         "title": "Typed I/O and units",
-        "body": "Pins, buses and physical quantities are types. Adding milliseconds to millivolts is a compile error, not a field bug.",
+        "body": "Pins, buses and physical quantities are types. Adding milliseconds to millivolts is a compile error.",
         "detail": "ms · mV · °C"
       },
       "safety": {
@@ -690,18 +691,16 @@
       "modes": {
         "title": "Simple or technical",
         "body": "Beginners see only what they need. Switch to Technical for chip data, raw traces, hashes and timing notes.",
-        "detail": "one switch, every page"
+        "detail": "Simple · Technical"
       }
     },
     "interop": {
-      "kicker": "Interoperability",
-      "title": "Bring the code you have. Emit the code each machine needs.",
+      "title": "Import existing programs and emit code for each machine",
       "lead": "Every translation comes with a fidelity report that says what is exact, what is equivalent and what it cannot keep.",
       "import": "Import",
       "emit": "Emit"
     },
     "targets": {
-      "kicker": "Targets",
       "title": "Boards and controllers",
       "mcu": {
         "kind": "Microcontrollers",
@@ -726,8 +725,8 @@
       "body": "SYNAPSE Studio checks and simulates your program, but it is not certified to IEC 61508 or ISO 13849. A hardwired emergency stop is always the authority, and AI is never in the safety path."
     },
     "final": {
-      "title": "Try it now",
-      "body": "Open the virtual lab or start a project. No account, no hardware, nothing to install."
+      "title": "Start in the browser",
+      "body": "The virtual lab and the editor work without an account or any hardware."
     },
     "footer": {
       "tagline": "Design once. Simulate in 3D. Compile to any machine.",
@@ -767,7 +766,7 @@
     "view": "View",
     "viewBench": "3D bench",
     "viewDiagram": "Diagram",
-    "hintEdit": "Drag items from the library onto the bench. Select one to wire it to a pin.",
+    "hintEdit": "Drag the bench to move around, right-drag to turn. Drag items in from the library.",
     "hintRun": "Running: click buttons and switches on the bench, set knobs and sensors in the inspector.",
     "run": "Run",
     "rerun": "Run again",
@@ -787,7 +786,7 @@
     },
     "canvas": "3D bench: drag to orbit, scroll to zoom, drag an item to move it",
     "emptyTitle": "An empty bench",
-    "emptyBody": "Take a board from the library, then add buttons, LEDs and sensors and wire them to its pins.",
+    "emptyBody": "Drag a board or a controller from the library onto the bench, then add buttons, LEDs and sensors and wire them to its pins. Use the Diagram view to check what is connected and watch it work.",
     "runErrors": "Some devices could not run",
     "inspector": "Inspector",
     "selectHint": "Select an item on the bench, or add one from the library.",
@@ -795,7 +794,12 @@
       "move": "Move",
       "rotate": "Rotate",
       "remove": "Remove",
-      "fit": "Fit view"
+      "fit": "Fit view",
+      "pan": "Move around",
+      "orbit": "Turn",
+      "orbitHow": "Right-drag or Shift + drag",
+      "zoom": "Zoom",
+      "zoomHow": "Mouse wheel"
     },
     "rotate": "Rotate 90°",
     "remove": "Remove",
@@ -851,7 +855,15 @@
     "panelHint": "Flip a switch here or click it on the bench; the lamps show the outputs.",
     "panelRunFirst": "Press Run to use the switches. Each port of the program sits on the switch or lamp of its address.",
     "panelSwitch": "switch {n}",
-    "panelLamp": "lamp {n}"
+    "panelLamp": "lamp {n}",
+    "workspaceName": "Lab workspace",
+    "openingWorkspace": "Opening the workspace…",
+    "workspaceFailed": "The workspace could not be opened in this browser.",
+    "toProjects": "Go to projects",
+    "newWorkspace": "New workspace",
+    "demoScenes": "Demo scenes",
+    "blankWorkspace": "Blank workspace",
+    "panelButton": "button {n}"
   },
   "assistant": {
     "title": "Assistant",

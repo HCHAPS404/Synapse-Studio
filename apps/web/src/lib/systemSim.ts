@@ -11,6 +11,7 @@
 // so the second device of the loop does not see the reply of the first; device states
 // that are not outputs (memory, timers) are only seen through outputs.
 import type { TraceEvent } from "@/compiler/client";
+import { MANIFEST, deviceFile } from "@/lib/layout";
 import type { Project } from "@/lib/projects";
 import { CELL, parseLinks, type Link } from "@/lib/system";
 
@@ -90,18 +91,19 @@ export async function simulateSystem(
   const links = parseLinks(project.files[CELL] ?? "");
   const ids = project.devices.map((d) => d.id);
   const { order: seq, loops } = order(ids, links);
-  const manifest = project.files["neuron.toml"];
+  const manifest = project.files[MANIFEST];
   const result: SimResult = { endNs, events: {}, deliveries: [], overBudget: [], loops, errors: [] };
   const inbox = new Map<string, string[]>(ids.map((d) => [d, [...(manual[d] ?? [])]]));
 
   for (const id of seq) {
-    const source = project.files[`src/${id}.neuron`];
+    const source = project.files[deviceFile(id)];
     if (source === undefined) {
-      result.errors.push({ device: id, message: `src/${id}.neuron is missing` });
+      result.errors.push({ device: id, message: `${deviceFile(id)} is missing` });
       continue;
     }
-    const files: Record<string, string> = { [`src/${id}.neuron`]: source };
-    if (manifest !== undefined) files["neuron.toml"] = manifest;
+    // The compiler reads only the device's module and the manifest (PL-R6).
+    const files: Record<string, string> = { [deviceFile(id)]: source };
+    if (manifest !== undefined) files[MANIFEST] = manifest;
     const r = await run(files, endNs, (inbox.get(id) ?? []).join("\n"));
     if (!r.ok) {
       result.errors.push({ device: id, message: r.message });

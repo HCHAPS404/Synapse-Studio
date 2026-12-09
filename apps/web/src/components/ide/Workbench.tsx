@@ -21,6 +21,7 @@ import {
 import dynamic from "next/dynamic";
 import { run as runProgram, type Diagnostic } from "@/compiler/client";
 import { blinkTemplate, fpgaTemplate, retarget } from "@/lib/program";
+import { deviceFile, deviceOfFile, devicePins } from "@/lib/layout";
 import { getProject, saveProject, writeFile, type Project } from "@/lib/projects";
 import { Explorer } from "./Explorer";
 import { Splitter } from "./Splitter";
@@ -81,7 +82,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   const [bottom, setBottom] = useState<BottomTab>("output");
   const [selected, setSelected] = useState<string | null>(null);
   // Scratch mode keeps pin choices in this browser, per board; projects keep them in
-  // src/<device>.pins.json next to the device code (W11).
+  // <device>/<device>.pins.json next to the device code (W11).
   const [scratchPins, setScratchPins] = useState<PinChoices>(EMPTY_PINS);
   const [simNs, setSimNs] = useState(0);
   // Rail (Files / Devices) and panel sizes, as in the Figma IDE workspace (3C).
@@ -114,7 +115,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     void getProject(projectId).then((p) => {
       if (!p) return setMissing(true);
       setProject(p);
-      const first = p.devices[0] ? `src/${p.devices[0].id}.neuron` : null;
+      const first = p.devices[0] ? deviceFile(p.devices[0].id) : null;
       setActiveFile(first && p.files[first] !== undefined ? first : (Object.keys(p.files).find((f) => f.endsWith(".neuron")) ?? null));
     });
   }, [projectId]);
@@ -132,7 +133,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   // In a project the board is the one of the device whose file is open: an MCU or FPGA
   // board itself, or the board a device manifest names (generic_artix7_board ->
   // artix7_35t_board). Other files (PLC, robot, system) have no board.
-  const activeDevice = project?.devices.find((d) => activeFile === `src/${d.id}.neuron`) ?? null;
+  const activeDevice = deviceOfFile(project?.devices ?? [], activeFile);
   const projectBoard =
     activeDevice && (activeDevice.kind === "mcu" || activeDevice.kind === "fpga")
       ? (targets?.devices.find((d) => d.name === activeDevice.type)?.target ?? activeDevice.type)
@@ -186,7 +187,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     if (board?.kind === "fpga" && model) return model.pins;
     return board && chip ? boardPins(board, chip) : [];
   }, [board, chip, model]);
-  const pinFile = project && activeDevice && (activeDevice.kind === "mcu" || activeDevice.kind === "fpga") ? `src/${activeDevice.id}.pins.json` : null;
+  const pinFile = project && activeDevice && (activeDevice.kind === "mcu" || activeDevice.kind === "fpga") ? devicePins(activeDevice.id) : null;
   const pinChoices =
     pinFile && project
       ? parsePinChoices(project.files[pinFile])
@@ -314,8 +315,12 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
     setSource((s) => (s === null || s === template ? null : retarget(s, name)));
   };
 
+  // A device with no board (PLC, robot, host computer) has a module to edit and run too.
+  const canEdit = board ? !!chip : !!(project && activeFile?.endsWith(".neuron"));
+  const canRun = !!board || canEdit;
+
   const run = async () => {
-    if (!board) return;
+    if (!canRun) return;
     if (hasErrors) {
       setOutput(t("run.checkFirst"));
       setBottom("problems");
@@ -370,11 +375,15 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   };
 
   // Plain summary of a run: how often each output changed.
-  const summary = (events: { kind: string; name: string }[]) => {
+  const summary = (events: { kind: string; name: string; value: string; t_ns: number }[]) => {
     const counts = new Map<string, number>();
     for (const e of events) if (e.kind === "OUT") counts.set(e.name, (counts.get(e.name) ?? 0) + 1);
     const lines = [...counts].map(([name, n]) => t("run.changed", { name, count: n }));
-    return [t("run.ranFor", { seconds: RUN_NS / 1e9 }), ...lines].join("\n");
+    // A robot program: each move with its target and the time it starts.
+    const moves = events
+      .filter((e) => e.kind === "MOVE")
+      .map((e) => t("run.moved", { seconds: (e.t_ns / 1e9).toFixed(1), kind: e.name, target: e.value }));
+    return [t("run.ranFor", { seconds: RUN_NS / 1e9 }), ...lines, ...moves].join("\n");
   };
 
   const visibleBoards = (targets?.boards ?? []).filter(
@@ -547,7 +556,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
                 {t("run.stop")}
               </Button>
             ) : (
-              <Button size="sm" variant="primary" icon="play" onClick={() => void run()} disabled={!board}>
+              <Button size="sm" variant="primary" icon="play" onClick={() => void run()} disabled={!canRun}>
                 {t("run.run")}
               </Button>
             )}
@@ -557,7 +566,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
           {isPlcFile && tab === "io" && (
             <PlcMonitor file={file} code={code} context={context} onOutput={(text) => setOutput(text)} />
           )}
-          {board && chip && (tab === "code" || (!isMcuFile && !(isPlcFile && tab === "io"))) && (!project || activeFile) && (
+          {canEdit && (tab === "code" || (!isMcuFile && !(isPlcFile && tab === "io"))) && (!project || activeFile) && (
             <CodeEditor
               file={file}
               value={code}

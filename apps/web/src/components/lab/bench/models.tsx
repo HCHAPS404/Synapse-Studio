@@ -76,6 +76,9 @@ const PILOT_ON = "#28cd5a";
 /** The panel toggles turn 44° about their local x from off (+22°) to on (−22°). */
 const TOGGLE_ON = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), (-44 * Math.PI) / 180);
 const IDENTITY = new Quaternion();
+const AXIS_Y = new Vector3(0, 1, 0);
+/** The joint nodes of the SCARA arm model, in the order of its axes. */
+const ARM_JOINTS = ["joint1", "joint2", "joint3", "joint4"];
 
 /**
  * Its own copy of a device model (robot arm, PLC bench): centred on its bench spot, the
@@ -87,6 +90,10 @@ class DeviceRig {
   readonly shape: DeviceShape;
   private readonly lamps = new Map<string, { mat: MeshStandardMaterial; lens: Color }[]>();
   private readonly toggles = new Map<string, { node: Object3D; rest: Quaternion }>();
+  /** Joints of an arm (`joint1`..`joint4`), when the model has them, with their rest position. */
+  private readonly joints: { node: Object3D; rest: Vector3 }[] = [];
+  /** Push buttons (ON, OFF): their own materials, which glow while pressed. */
+  private readonly pushes = new Map<string, { mat: MeshStandardMaterial; lens: Color }[]>();
 
   constructor(source: Group, model: DeviceModel, nodes: Record<string, string>) {
     this.scene = source.clone(true);
@@ -108,9 +115,27 @@ class DeviceRig {
       });
       this.lamps.set(name, mats);
     }
+    if (model.kind === "robot") {
+      for (const name of ARM_JOINTS) {
+        const node = this.scene.getObjectByName(name);
+        if (node) this.joints.push({ node, rest: node.position.clone() });
+      }
+    }
     for (const name of model.inputs) {
       const node = this.scene.getObjectByName(name);
-      if (node) this.toggles.set(name, { node, rest: node.quaternion.clone() });
+      if (!node) continue;
+      if (name.startsWith("btn_")) {
+        const mats: { mat: MeshStandardMaterial; lens: Color }[] = [];
+        node.traverse((o) => {
+          const m = o as Mesh;
+          if (m.isMesh && m.material instanceof MeshStandardMaterial) {
+            const own = m.material.clone();
+            m.material = own;
+            mats.push({ mat: own, lens: own.color.clone() });
+          }
+        });
+        this.pushes.set(name, mats);
+      } else this.toggles.set(name, { node, rest: node.quaternion.clone() });
     }
     // Cable ends: the top of the port's switch or lamp; ports without one share the plug
     // node (the back of an arm's base, the terminal strip of a bench), 8 mm apart.
@@ -136,6 +161,19 @@ class DeviceRig {
     this.shape = { anchors, size: [size.x, size.z] };
   }
 
+  /**
+   * Turns the arm to a pose `[J1 deg, J2 deg, J3 mm, J4 deg]` (lab-bench B-R12). Every joint
+   * turns or slides about the local +Y of its node (Martin's `robot.json`); the root scale
+   * is 0.001, so J3 is in the node's own millimetres.
+   */
+  moveJoints(pose: readonly number[]) {
+    this.joints.forEach(({ node, rest }, i) => {
+      const v = pose[i] ?? 0;
+      if (i === 2) node.position.set(rest.x, rest.y + v, rest.z);
+      else node.quaternion.setFromAxisAngle(AXIS_Y, (v * Math.PI) / 180);
+    });
+  }
+
   /** Lights the lamps and flips the switches that are on. */
   show(on: Record<string, boolean>) {
     // An unlit lamp is a dark lens; a lit one glows (the inspector also says On or Off).
@@ -146,6 +184,11 @@ class DeviceRig {
         mat.emissiveIntensity = on[name] ? 2.4 : 0;
       }
     for (const [name, t] of this.toggles) t.node.quaternion.copy(t.rest).multiply(on[name] ? TOGGLE_ON : IDENTITY);
+    for (const [name, mats] of this.pushes)
+      for (const { mat, lens } of mats) {
+        mat.emissive.copy(lens);
+        mat.emissiveIntensity = on[name] ? 1.6 : 0;
+      }
   }
 }
 
@@ -154,9 +197,12 @@ export function GlbDevice({
   model,
   nodes,
   on,
+  pose,
   onReady,
 }: {
   model: DeviceModel;
+  /** Joint pose of an arm, `[J1 deg, J2 deg, J3 mm, J4 deg]`. */
+  pose?: readonly number[];
   /** Port -> node of the model (from `portNodes`). */
   nodes: Record<string, string>;
   /** Node -> on, during a run (lamps lit, switches flipped). */
@@ -167,12 +213,13 @@ export function GlbDevice({
   const rig = useMemo(() => new DeviceRig(gltf.scene, model, nodes), [gltf, model, nodes]);
   useEffect(() => onReady(rig.shape), [rig, onReady]);
   useEffect(() => rig.show(on), [rig, on]);
+  useEffect(() => rig.moveJoints(pose ?? [0, 0, 0, 0]), [rig, pose]);
   return <primitive object={rig.scene} position={rig.offset} />;
 }
 
-/** Name of the nearest switch node (`sw_I<n>`) above a picked mesh, if any. */
+/** Name of the nearest panel input (a switch `sw_I<n>` or a button `btn_on`, `btn_off`) above a picked mesh. */
 export function switchNode(o: Object3D | null): string | null {
-  for (let n = o; n; n = n.parent) if (/^sw_I\d+$/.test(n.name)) return n.name;
+  for (let n = o; n; n = n.parent) if (/^(sw_I\d+|btn_on|btn_off)$/.test(n.name)) return n.name;
   return null;
 }
 

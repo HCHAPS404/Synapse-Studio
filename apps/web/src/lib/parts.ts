@@ -3,6 +3,8 @@
 // cell links devices only. The user's actions during a simulation (press, toggle, turn)
 // become scenario inputs of the device the component is wired to.
 
+import { PARTS } from "@/lib/layout";
+
 export type PartKind =
   | "led"
   | "button"
@@ -45,7 +47,7 @@ export interface Action {
   value: string;
 }
 
-export const PARTS = "system.parts.json";
+export { PARTS };
 
 /** Pins of each kind: components that drive a signal have `out`, the others `in`. */
 export const PART_PINS: Record<PartKind, { pin: "in" | "out"; analog: boolean }> = {
