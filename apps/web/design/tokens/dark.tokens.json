@@ -6,12 +6,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.054901960784313725,
-            0.07450980392156863,
-            0.09411764705882353
+            0.047058823529411764,
+            0.047058823529411764,
+            0.050980392156862744
           ],
           "alpha": 1,
-          "hex": "#0E1318"
+          "hex": "#0C0C0D"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:3:3",
@@ -25,12 +25,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.07450980392156863,
-            0.10196078431372549,
-            0.12941176470588237
+            0.07058823529411765,
+            0.07058823529411765,
+            0.0784313725490196
           ],
           "alpha": 1,
-          "hex": "#131A21"
+          "hex": "#121214"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:3:4",
@@ -44,12 +44,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.10196078431372549,
-            0.13333333333333333,
-            0.16862745098039217
+            0.09803921568627451,
+            0.09803921568627451,
+            0.10980392156862745
           ],
           "alpha": 1,
-          "hex": "#1A222B"
+          "hex": "#19191C"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:3:5",
@@ -63,12 +63,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.12941176470588237,
-            0.16862745098039217,
-            0.20784313725490197
+            0.12549019607843137,
+            0.12549019607843137,
+            0.1411764705882353
           ],
           "alpha": 1,
-          "hex": "#212B35"
+          "hex": "#202024"
         },
         "$description": "Opaque overlay surface, not a translucent scrim.",
         "$extensions": {
@@ -83,12 +83,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0392156862745098,
-            0.054901960784313725,
-            0.07450980392156863
+            0.03137254901960784,
+            0.03137254901960784,
+            0.0392156862745098
           ],
           "alpha": 1,
-          "hex": "#0A0E13"
+          "hex": "#08080A"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -102,11 +102,11 @@
           "colorSpace": "srgb",
           "components": [
             0.11372549019607843,
-            0.14901960784313725,
-            0.1843137254901961
+            0.11372549019607843,
+            0.12941176470588237
           ],
           "alpha": 1,
-          "hex": "#1D262F"
+          "hex": "#1D1D21"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -119,12 +119,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1450980392156863,
-            0.18823529411764706,
-            0.23137254901960785
+            0.1568627450980392,
+            0.1568627450980392,
+            0.17647058823529413
           ],
           "alpha": 1,
-          "hex": "#25303B"
+          "hex": "#28282D"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -137,12 +137,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.043137254901960784,
-            0.06274509803921569,
-            0.08235294117647059
+            0.0392156862745098,
+            0.0392156862745098,
+            0.043137254901960784
           ],
           "alpha": 1,
-          "hex": "#0B1015"
+          "hex": "#0A0A0B"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -157,12 +157,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9098039215686274,
-            0.9294117647058824,
-            0.9490196078431372
+            0.9529411764705882,
+            0.9529411764705882,
+            0.9568627450980393
           ],
           "alpha": 1,
-          "hex": "#E8EDF2"
+          "hex": "#F3F3F4"
         },
         "$description": "Minimum WCAG AA contrast 4.5:1 on all four theme backgrounds.",
         "$extensions": {
@@ -177,12 +177,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.6392156862745098,
-            0.6901960784313725,
-            0.7411764705882353
+            0.6745098039215687,
+            0.6745098039215687,
+            0.7019607843137254
           ],
           "alpha": 1,
-          "hex": "#A3B0BD"
+          "hex": "#ACACB3"
         },
         "$description": "Minimum WCAG AA contrast 4.5:1 on all four theme backgrounds.",
         "$extensions": {
@@ -197,12 +197,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.43529411764705883,
-            0.48627450980392156,
-            0.5372549019607843
+            0.4235294117647059,
+            0.4235294117647059,
+            0.4549019607843137
           ],
           "alpha": 1,
-          "hex": "#6F7C89"
+          "hex": "#6C6C74"
         },
         "$description": "Minimum WCAG AA contrast 4.5:1 on all four theme backgrounds.",
         "$extensions": {
@@ -217,12 +217,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.5294117647058824,
-            0.5803921568627451,
-            0.6313725490196078
+            0.5647058823529412,
+            0.5647058823529412,
+            0.6039215686274509
           ],
           "alpha": 1,
-          "hex": "#8794A1"
+          "hex": "#90909A"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -235,12 +235,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.01568627450980392,
-            0.12549019607843137,
-            0.11372549019607843
+            0.10588235294117647,
+            0.0392156862745098,
+            0.01568627450980392
           ],
           "alpha": 1,
-          "hex": "#04201D"
+          "hex": "#1B0A04"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -255,12 +255,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.3803921568627451,
-            0.44313725490196076,
-            0.5215686274509804
+            0.4196078431372549,
+            0.4196078431372549,
+            0.4549019607843137
           ],
           "alpha": 1,
-          "hex": "#617185"
+          "hex": "#6B6B74"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:3:10",
@@ -274,12 +274,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.12941176470588237,
-            0.16470588235294117,
-            0.20392156862745098
+            0.1411764705882353,
+            0.1411764705882353,
+            0.1568627450980392
           ],
           "alpha": 1,
-          "hex": "#212A34"
+          "hex": "#242428"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -292,12 +292,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.47843137254901963,
-            0.5411764705882353,
-            0.6078431372549019
+            0.5254901960784314,
+            0.5254901960784314,
+            0.5607843137254902
           ],
           "alpha": 1,
-          "hex": "#7A8A9B"
+          "hex": "#86868F"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -312,12 +312,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.27058823529411763,
-            0.8156862745098039,
-            0.7568627450980392
+            1,
+            0.47843137254901963,
+            0.3215686274509804
           ],
           "alpha": 1,
-          "hex": "#45D0C1"
+          "hex": "#FF7A52"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:3:11",
@@ -331,12 +331,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.42745098039215684,
-            0.8627450980392157,
-            0.8117647058823529
+            1,
+            0.5764705882352941,
+            0.43529411764705883
           ],
           "alpha": 1,
-          "hex": "#6DDCCF"
+          "hex": "#FF936F"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -349,12 +349,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1843137254901961,
-            0.7215686274509804,
-            0.6666666666666666
+            0.9254901960784314,
+            0.39215686274509803,
+            0.25098039215686274
           ],
           "alpha": 1,
-          "hex": "#2FB8AA"
+          "hex": "#EC6440"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -367,12 +367,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.27058823529411763,
-            0.8156862745098039,
-            0.7568627450980392
+            1,
+            0.47843137254901963,
+            0.3215686274509804
           ],
           "alpha": 0.12,
-          "hex": "#45D0C1"
+          "hex": "#FF7A52"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -385,12 +385,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.27058823529411763,
-            0.8156862745098039,
-            0.7568627450980392
+            1,
+            0.47843137254901963,
+            0.3215686274509804
           ],
           "alpha": 0.45,
-          "hex": "#45D0C1"
+          "hex": "#FF7A52"
         },
         "$extensions": {
           "com.figma.scopes": [
@@ -405,8 +405,8 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7215686440467834,
-            0.6431372761726379,
+            0.7215686274509804,
+            0.6431372549019608,
             1
           ],
           "alpha": 1,
@@ -775,17 +775,95 @@
           "colorSpace": "srgb",
           "components": [
             0.0196078431372549,
-            0.03137254901960784,
-            0.043137254901960784
+            0.0196078431372549,
+            0.023529411764705882
           ],
-          "alpha": 0.66,
-          "hex": "#05080B"
+          "alpha": 0.7,
+          "hex": "#050506"
         },
         "$extensions": {
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
         }
+      }
+    },
+    "ai": {
+      "from": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.43137254901960786,
+            0.5450980392156862,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#6E8BFF"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        },
+        "$description": "AI assistant gradient start (prompt border, orb). Decorative only; never the only cue."
+      },
+      "via": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6431372549019608,
+            0.4823529411764706,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#A47BFF"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        },
+        "$description": "AI assistant gradient middle. Decorative only; never the only cue."
+      },
+      "to": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.47843137254901963,
+            0.3215686274509804
+          ],
+          "alpha": 1,
+          "hex": "#FF7A52"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        },
+        "$description": "AI assistant gradient end, the accent hue. Decorative only; never the only cue."
+      },
+      "glow": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.47843137254901963,
+            0.3215686274509804
+          ],
+          "alpha": 0.16,
+          "hex": "#FF7A52"
+        },
+        "$extensions": {
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        },
+        "$description": "Warm glow behind the AI assistant greeting. Decorative only."
       }
     }
   },

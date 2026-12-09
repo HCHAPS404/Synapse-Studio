@@ -1781,3 +1781,8 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Folders:** `sources/` holds `neuron.toml`, `system.*` and the bench, layout and parts files; each device has its own folder with `<id>/<id>.neuron` and `<id>/<id>.pins.json`. Old projects and zips migrate on load; only `.neuron` sources and the manifest are sent to the compiler.
 - **Results:** 155 web tests, typecheck, lint green; Spanish and English keys equal.
 - **Open:** MotionWorks IEC (Ladder and GRAFCET views, ST and PLCopen export) is only specified (`plc-motionworks`, phases 2 to 4); the Yaskawa profile is untested on the vendor tool. The arm's motion has a fixed 1 s per move.
+## 2026-12-04 · Ember colour palette (Martin)
+- **Kiro features:** Figma-variables token files (DTCG), the token generator and the contrast test as the gate.
+- **Change:** `design/tokens/{dark,light}.tokens.json` now carry the Ember palette: warm neutral surfaces and an orange accent (dark `#FF7A52`, light `#B23C14`). Signal and device colours (Okabe-Ito) are unchanged. A new `color/ai/*` group (from, via, to, glow) is added to the tokens but no component uses it yet; the flat design rule (DS-R12) allows no gradients.
+- **Results:** `pnpm build:tokens` gives 121 variables; 155 web tests (contrast included), typecheck and lint green. Landing and assistant checked in dark.
+- **Open:** light theme checked by contrast test only, not by eye; the AI gradient is a design decision for Martin.
