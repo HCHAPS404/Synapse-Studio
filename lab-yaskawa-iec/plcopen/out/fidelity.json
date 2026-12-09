@@ -1,0 +1,24 @@
+{
+  "tool": "emit-plcopen",
+  "version": "0.0.1",
+  "target": "plc.plcopen",
+  "summary": {
+    "exact": 6,
+    "equivalent": 1,
+    "approximate": 0,
+    "modeled": 0,
+    "unsupported": 0
+  },
+  "entries": [
+    {
+      "file": "ladder_test.neuron",
+      "span": [
+        0,
+        0
+      ],
+      "class": "equivalent",
+      "construct": "safe state",
+      "note": "no statement of this program raises a fault, so the LD or SFC body has no safe-state network; the PLC must still be wired so that a hardwired emergency stop removes power from the outputs"
+    }
+  ]
+}

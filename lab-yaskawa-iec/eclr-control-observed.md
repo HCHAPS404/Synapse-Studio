@@ -61,3 +61,9 @@ Not to be replayed: it replaces the program on the controller.
   (offsets in eclr_watch.py), confirmed against capture 5.
 - Variable WRITE message: NOT yet captured. Capture 6 (17 events) contained only physical-switch
   changes. Next: write DO_00..02 from the MotionWorks watch window with IOTest copy lines commented.
+
+## Variable write (BOOL outputs): CONFIRMED 9 Dec 2026
+Capture 8 (MotionWorks Debug dialog, "Overwrite" on MO1_DO_01) gave service `0300` sub `000c`.
+eclr_write.py rebuilds the frame byte-for-byte (TRUE = `ffff`, FALSE = `0000`) and drove the pilots
+O-1..O-3 (high, low, chase) from Python with no MotionWorks action. Reply: 16-byte header + `00005c17`.
+Writable names are limited to MO1_DO_00..02 in the tool. Force (hold value) was not captured.

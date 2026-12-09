@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="SYNAPSE Studio" productName="Neuron" productVersion="0.0.1" creationDateTime="2026-01-01T00:00:00" />
+  <contentHeader name="LadderTest">
+    <coordinateInfo><fbd><scaling x="1" y="1" /></fbd><ld><scaling x="1" y="1" /></ld><sfc><scaling x="1" y="1" /></sfc></coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="LadderTest" pouType="program">
+        <interface>
+          <externalVars><variable name="MO1_DI_00">
+              <type><BOOL /></type>
+            </variable>
+            <variable name="MO1_DI_01">
+              <type><BOOL /></type>
+            </variable>
+            <variable name="PY_START">
+              <type><BOOL /></type>
+            </variable>
+            <variable name="PY_STOP">
+              <type><BOOL /></type>
+            </variable>
+            <variable name="MO1_DO_03">
+              <type><BOOL /></type>
+            </variable>
+            </externalVars><localVars>
+            <variable name="neuron_fault">
+              <type><BOOL /></type>
+            </variable>
+            <variable name="neuron_fault_code">
+              <type><INT /></type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <comment localId="1" height="20" width="300"><position x="0" y="0" /><content><xhtml:p>rung latch</xhtml:p></content></comment>
+            <leftPowerRail localId="2">
+              <position x="0" y="40" />
+              <connectionPointOut formalParameter="" />
+            </leftPowerRail>
+            <contact localId="3" negated="false" edge="none">
+              <position x="80" y="40" />
+              <connectionPointIn>
+                <connection refLocalId="2" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>MO1_DI_00</variable>
+            </contact>
+            <contact localId="4" negated="false" edge="none">
+              <position x="80" y="80" />
+              <connectionPointIn>
+                <connection refLocalId="2" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PY_START</variable>
+            </contact>
+            <contact localId="5" negated="false" edge="none">
+              <position x="80" y="80" />
+              <connectionPointIn>
+                <connection refLocalId="2" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>MO1_DO_03</variable>
+            </contact>
+            <contact localId="6" negated="true" edge="none">
+              <position x="160" y="40" />
+              <connectionPointIn>
+                <connection refLocalId="3" />
+                <connection refLocalId="4" />
+                <connection refLocalId="5" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>MO1_DI_01</variable>
+            </contact>
+            <contact localId="7" negated="true" edge="none">
+              <position x="240" y="40" />
+              <connectionPointIn>
+                <connection refLocalId="6" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>PY_STOP</variable>
+            </contact>
+            <coil localId="8" negated="false" storage="none" edge="none" executionOrderId="1">
+              <position x="320" y="40" />
+              <connectionPointIn>
+                <connection refLocalId="7" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>MO1_DO_03</variable>
+            </coil>
+            <rightPowerRail localId="9">
+              <position x="400" y="40" />
+              <connectionPointIn>
+                <connection refLocalId="8" />
+              </connectionPointIn>
+            </rightPowerRail>
+          </LD>
+        </body>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="neuron_config">
+        <resource name="neuron_resource">
+          <task name="task0" interval="T#10MS" priority="1">
+            <pouInstance name="LadderTest_instance" typeName="LadderTest" />
+          </task>
+        </resource>
+      </configuration>
+    </configurations>
+  </instances>
+</project>

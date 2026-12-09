@@ -1655,3 +1655,30 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
   own equipment; names are descriptive. This is our own tool to talk to a PLC we own.
 - **Roadmap:** Yaskawa first (in development). ABB PLCs and an Epson robot arm come next,
   each as its own target driver behind the same HAL.
+
+## 2026-12-09 - Yaskawa operation scripts: write path and Neuron -> PLCopen -> controller
+- **Kiro features:** steering (clean-room, E-STOP is the authority), spec-first on the
+  `yaskawa` ST/PLCopen profile; everything derived from our own captures of our own cell.
+- **Produced (own operation scripts, no MotionWorks at run time):**
+  - `eclr_write.py`: writes BOOL outputs (the four pilots and the PY_* test flags) over the
+    eCLR channel. The write frame (service `0300` sub `000c`, TRUE=`ffff`/FALSE=`0000`) was
+    reconstructed byte-for-byte from capture 8 and **confirmed on the controller 9 Dec 2026**,
+    driving pilots O-1..O-3 from Python with no MotionWorks action. Writable names are
+    allowlisted; the servo and other variables are refused.
+  - `eclr_client.py`: a session object (`with EclrClient(host) as plc`) wrapping state
+    commands and pilot writes; it turns every pilot off on exit.
+  - `eclr_watch.py`: recalibrated switch offsets (capture rec_cal2) and added output offsets,
+    verified by writing outputs and reading them back; a `--record` option saves raw polls.
+  - `switch_mirror.py`: mirrors physical switches I-1..I-3 onto pilots O-1..O-3 from Python
+    with no program on the PLC (~0.1 s reaction).
+  - `pilot_demo.py`: chase/blink/binary-count sequences over the controller's own channel.
+- **Produced (Neuron -> PLCopen -> real controller path):** `plcopen/ladder_test.neuron`
+  (a start/stop latch) emitted to PLCopen XML; `tools/lab/plcopen_externals.py` rewrites
+  located variables as `VAR_EXTERNAL` because this eCLR rejects direct addresses in programs;
+  compared against a from-scratch `LadderTest_motionworks.xml` reference. A from-scratch
+  `st/pilot_sequence.st` reference program is included for the chase scenario.
+- **Legal stance (unchanged):** no vendor manual, firmware or MotionWorks code was read,
+  decompiled or copied; the write protocol is reconstructed from the bytes on the wire of
+  equipment we own. This is our own operation tooling for a PLC we own.
+- **Pending:** Force (hold value) not yet captured; integer/analog writes; folding the
+  `VAR_EXTERNAL` rewrite into the PLCopen emitter so the lab stop-gap is no longer needed.

@@ -1,0 +1,22 @@
+## Lab scenario 1: start/stop latch on pilot O-4, from the physical switches or from Python.
+## Names are the project globals of the MP2600iec template (Global_Variables) plus the two
+## test flags PY_START / PY_STOP. Addresses are placeholders: tools/lab/plcopen_externals.py
+## turns every variable into a VAR_EXTERNAL, because this eCLR rejects direct addresses.
+module LadderTest for plc
+scan 10 ms
+
+inputs:
+  MO1_DI_00: bool @ %I0.0
+  MO1_DI_01: bool @ %I0.1
+  PY_START: bool @ %I0.2
+  PY_STOP: bool @ %I0.3
+
+outputs:
+  MO1_DO_03: bool @ %Q0.0
+
+rung latch:
+  MO1_DO_03 = (MO1_DI_00 or PY_START or MO1_DO_03) and not MO1_DI_01 and not PY_STOP
+
+safety:
+  safe_state:
+    MO1_DO_03 = false
