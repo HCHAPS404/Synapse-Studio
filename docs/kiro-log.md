@@ -1626,3 +1626,32 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Pending (human, session I5/I6):** confirm IP/firmware, HMI model and register base,
   motor nameplate, drive display state, the USB-4750 I/O map, and a safe decoupled jog.
   Nothing here touches the powered cell.
+
+## 2026-12-04 - Edge-daemon target HAL and the Yaskawa control channel (clean-room)
+- **Kiro features:** spec-driven work on the relay/daemon protocol, steering (E-STOP has
+  priority and is never bypassed; no vendor code or manual used; everything derived from
+  our own captures of our own controller).
+- **Produced (daemon):** a `TargetDriver` HAL (`services/edge-daemon/src/synapse_daemon/
+  targets/`): the `base.py` contract (lifecycle + capabilities, failed reads return `bad`
+  samples, RUN refused while E-STOP is not released), a `ModbusPlcTarget` driver, a
+  `VirtualPlcTarget` for the twin, a `TargetRegistry` with a `targets.toml` loader, and a
+  `safety.py` E-STOP guard. A `ControlServer` (`control.py`) exposing `POST /command` and
+  `GET /targets` through the same `CommandDispatcher` allowlist, loopback-only unless a
+  bearer token is set. New codes `NE1113` (operation not supported) and `NE1114` (state
+  change blocked by E-STOP), documented in `docs/errors/services.md`. 137 daemon tests
+  pass; ruff clean.
+- **Produced (lab, clean-room):** `lab-yaskawa-iec/` holds the derivation of the
+  MP2600iec runtime control channel (port 41100) from our own Wireshark captures:
+  `eclr-control-observed.md` (frame layout and service ids as observations, every meaning
+  a hypothesis until our own client reproduces it), `eclr_probe.py` (replays the captured
+  session-open, then sends one state command; Stop and Warm confirmed on the controller
+  4 Dec 2026, no login seen), `eclr_watch.py` (read-only variable poll), and a
+  from-scratch ST reference program `st/cell_run_probe.st` for the Modbus RUN/STOP
+  contract. A stdlib-only capture analyser `tools/lab/pcap_port_analyze.py` (+ test)
+  reports only observable structure (directions, lengths, constant prefixes, length-field
+  candidates), never a vendor decode.
+- **Legal stance:** no vendor manual, datasheet, firmware or MotionWorks code was read,
+  decompiled or copied. The protocol is reconstructed from the bytes on the wire of our
+  own equipment; names are descriptive. This is our own tool to talk to a PLC we own.
+- **Roadmap:** Yaskawa first (in development). ABB PLCs and an Epson robot arm come next,
+  each as its own target driver behind the same HAL.
