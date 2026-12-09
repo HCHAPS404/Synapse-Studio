@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { runFiles, type TraceEvent } from "@/compiler/client";
 import { parsePlc } from "@/lib/plc";
 import { valueAt } from "@/lib/systemSim";
+import { Icon } from "@/components/Icon";
 import styles from "./ide.module.css";
 
 const RUN_NS = 60_000_000_000; // one minute of PLC time
@@ -104,10 +105,10 @@ export function PlcMonitor({
     <div style={{ padding: 12 }}>
       <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
         {running ? (
-          <button onClick={stop}>■ {t("stop")}</button>
+          <button onClick={stop}><Icon name="stop" size={12} /> {t("stop")}</button>
         ) : (
           <button className="btn-primary" onClick={() => void start()}>
-            ▶ {t("run")}
+            <Icon name="play" size={12} /> {t("run")}
           </button>
         )}
         <span className={styles.muted}>
@@ -115,7 +116,7 @@ export function PlcMonitor({
           {program.scan && ` · ${t("scan", { scan: program.scan })}`}
         </span>
       </div>
-      {error && <p role="alert">⚠ {t("failed", { message: error })}</p>}
+      {error && <p role="alert"><Icon name="warning" size={14} /> {t("failed", { message: error })}</p>}
       {program.io.length === 0 && <p className={styles.muted}>{t("noIo")}</p>}
       <table className={styles.table}>
         <thead>
@@ -142,7 +143,7 @@ export function PlcMonitor({
                 <td>{isIn ? t("input") : t("output")}</td>
                 <td>
                   <span className={styles.signal} data-state={!running && !isIn ? "unknown" : isForced ? "forced" : v ? "on" : "off"}>
-                    {isForced ? "🔒" : v ? "✓" : "○"} {isForced ? `${t("forced")} · ${word}` : word}
+                    <Icon name={isForced ? "lock" : v ? "check" : "circle"} size={12} /> {isForced ? `${t("forced")} · ${word}` : word}
                   </span>
                 </td>
                 <td>
@@ -175,7 +176,7 @@ export function PlcMonitor({
                 <span className={styles.muted}>{r.name}</span>
                 <code>{r.lines.join(" ")}</code>
                 <span className={styles.signal} data-state={energised ? "on" : "off"}>
-                  {energised ? `✓ ${t("on")}` : `○ ${t("off")}`}
+                  <Icon name={energised ? "check" : "circle"} size={12} /> {energised ? t("on") : t("off")}
                 </span>
               </div>
             );

@@ -170,7 +170,7 @@
 .dialog {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--color-scrim-default);
   display: grid;
   place-items: center;
   z-index: 10;
@@ -246,6 +246,9 @@
   cursor: pointer;
 }
 .value {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-size: 10px;
   color: var(--color-text-secondary);
 }

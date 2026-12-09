@@ -120,7 +120,6 @@ export default async function Home() {
 
         <section id="workflow" className={styles.section} aria-labelledby="workflow-title">
           <div className={styles.sectionHead}>
-            <p className={styles.kicker}>{t("workflow.kicker")}</p>
             <h2 id="workflow-title">{t("workflow.title")}</h2>
             <p>{t("workflow.lead")}</p>
           </div>
@@ -142,7 +141,6 @@ export default async function Home() {
 
         <section id="capabilities" className={styles.section} aria-labelledby="cap-title">
           <div className={styles.sectionHead}>
-            <p className={styles.kicker}>{t("capabilities.kicker")}</p>
             <h2 id="cap-title">{t("capabilities.title")}</h2>
           </div>
           <ul className={styles.grid}>
@@ -162,7 +160,6 @@ export default async function Home() {
         <section id="interop" className={styles.section} aria-labelledby="interop-title">
           <div className={styles.interop}>
             <div className={styles.sectionHead}>
-              <p className={styles.kicker}>{t("interop.kicker")}</p>
               <h2 id="interop-title">{t("interop.title")}</h2>
               <p>{t("interop.lead")}</p>
             </div>
@@ -204,7 +201,6 @@ export default async function Home() {
 
         <section id="targets" className={styles.section} aria-labelledby="targets-title">
           <div className={styles.sectionHead}>
-            <p className={styles.kicker}>{t("targets.kicker")}</p>
             <h2 id="targets-title">{t("targets.title")}</h2>
           </div>
           <dl className={styles.targets}>

@@ -130,6 +130,12 @@ textarea {
   cursor: pointer;
 }
 
+/* An icon inline with text (plain buttons, paragraphs, table cells) sits on the text's
+   centre line instead of its baseline. No effect inside flex or grid containers. */
+:where(button, p, td, span) > svg {
+  vertical-align: -0.15em;
+}
+
 :where(button:hover:not(:disabled), select:hover:not(:disabled)) {
   background: var(--color-bg-hover);
   border-color: var(--color-border-default);

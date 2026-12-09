@@ -211,12 +211,6 @@ button.statusItem:hover:not(:disabled) {
 }
 .statusItem[data-live="true"] .statusDot {
   background: var(--color-status-success);
-  animation: blink 1s steps(2, jump-none) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0.3;
-  }
 }
 .tabs {
   display: flex;

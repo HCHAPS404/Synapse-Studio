@@ -5,6 +5,7 @@
 // are driven have an input on the left. During a simulation the controls are live.
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import { useTranslations } from "next-intl";
+import { Icon } from "@/components/Icon";
 import { PART_PINS, POT_MAX, type Part } from "@/lib/parts";
 import styles from "./system.module.css";
 
@@ -46,7 +47,7 @@ export function PartNode({ data, selected }: NodeProps<Node<PartData>>) {
     <div className={`${styles.part} ${selected ? styles.nodeSelected : ""}`}>
       {pin.pin === "in" && (
         <Handle type="target" position={Position.Left} id="in" className={styles.handle} data-connected={connected}>
-          {connected ? "✓" : null}
+          {connected ? <Icon name="check" size={10} /> : null}
         </Handle>
       )}
       <div className={styles.partTitle}>
@@ -105,12 +106,13 @@ export function PartNode({ data, selected }: NodeProps<Node<PartData>>) {
           />
         )}
         <span className={styles.value} data-on={on}>
-          ● {state}
+          <Icon name={on ? "success" : "circle"} size={11} />
+          {state}
         </span>
       </div>
       {pin.pin === "out" && (
         <Handle type="source" position={Position.Right} id="out" className={styles.handle} data-connected={connected}>
-          {connected ? "✓" : null}
+          {connected ? <Icon name="check" size={10} /> : null}
         </Handle>
       )}
     </div>

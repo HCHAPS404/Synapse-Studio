@@ -70,8 +70,8 @@ export function HeroVisual({
         <div className={styles.winBody}>
           <div className={styles.winRail}>
             <Icon name="files" size={16} />
-            <Icon name="mcu" size={16} />
-            <Icon name="cube" size={16} />
+            <Icon name="devices" size={16} />
+            <Icon name="lab" size={16} />
           </div>
           <div className={styles.winMain}>
             <div className={styles.winTabs}>

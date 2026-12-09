@@ -84,7 +84,8 @@ function PortValue({ v }: { v: string | null | undefined }) {
   const word = v === "true" ? "on" : v === "false" ? "off" : v;
   return (
     <span className={styles.value} data-on={isOn(v)}>
-      ● {word}
+      <Icon name={isOn(v) ? "success" : "circle"} size={11} />
+      {word}
     </span>
   );
 }
@@ -124,7 +125,7 @@ function DeviceNode({ data, selected }: NodeProps<Node<DeviceData>>) {
         {ins.map((p, i) => (
           <div key={`in-${p.name}`} className={styles.portIn} style={{ top: i * 22 }}>
             <Handle type="target" position={Position.Left} id={p.name} className={styles.handle} data-connected={connected.includes(`in:${p.name}`)}>
-              {connected.includes(`in:${p.name}`) ? "✓" : null}
+              {connected.includes(`in:${p.name}`) ? <Icon name="check" size={10} /> : null}
             </Handle>
             {p.name} <PortValue v={values[p.name]} />
           </div>
@@ -133,7 +134,7 @@ function DeviceNode({ data, selected }: NodeProps<Node<DeviceData>>) {
           <div key={`out-${p.name}`} className={styles.portOut} style={{ top: i * 22 }}>
             <PortValue v={values[p.name]} /> {p.name}
             <Handle type="source" position={Position.Right} id={p.name} className={styles.handle} data-connected={connected.includes(`out:${p.name}`)}>
-              {connected.includes(`out:${p.name}`) ? "✓" : null}
+              {connected.includes(`out:${p.name}`) ? <Icon name="check" size={10} /> : null}
             </Handle>
           </div>
         ))}
@@ -526,7 +527,7 @@ export function SystemDiagram({ projectId }: { projectId: string }) {
               <h2 className={styles.heading}>{t("sim.title")}</h2>
               <div className={styles.simBar}>
                 <button onClick={() => (simT >= sim.endNs ? (setSimT(0), setPlaying(true)) : setPlaying(!playing))}>
-                  {playing ? "❚❚" : "▶"}
+                  <Icon name={playing ? "pause" : "play"} size={14} />
                 </button>
                 <input
                   type="range"

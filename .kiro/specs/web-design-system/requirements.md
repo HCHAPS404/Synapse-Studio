@@ -25,6 +25,7 @@ logos, colours, icons or screen layouts (`docs/figma-brief.md`).
 | DS-R9 | Simple mode stays the default (P-R10); the switch is labelled "Simple / Technical" and is the same control everywhere | Fresh browser shows Simple |
 | DS-R10 | A 404 page in the same style | Unknown URL shows it with links to the sections |
 | DS-R11 | Accessibility: visible focus ring, never colour alone (icon or text with every status), `prefers-reduced-motion` respected, all strings through next-intl (English first, Spanish second) | Manual keyboard pass on every page |
+| DS-R12 | (2026-12-04, Martin) No generic "AI" look. (1) No decorative effects: no gradients, glows, blur, textures or looping animation; motion only shows a state change (a dialog opening, a spinner while busy). (2) Icons sit inline in text colour, never in tinted tiles; the accent is kept for actions, selection and focus. (3) Icons come from `Icon`, never Unicode glyphs or emoji. (4) Copy states facts: no eyebrow labels over every heading, no slogan headings, rhetorical triads, "X, not Y" or "do for you"; the product slogan (steering `product.md`) and the safety statement keep their wording. (5) 3D canvases use quiet guides (a bench grid is a hint, not a pattern) | grep finds no gradient, `backdrop-filter`, `@keyframes` outside spinners and dialogs, Unicode icon glyph in a `.tsx`, or accent-tinted icon tile; the landing has no kicker paragraphs |
 
 ## Out of scope
 

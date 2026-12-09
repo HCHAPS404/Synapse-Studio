@@ -28,8 +28,7 @@
   padding: 4px;
   border: var(--border-width) solid var(--color-border-subtle);
   border-radius: var(--radius-large);
-  background: color-mix(in srgb, var(--color-bg-panel) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--color-bg-panel);
   box-shadow: var(--shadow-raised);
 }
 .sep {

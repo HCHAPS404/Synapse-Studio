@@ -77,13 +77,8 @@
   background: var(--color-bg-panel);
 }
 .emptyIcon {
-  display: inline-grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-large);
-  background: var(--color-accent-subtle);
-  color: var(--color-accent-default);
+  display: inline-flex;
+  color: var(--color-text-tertiary);
 }
 .empty h2 {
   margin: var(--space-16) 0 4px;
