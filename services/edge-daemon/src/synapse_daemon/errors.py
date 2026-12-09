@@ -14,6 +14,8 @@ class ErrorCode(StrEnum):
     COMMAND_NOT_ALLOWED = "NE1109"
     DEPLOYMENT_BLOCKED = "NE1110"
     DEVICE_OFFLINE = "NE1111"
+    TARGET_NOT_SUPPORTED = "NE1113"
+    STATE_BLOCKED_ESTOP = "NE1114"
 
 
 class DaemonError(Exception):

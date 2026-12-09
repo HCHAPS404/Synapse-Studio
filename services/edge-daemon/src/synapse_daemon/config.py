@@ -59,6 +59,17 @@ class DaemonSettings(BaseSettings):
         default=False, description="Two deployment confirmations must be different people"
     )
 
+    # Local control API (scripts, Neuron, the web UI call commands through it). Loopback by
+    # default; binding any other address requires a token.
+    control_host: str = Field(default="127.0.0.1", description="Address the control API binds")
+    control_port: int = Field(default=8788, ge=0, le=65535, description="Control API port")
+    control_token: SecretStr | None = Field(
+        default=None, description="Bearer token required by the control API for commands"
+    )
+    targets_file: str | None = Field(
+        default=None, description="TOML file declaring the controllers (targets) to connect"
+    )
+
     # E-STOP (E5.10). The input is read-only; the software E-STOP is supplementary.
     estop_input: str | None = Field(
         default=None, description="Configured digital input the daemon reads the E-STOP from"

@@ -83,3 +83,15 @@ A calibration profile has fewer samples than the minimum, a non-positive value, 
 unit. Profiles with `trust = "measured"` need the samples that justify them (at least 30). The
 code is raised both by `neuron cell check --profile <file>` when it reads a profile and, on the
 Edge Daemon side, by the calibration pipeline that writes one.
+
+### NE1113 target operation not supported
+
+The target does not implement the requested operation (for example `set_state` or `deploy` on a
+Modbus-only PLC). The target's declared capabilities say what it supports. The daemon refuses the
+call instead of ignoring it.
+
+### NE1114 state change blocked by E-STOP
+
+A request to move a target to RUN was refused because the E-STOP circuit is tripped or its state
+is unknown. Nothing is written to the controller. Releasing the E-STOP and reading `released`
+again is the only way to allow RUN. STOP and the other states are not blocked by this code.

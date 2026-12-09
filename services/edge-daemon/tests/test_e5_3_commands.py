@@ -78,6 +78,16 @@ async def test_status_reports_offline_device() -> None:
 
 def test_allowlist_has_no_dangerous_command() -> None:
     # The allowlist never contains a shell, an allowlist edit or an E-STOP command.
-    assert set(ALLOWED_COMMANDS) == {"read_tag", "write_tag", "flash", "status", "reset_driver"}
+    assert set(ALLOWED_COMMANDS) == {
+        "read_tag",
+        "write_tag",
+        "flash",
+        "status",
+        "reset_driver",
+        "target_status",
+        "target_telemetry",
+        "target_write",
+        "target_set_state",
+    }
     for banned in ("shell", "exec", "estop", "set_allowlist", "eval"):
         assert banned not in ALLOWED_COMMANDS

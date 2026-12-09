@@ -8,11 +8,42 @@ configuration checked without hardware and without the cloud.
 from __future__ import annotations
 
 import argparse
+import asyncio
+import contextlib
 import sys
 
 from synapse_daemon import __version__
-from synapse_daemon.config import get_settings
+from synapse_daemon.commands import CommandDispatcher
+from synapse_daemon.config import DaemonSettings, get_settings
+from synapse_daemon.control import ControlServer
 from synapse_daemon.lan import run_mode
+from synapse_daemon.targets.registry import TargetRegistry, load_targets
+
+
+class _NoDevices:
+    """Device registry with no field-bus devices; targets are served separately."""
+
+    def driver_for(self, device: str) -> None:
+        return None
+
+
+async def serve(settings: DaemonSettings, stop: asyncio.Event | None = None) -> None:
+    """Connect the declared targets and serve the control API until `stop` is set."""
+    registry = load_targets(settings.targets_file) if settings.targets_file else TargetRegistry()
+    outcome = await registry.connect_all()
+    for name, err in outcome.items():
+        print(f"target {name}: {'connected' if err is None else 'OFFLINE - ' + err}")
+    token = settings.control_token.get_secret_value() if settings.control_token else None
+    server = ControlServer(
+        CommandDispatcher(_NoDevices(), registry), token=token, target_names=registry.names()
+    )
+    await server.start(settings.control_host, settings.control_port)
+    print(f"control API on {settings.control_host}:{server.port}")
+    try:
+        await (stop or asyncio.Event()).wait()
+    finally:
+        await server.stop()
+        await registry.close_all()
 
 
 def _run(_: argparse.Namespace) -> int:
@@ -23,6 +54,8 @@ def _run(_: argparse.Namespace) -> int:
         print("no service token configured: running offline (LAN only)")
     else:
         print(f"cell={settings.cell_id} relay={settings.relay_url}")
+    with contextlib.suppress(KeyboardInterrupt):
+        asyncio.run(serve(settings))
     return 0
 
 

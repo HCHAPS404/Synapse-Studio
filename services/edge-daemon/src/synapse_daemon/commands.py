@@ -14,6 +14,7 @@ from pydantic import BaseModel, ValidationError
 
 from synapse_daemon.drivers.base import Driver, DriverError, Sample, Value
 from synapse_daemon.errors import DaemonError, ErrorCode
+from synapse_daemon.targets.base import TargetDriver, TargetState
 
 
 class ReadTagArgs(BaseModel):
@@ -60,6 +61,33 @@ class ResetDriverArgs(BaseModel):
     device: str
 
 
+class TargetArgs(BaseModel):
+    """Address one target (controller): status and telemetry."""
+
+    model_config = {"extra": "forbid"}
+
+    target: str
+
+
+class TargetWriteArgs(BaseModel):
+    """Write one value to a writable channel of a target."""
+
+    model_config = {"extra": "forbid"}
+
+    target: str
+    channel: str
+    value: Value
+
+
+class TargetSetStateArgs(BaseModel):
+    """Request RUN/STOP/PAUSE/RESET. RUN is refused unless the E-STOP is released (NE1114)."""
+
+    model_config = {"extra": "forbid"}
+
+    target: str
+    state: TargetState
+
+
 # The allowlist: name -> argument model. Any other name is NE1109. Flash is wired to the
 # Flasher in E5.5; here it validates and is dispatched to the registered handler.
 ALLOWED_COMMANDS: dict[str, type[BaseModel]] = {
@@ -68,6 +96,10 @@ ALLOWED_COMMANDS: dict[str, type[BaseModel]] = {
     "flash": FlashArgs,
     "status": StatusArgs,
     "reset_driver": ResetDriverArgs,
+    "target_status": TargetArgs,
+    "target_telemetry": TargetArgs,
+    "target_write": TargetWriteArgs,
+    "target_set_state": TargetSetStateArgs,
 }
 
 
@@ -77,11 +109,24 @@ class DeviceRegistry(Protocol):
     def driver_for(self, device: str) -> Driver | None: ...
 
 
+class TargetLookup(Protocol):
+    """Resolves a target id to its connected target, or None when unknown."""
+
+    def target_for(self, name: str) -> TargetDriver | None: ...
+
+
 class CommandDispatcher:
     """Validates and runs allowlisted commands against the daemon's drivers."""
 
-    def __init__(self, registry: DeviceRegistry) -> None:
+    def __init__(self, registry: DeviceRegistry, targets: TargetLookup | None = None) -> None:
         self._registry = registry
+        self._targets = targets
+
+    def _require_target(self, name: str) -> TargetDriver:
+        target = self._targets.target_for(name) if self._targets is not None else None
+        if target is None:
+            raise DaemonError(ErrorCode.DEVICE_OFFLINE, f"target {name!r} is unknown or offline")
+        return target
 
     def validate(self, name: str, args: dict[str, Any]) -> BaseModel:
         """Reject an unknown command or bad arguments with `NE1109`."""
@@ -117,6 +162,24 @@ class CommandDispatcher:
             return await self._reset_driver(validated)
         if isinstance(validated, FlashArgs):
             return await self._flash(validated)
+        if isinstance(validated, TargetSetStateArgs):
+            target = self._require_target(validated.target)
+            return (await target.set_state(validated.state)).value
+        if isinstance(validated, TargetWriteArgs):
+            target = self._require_target(validated.target)
+            await target.write_io(validated.channel, validated.value)
+            return None
+        if isinstance(validated, TargetArgs):
+            target = self._require_target(validated.target)
+            if name == "target_status":
+                info = target.info
+                return {
+                    "target": info.target_id,
+                    "kind": info.kind,
+                    "vendor_class": info.vendor_class,
+                    "capabilities": sorted(c.value for c in info.capabilities),
+                }
+            return await target.read_telemetry()
         raise DaemonError(ErrorCode.COMMAND_NOT_ALLOWED, "unhandled command")  # pragma: no cover
 
     async def _read_tag(self, args: ReadTagArgs) -> Sample:
