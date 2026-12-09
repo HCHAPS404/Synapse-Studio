@@ -9,9 +9,10 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { FOOTPRINT, TABLE, type BenchItem } from "@/lib/bench";
 import type { BoardModel, DeviceModel } from "@/lib/models";
 import type { Part } from "@/lib/parts";
+import { propHalf, type Prop } from "@/lib/props";
 import type { ProjectDevice } from "@/lib/projects";
 import { useTokenColor } from "@/lib/tokens";
-import { Footprint, GenericDevice, GlbBoard, GlbDevice, PART_HALF, PartModel, switchNode, type DeviceShape } from "./models";
+import { Footprint, GenericDevice, GlbBoard, GlbDevice, PART_HALF, PartModel, PropModel, switchNode, type DeviceShape } from "./models";
 
 export interface SceneDevice {
   id: string;
@@ -29,6 +30,12 @@ export interface ScenePart {
   id: string;
   part: Part;
   value: string | null;
+  at: BenchItem;
+}
+
+export interface SceneProp {
+  id: string;
+  prop: Prop;
   at: BenchItem;
 }
 
@@ -212,6 +219,7 @@ function CableMesh({ from, to, on, selected, colors }: { from: Vector3; to: Vect
 export function BenchScene({
   devices,
   parts,
+  props,
   cables,
   selected,
   onSelect,
@@ -230,6 +238,7 @@ export function BenchScene({
   fitKey: number;
   devices: SceneDevice[];
   parts: ScenePart[];
+  props: SceneProp[];
   cables: Cable[];
   selected: string | null;
   onSelect: (id: string | null) => void;
@@ -250,6 +259,7 @@ export function BenchScene({
   const accent = useTokenColor("color-accent-default", "#45d0c1");
   const focus = useTokenColor("color-focus-ring", "#b8a4ff");
   const signalOn = useTokenColor("color-signal-on", "#009e73");
+  const propColor = useTokenColor("color-text-tertiary", "#8794a1");
   // The work surface must read against the canvas in both themes: a table, a lighter mat
   // and a 5 cm grid as a guide (DS-R12: one flat tone, no pattern or glow).
   const tableColor = useTokenColor("color-bg-overlay", "#212b35");
@@ -341,6 +351,7 @@ export function BenchScene({
       return { at: d.at, h: s ? Math.max(s[0], s[1]) / 2 : FOOTPRINT.device };
     }),
     ...parts.map((p) => ({ at: p.at, h: FOOTPRINT.part })),
+    ...props.map((p) => ({ at: p.at, h: Math.max(...propHalf(p.prop)) })),
   ];
   const box: Box =
     spans.length === 0
@@ -437,6 +448,33 @@ export function BenchScene({
             <Footprint w={PART_HALF * 2 + 0.008} d={PART_HALF * 2 + 0.008} color={selected === p.id ? focus : accent} opacity={selected === p.id ? 0.4 : 0.06} />
           </group>
         ))}
+
+        {props.map((p) => {
+          const [hx, hz] = propHalf(p.prop);
+          return (
+            <group
+              key={p.id}
+              position={[p.at.x, 0, p.at.z]}
+              rotation={[0, rad(p.at.rot), 0]}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                start(p.id, p.at, e.point);
+              }}
+              onPointerOver={(e) => {
+                e.stopPropagation();
+                onHover(p.id);
+              }}
+              onPointerOut={() => onHover(null)}
+              onDoubleClick={(e) => {
+                e.stopPropagation();
+                focusOn(p.at.x, p.at.z);
+              }}
+            >
+              <PropModel prop={p.prop} color={propColor} />
+              <Footprint w={hx * 2 + 0.012} d={hz * 2 + 0.012} color={selected === p.id ? focus : accent} opacity={selected === p.id ? 0.4 : 0.06} />
+            </group>
+          );
+        })}
 
         {ends.map(({ c, from, to }) => (
           <CableMesh key={c.key} from={from} to={to} on={c.on} selected={selected === c.part || selected === c.device} colors={{ on: signalOn, selected: focus }} />

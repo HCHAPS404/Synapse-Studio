@@ -1786,3 +1786,8 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Change:** `design/tokens/{dark,light}.tokens.json` now carry the Ember palette: warm neutral surfaces and an orange accent (dark `#FF7A52`, light `#B23C14`). Signal and device colours (Okabe-Ito) are unchanged. A new `color/ai/*` group (from, via, to, glow) is added to the tokens but no component uses it yet; the flat design rule (DS-R12) allows no gradients.
 - **Results:** `pnpm build:tokens` gives 121 variables; 155 web tests (contrast included), typecheck and lint green. Landing and assistant checked in dark.
 - **Open:** light theme checked by contrast test only, not by eye; the AI gradient is a design decision for Martin.
+## 2026-12-04 · Props on the lab bench (Martin)
+- **Kiro features:** spec-first (`lab-bench` B-R13, task LB12), a context-gatherer sub-agent to map the bench model, library, scene and inspector before touching them, property-based tests, and a scripted browser flow.
+- **Change:** the library has a "Props" group (Box, Cylinder, Sphere). The user picks the shape and each dimension in the inspector (5 to 200 mm). A prop is placed, moved, rotated and removed like a part. Shape and size are in `sources/system.props.json`; the position stays in `system.bench.json`. A prop has no pins, so the diagram and the simulator do not see it.
+- **Results:** 161 web tests, typecheck and lint green. In the browser a 60 × 120 mm cylinder and a 100 × 40 × 30 mm box survived a reload.
+- **Open:** picking a prop with the arm (gripper signal) is the next step; the arm's motion is still in beta.

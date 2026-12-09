@@ -782,7 +782,8 @@
       "controllers": "PLCs, robots and computers",
       "inputs": "Inputs",
       "outputs": "Outputs",
-      "sensors": "Sensors"
+      "sensors": "Sensors",
+      "props": "Props"
     },
     "canvas": "3D bench: drag to orbit, scroll to zoom, drag an item to move it",
     "emptyTitle": "An empty bench",
@@ -800,6 +801,17 @@
       "orbitHow": "Right-drag or Shift + drag",
       "zoom": "Zoom",
       "zoomHow": "Mouse wheel"
+    },
+    "prop": {
+      "shape": "Shape",
+      "box": "Box",
+      "cylinder": "Cylinder",
+      "sphere": "Sphere",
+      "width": "Width (mm)",
+      "depth": "Depth (mm)",
+      "height": "Height (mm)",
+      "diameter": "Diameter (mm)",
+      "limits": "Each dimension goes from {min} to {max} mm. A prop has no pins: it stands for something real, like a box or a bottle."
     },
     "rotate": "Rotate 90°",
     "remove": "Remove",

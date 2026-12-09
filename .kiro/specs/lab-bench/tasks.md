@@ -90,3 +90,12 @@
 - **Arm:** the SCARA starter runs home, to a point and back; the arm turns in the lab (checked at 0.1 s and 2.6 s of a run). The interpreter gives one MOVE per statement with a fixed 1 s duration and no trajectory, so speed, acceleration and blend do not change the motion; xyz targets use a closed-form inverse kinematics of the two links.
 - **IDE:** a robot, PLC or host file had no code editor and no Run in a project (both needed a board). Now they have both; a robot run lists its moves in the Output.
 - **Tests:** 155 web tests (property tests for the pose, the migration and the layout; real-compiler tests for the arm and the PLC program), typecheck, lint, en/es keys equal.
+
+- [x] LB12 Props (B-R13): Box, Cylinder and Sphere in the library with editable shape and dimensions, kept in `sources/system.props.json`; placed, moved, rotated and removed like parts; ignored by the diagram and the simulator
+
+## Results of LB12 (2026-12-04)
+
+- **Done:** `lib/props.ts` (shape rules, tolerant parse, canonical text, add, update, remove), `PROPS = sources/system.props.json`, a "Props" group in the library (Box, Cylinder, Sphere), `PropModel` in the scene, a prop inspector with a shape switch and one field per dimension (applied on Enter or blur, kept between 5 and 200 mm), removal with Delete. `clampItem` and `moveItem` take the half extent, so a resized or moved prop stays whole on the table.
+- **Checked in the browser:** a Cylinder added, set to 60 mm diameter and 120 mm height, a Box set to 100 × 40 × 30 mm; after a reload both were still on the bench with their sizes.
+- **Tests:** 161 web tests (6 new for props, property-based), typecheck, lint, en/es keys equal.
+- **Open:** the arm does not pick the prop yet (gripper signal and attach on contact), props have no colour choice, and the Diagram and the zip export were not exercised with props (the file sits under `sources/`, which the zip already carries).

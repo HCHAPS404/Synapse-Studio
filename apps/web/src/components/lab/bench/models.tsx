@@ -10,6 +10,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { BoardModel, DeviceModel } from "@/lib/models";
 import type { DeviceKind } from "@/lib/projects";
 import type { Part, PartKind } from "@/lib/parts";
+import type { Prop } from "@/lib/props";
 
 const MM = 0.001;
 const PCB = { mcu: "#1f5f3a", fpga: "#5a1f24", host: "#1d4f2e", module: "#1d3f6e" };
@@ -402,6 +403,17 @@ export function PartModel({ part, value }: { part: Part; value: string | null })
         </group>
       );
   }
+}
+
+/** A prop (lab-bench B-R13): a plain solid of the chosen shape and size, resting on the bench. */
+export function PropModel({ prop, color }: { prop: Prop; color: string }) {
+  const [w, d, h] = [prop.w * MM, prop.d * MM, prop.h * MM];
+  return (
+    <mesh position={[0, h / 2, 0]} castShadow receiveShadow>
+      {prop.shape === "box" ? <boxGeometry args={[w, h, d]} /> : prop.shape === "cylinder" ? <cylinderGeometry args={[w / 2, w / 2, h, 40]} /> : <sphereGeometry args={[w / 2, 40, 28]} />}
+      <meshStandardMaterial color={color} roughness={0.6} metalness={0.05} />
+    </mesh>
+  );
 }
 
 /** Material helper for the selection outline under an item. */

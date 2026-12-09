@@ -6,6 +6,7 @@ import { BENCH } from "@/lib/layout";
 import type { IoRole } from "@/lib/pinRoles";
 import type { DeviceKind } from "@/lib/projects";
 import type { PartKind } from "@/lib/parts";
+import { PROP_SHAPES, type PropShape } from "@/lib/props";
 import type { BoardPin, TargetIndex } from "@/lib/targets";
 
 export { BENCH };
@@ -60,9 +61,11 @@ export function benchText(b: Bench): string {
 const round3 = (v: number) => Math.round(v * 1000) / 1000;
 const MARGIN = 0.05;
 
-export function clampItem(it: BenchItem): BenchItem {
-  const hx = TABLE.w / 2 - MARGIN;
-  const hz = TABLE.d / 2 - MARGIN;
+/** Keeps an item on the table: the default margin, or its whole footprint (`half`) when it is big. */
+export function clampItem(it: BenchItem, half?: Half): BenchItem {
+  const margin = half ? Math.max(half[0], half[1]) + 0.01 : MARGIN;
+  const hx = TABLE.w / 2 - margin;
+  const hz = TABLE.d / 2 - margin;
   return { x: Math.min(hx, Math.max(-hx, it.x)), z: Math.min(hz, Math.max(-hz, it.z)), rot: ((it.rot % 360) + 360) % 360 };
 }
 
@@ -118,8 +121,8 @@ export function placeAll(b: Bench, devices: string[], parts: string[], half?: (i
   return out;
 }
 
-export function moveItem(b: Bench, id: string, it: BenchItem): Bench {
-  return { ...b, items: { ...b.items, [id]: clampItem(it) } };
+export function moveItem(b: Bench, id: string, it: BenchItem, half?: Half): Bench {
+  return { ...b, items: { ...b.items, [id]: clampItem(it, half) } };
 }
 
 export function removeItem(b: Bench, id: string): Bench {
@@ -130,11 +133,12 @@ export function removeItem(b: Bench, id: string): Bench {
 
 // ---------------------------------------------------------------- library
 
-export type LibraryGroup = "boards" | "controllers" | "inputs" | "outputs" | "sensors";
+export type LibraryGroup = "boards" | "controllers" | "inputs" | "outputs" | "sensors" | "props";
 
 export type LibraryEntry =
   | { key: string; group: LibraryGroup; what: "device"; kind: DeviceKind; type: string }
-  | { key: string; group: LibraryGroup; what: "part"; part: PartKind };
+  | { key: string; group: LibraryGroup; what: "part"; part: PartKind }
+  | { key: string; group: LibraryGroup; what: "prop"; shape: PropShape };
 
 const PART_GROUP: Record<PartKind, LibraryGroup> = {
   button: "inputs",
@@ -157,7 +161,8 @@ export function library(t: TargetIndex): LibraryEntry[] {
     .filter((d) => d.kind === "plc" || d.kind === "robot" || d.kind === "host")
     .map((d) => ({ key: `device:${d.name}`, group: "controllers", what: "device", kind: d.kind as DeviceKind, type: d.name }));
   const parts: LibraryEntry[] = (Object.keys(PART_GROUP) as PartKind[]).map((p) => ({ key: `part:${p}`, group: PART_GROUP[p], what: "part", part: p }));
-  return [...boards, ...others, ...parts];
+  const props: LibraryEntry[] = PROP_SHAPES.map((shape) => ({ key: `prop:${shape}`, group: "props", what: "prop", shape }));
+  return [...boards, ...others, ...parts, ...props];
 }
 
 // ---------------------------------------------------------------- sensors

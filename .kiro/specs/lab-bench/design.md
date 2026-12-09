@@ -29,6 +29,14 @@
   bench: on load, after a click-add, and on F or the toolbar button.
 - **Run.** `simulateSystem` for 30 s, played in real time; each action re-runs from the
   start with all actions (as the diagram does).
+- **Props (B-R13).** `sources/system.props.json` `{version: 1, props: [{id, shape, w, d, h}]}`
+  with sizes in whole millimetres; `lib/props.ts` parses it tolerantly and normalises the
+  shape: a cylinder has `d = w` (the diameter) and a sphere `d = h = w`. Positions stay in
+  `system.bench.json` with the other items, and props are laid out like parts (in front).
+  They are not a `PartKind`, so `system.parts.json`, the diagram and the simulator never
+  see them. The model sits on the bench top (`y = h / 2`), is drawn in a token colour and
+  has a selection outline like other items. A move or a resize keeps the whole footprint
+  on the table (`clampItem` takes the half extent).
 - **Components.** `lib/bench.ts` (layout, library, conversions, roles),
   `components/lab/bench/BenchView.tsx` (page), `BenchScene.tsx` (canvas),
   `models.tsx` (meshes), `bench.module.css`; `system/LabFromQuery.tsx` switches views.

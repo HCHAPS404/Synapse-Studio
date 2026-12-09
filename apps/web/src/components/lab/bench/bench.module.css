@@ -260,6 +260,11 @@
   flex-wrap: wrap;
   gap: var(--space-8);
 }
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
 .live {
   display: flex;
   flex-direction: column;

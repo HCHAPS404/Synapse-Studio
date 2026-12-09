@@ -37,15 +37,17 @@ import { loadBoardModel, loadDeviceModels, type BoardModel, type DeviceModel } f
 import { PARTS, PART_PINS, POT_MAX, addPart, addWire, driverOf, parseParts, partValueAt, partsText, press, removePart, scenarios, type Action, type Part, type PartKind } from "@/lib/parts";
 import { ioType, parseIo, setIo } from "@/lib/pinRoles";
 import { deviceFile } from "@/lib/layout";
+import { PROPS, PROP_MAX, PROP_MIN, PROP_SHAPES, addProp, parseProps, propHalf, propsText, removeProp, updateProp, type Prop, type PropShape } from "@/lib/props";
 import { addDevice, freeDeviceId, getProject, saveProject, toIdent, writeFile, type DeviceKind, type Project, type ProjectDevice } from "@/lib/projects";
 import { devicePorts } from "@/lib/system";
 import { simulateSystem, valueAt, type Runner, type SimResult } from "@/lib/systemSim";
 import { boardPins, friendlyName, loadTargets, type TargetIndex } from "@/lib/targets";
-import { BenchScene, type Cable, type SceneDevice, type ScenePart } from "./BenchScene";
+import { BenchScene, type Cable, type SceneDevice, type SceneProp, type ScenePart } from "./BenchScene";
 import styles from "./bench.module.css";
 
 const SIM_NS = 30_000_000_000;
-const GROUPS: LibraryGroup[] = ["boards", "controllers", "inputs", "outputs", "sensors"];
+const GROUPS: LibraryGroup[] = ["boards", "controllers", "inputs", "outputs", "sensors", "props"];
+const PROP_ICON: Record<PropShape, IconName> = { box: "cube", cylinder: "layers", sphere: "circle" };
 const KIND_ICON: Record<DeviceKind, IconName> = { mcu: "mcu", fpga: "fpga", plc: "plc", robot: "robot", host: "host" };
 const PART_ICON: Record<PartKind, IconName> = {
   led: "sun",
@@ -151,17 +153,21 @@ export function BenchView({ projectId }: { projectId: string }) {
   const parts = useMemo(() => parseParts(project?.files[PARTS]), [project]);
   const bench = useMemo(() => parseBench(project?.files[BENCH]), [project]);
   const devices = useMemo(() => project?.devices ?? [], [project]);
-  // Half extents of devices drawn with a model of their own, for the layout.
+  const propsFile = useMemo(() => parseProps(project?.files[PROPS]), [project]);
+  // Half extents of devices drawn with a model of their own and of props, for the layout.
   const halfOf = useMemo(() => {
     const byId = new Map(devices.map((d) => [d.id, kits?.[d.type]?.size] as const));
+    const propById = new Map(propsFile.props.map((p) => [p.id, propHalf(p)] as const));
     return (id: string): [number, number] | undefined => {
+      const pr = propById.get(id);
+      if (pr) return pr;
       const s = byId.get(id);
       return s ? [s[0] / 2, s[1] / 2] : undefined;
     };
-  }, [devices, kits]);
+  }, [devices, kits, propsFile]);
   const placed = useMemo(
-    () => ({ ...placeAll(bench, devices.map((d) => d.id), parts.parts.map((p) => p.id), halfOf), ...draft }),
-    [bench, devices, parts, draft, halfOf],
+    () => ({ ...placeAll(bench, devices.map((d) => d.id), [...parts.parts.map((p) => p.id), ...propsFile.props.map((p) => p.id)], halfOf), ...draft }),
+    [bench, devices, parts, propsFile, draft, halfOf],
   );
   // Port -> model node of each device with its own model (stable during a run).
   const kitNodes = useMemo(() => {
@@ -203,14 +209,32 @@ export function BenchView({ projectId }: { projectId: string }) {
   // ------------------------------------------------------------------ editing
   const savePlace = (id: string, it: BenchItem) => {
     if (!project) return;
-    update(writeFile(project, BENCH, benchText(moveItem({ ...bench, items: placed }, id, it))));
+    update(writeFile(project, BENCH, benchText(moveItem({ ...bench, items: placed }, id, it, halfOfProp(id)))));
+  };
+
+  /** Half extents of a prop, so it stays whole on the table; `undefined` for other items. */
+  const halfOfProp = (id: string) => {
+    const p = propsFile.props.find((q) => q.id === id);
+    return p ? propHalf(p) : undefined;
+  };
+
+  /** Changes the shape or a dimension of a prop and keeps it whole on the table. */
+  const editProp = (id: string, patch: Partial<Omit<Prop, "id">>) => {
+    if (!project) return;
+    const file = updateProp(propsFile, id, patch);
+    const p = file.props.find((q) => q.id === id);
+    let next = writeFile(project, PROPS, propsText(file));
+    const it = placed[id];
+    if (p && it) next = writeFile(next, BENCH, benchText(moveItem({ ...bench, items: placed }, id, it, propHalf(p))));
+    update(next);
   };
 
   const add = (entry: LibraryEntry, at?: { x: number; z: number }) => {
     if (!project || !targets) return;
-    const ids = [...devices.map((d) => d.id), ...parts.parts.map((p) => p.id)];
+    const ids = [...devices.map((d) => d.id), ...parts.parts.map((p) => p.id), ...propsFile.props.map((p) => p.id)];
     let next = project;
     let id: string;
+    let newProp: Prop | undefined;
     if (entry.what === "device") {
       const base = toIdent(entry.kind === "mcu" ? (entry.type.split("_")[0] ?? "mcu") : entry.kind);
       // Free in the project, not reserved, and different from every part (they share the bench).
@@ -218,22 +242,28 @@ export function BenchView({ projectId }: { projectId: string }) {
       for (let i = 2; ids.includes(candidate); i++) candidate = freeDeviceId(project, `${base}${i}`);
       id = candidate;
       next = addDevice(next, { id, kind: entry.kind, type: entry.type }, targets);
-    } else {
+    } else if (entry.what === "part") {
       // Its block in the diagram view: a grid of four per row under the devices.
       const n = parts.parts.length;
       const withPart = addPart(parts, entry.part, ids, 60 + (n % 4) * 300, 380 + Math.floor(n / 4) * 150);
       id = withPart.parts.at(-1)?.id ?? entry.part;
       next = writeFile(next, PARTS, partsText(withPart));
+    } else {
+      // A prop has no block in the diagram: only its shape and size file (B-R13).
+      const withProp = addProp(propsFile, entry.shape, ids);
+      newProp = withProp.props.at(-1);
+      id = newProp?.id ?? entry.shape;
+      next = writeFile(next, PROPS, propsText(withProp));
     }
     const newKit = entry.what === "device" ? kits?.[entry.type]?.size : undefined;
     const spots = placeAll(
       { ...bench, items: placed },
       [...devices.map((d) => d.id), ...(entry.what === "device" ? [id] : [])],
-      [...parts.parts.map((p) => p.id), ...(entry.what === "part" ? [id] : [])],
-      (x) => (x === id && newKit ? [newKit[0] / 2, newKit[1] / 2] : halfOf(x)),
+      [...parts.parts.map((p) => p.id), ...propsFile.props.map((p) => p.id), ...(entry.what === "device" ? [] : [id])],
+      (x) => (x === id ? (newProp ? propHalf(newProp) : newKit ? [newKit[0] / 2, newKit[1] / 2] : undefined) : halfOf(x)),
     );
     const spot = at ? { x: at.x, z: at.z, rot: 0 } : (spots[id] ?? { x: 0, z: 0, rot: 0 });
-    next = writeFile(next, BENCH, benchText(moveItem({ ...bench, items: spots }, id, spot)));
+    next = writeFile(next, BENCH, benchText(moveItem({ ...bench, items: spots }, id, spot, newProp ? propHalf(newProp) : undefined)));
     update(next);
     setSelected(id);
     setSim(null);
@@ -243,8 +273,10 @@ export function BenchView({ projectId }: { projectId: string }) {
   };
 
   const removeSelected = () => {
-    if (!project || !selected || !parts.parts.some((p) => p.id === selected)) return;
-    let next = writeFile(project, PARTS, partsText(removePart(parts, selected)));
+    if (!project || !selected) return;
+    const isPart = parts.parts.some((p) => p.id === selected);
+    if (!isPart && !propsFile.props.some((p) => p.id === selected)) return;
+    let next = isPart ? writeFile(project, PARTS, partsText(removePart(parts, selected))) : writeFile(project, PROPS, propsText(removeProp(propsFile, selected)));
     next = writeFile(next, BENCH, benchText(removeItem({ ...bench, items: placed }, selected)));
     update(next);
     setSelected(null);
@@ -440,6 +472,8 @@ export function BenchView({ projectId }: { projectId: string }) {
     return [{ key: `w${i}`, part, device, pin: pinOfPort(device, port), on: sim && digital ? isOn(partValue(part)) : false }];
   });
 
+  const sceneProps: SceneProp[] = propsFile.props.map((p) => ({ id: p.id, prop: p, at: placed[p.id] ?? { x: 0, z: 0, rot: 0 } }));
+  const selProp = propsFile.props.find((p) => p.id === selected) ?? null;
   const selPart = parts.parts.find((p) => p.id === selected) ?? null;
   const selDevice = devices.find((d) => d.id === selected) ?? null;
   const selKit = selDevice ? (kits?.[selDevice.type] ?? null) : null;
@@ -451,11 +485,15 @@ export function BenchView({ projectId }: { projectId: string }) {
           return node && node !== selKit.plug && (p.direction === "in" || p.direction === "out") ? [{ port: p.name, node, dir: p.direction }] : [];
         })
       : [];
-  const hovered = hover ? (parts.parts.find((p) => p.id === hover) ? tk(parts.parts.find((p) => p.id === hover)?.kind ?? "led") : friendlyName(devices.find((d) => d.id === hover)?.type ?? "")) : null;
+  const hoveredPart = parts.parts.find((p) => p.id === hover);
+  const hoveredProp = propsFile.props.find((p) => p.id === hover);
+  const hovered = hover ? (hoveredPart ? tk(hoveredPart.kind) : hoveredProp ? t(`prop.${hoveredProp.shape}`) : friendlyName(devices.find((d) => d.id === hover)?.type ?? "")) : null;
 
   const q = query.trim().toLowerCase();
-  const entryName = (e: LibraryEntry) => (e.what === "device" ? friendlyName(e.type) : tk(e.part));
-  const shown = lib.filter((e) => !q || entryName(e).toLowerCase().includes(q) || (e.what === "device" ? e.type : e.part).includes(q));
+  const entryName = (e: LibraryEntry) => (e.what === "device" ? friendlyName(e.type) : e.what === "part" ? tk(e.part) : t(`prop.${e.shape}`));
+  const entryId = (e: LibraryEntry) => (e.what === "device" ? e.type : e.what === "part" ? e.part : e.shape);
+  const entryIcon = (e: LibraryEntry): IconName => (e.what === "device" ? KIND_ICON[e.kind] : e.what === "part" ? PART_ICON[e.part] : PROP_ICON[e.shape]);
+  const shown = lib.filter((e) => !q || entryName(e).toLowerCase().includes(q) || entryId(e).includes(q));
 
   return (
     <div className={styles.frame}>
@@ -537,7 +575,7 @@ export function BenchView({ projectId }: { projectId: string }) {
                           style={{ ["--kind" as string]: e.what === "device" ? `var(--color-device-${e.kind})` : "var(--color-text-tertiary)" }}
                         >
                           <span className={styles.libIcon}>
-                            <Icon name={e.what === "device" ? KIND_ICON[e.kind] : PART_ICON[e.part]} size={16} />
+                            <Icon name={entryIcon(e)} size={16} />
                           </span>
                           <span className={styles.libName}>{entryName(e)}</span>
                           <Icon name="plus" size={14} className={styles.libAdd} />
@@ -555,6 +593,7 @@ export function BenchView({ projectId }: { projectId: string }) {
           <BenchScene
             devices={sceneDevices}
             parts={sceneParts}
+            props={sceneProps}
             cables={cables}
             selected={selected}
             onSelect={setSelected}
@@ -581,7 +620,7 @@ export function BenchView({ projectId }: { projectId: string }) {
             overlay={
               <>
                 {hovered && <span className={styles.tip}>{hovered}</span>}
-                {devices.length === 0 && parts.parts.length === 0 && (
+                {devices.length === 0 && parts.parts.length === 0 && propsFile.props.length === 0 && (
                   <div className={styles.emptyBench}>
                     <Icon name="cube" size={22} />
                     <strong>{t("emptyTitle")}</strong>
@@ -603,14 +642,14 @@ export function BenchView({ projectId }: { projectId: string }) {
         <aside className={styles.inspector} aria-label={t("inspector")} aria-live="polite">
           <PanelHeader title={t("inspector")} />
           <div className={styles.inspBody}>
-            {!selPart && !selDevice && (
+            {!selPart && !selDevice && !selProp && (
               <div className={styles.inspEmpty}>
                 <p>{t("selectHint")}</p>
-                {(devices.length > 0 || parts.parts.length > 0) && (
+                {(devices.length > 0 || parts.parts.length > 0 || propsFile.props.length > 0) && (
                   <>
                     <h3 className={styles.sectionTitle}>{t("onBench")}</h3>
                     <ul className={styles.wireList}>
-                      {[...devices.map((d) => ({ id: d.id, label: friendlyName(d.type), icon: KIND_ICON[d.kind] })), ...parts.parts.map((p) => ({ id: p.id, label: tk(p.kind), icon: PART_ICON[p.kind] }))].map((it) => (
+                      {[...devices.map((d) => ({ id: d.id, label: friendlyName(d.type), icon: KIND_ICON[d.kind] })), ...parts.parts.map((p) => ({ id: p.id, label: tk(p.kind), icon: PART_ICON[p.kind] })), ...propsFile.props.map((p) => ({ id: p.id, label: t(`prop.${p.shape}`), icon: PROP_ICON[p.shape] }))].map((it) => (
                         <li key={it.id}>
                           <button type="button" onClick={() => setSelected(it.id)}>
                             <Icon name={it.icon} size={14} />
@@ -735,6 +774,8 @@ export function BenchView({ projectId }: { projectId: string }) {
               </>
             )}
 
+            {selProp && <PropPanel prop={selProp} onChange={(patch) => editProp(selProp.id, patch)} onRotate={() => rotateSelected(90)} onRemove={removeSelected} />}
+
             {selPart && (
               <PartPanel
                 part={selPart}
@@ -758,6 +799,80 @@ export function BenchView({ projectId }: { projectId: string }) {
         </aside>
       </div>
     </div>
+  );
+}
+
+/** One dimension in millimetres: typed freely, applied (and kept inside the limits) on Enter or blur. */
+function Dim({ label, value, onCommit }: { label: string; value: number; onCommit: (mm: number) => void }) {
+  const [text, setText] = useState(String(value));
+  const commit = () => {
+    const n = Number(text);
+    if (text.trim() === "" || !Number.isFinite(n)) return setText(String(value));
+    const mm = Math.min(PROP_MAX, Math.max(PROP_MIN, Math.round(n)));
+    setText(String(mm));
+    if (mm !== value) onCommit(mm);
+  };
+  return (
+    <TextField
+      size="md"
+      type="number"
+      inputMode="numeric"
+      min={PROP_MIN}
+      max={PROP_MAX}
+      step={1}
+      label={label}
+      value={text}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={commit}
+      onKeyDown={(e) => e.key === "Enter" && commit()}
+    />
+  );
+}
+
+/** The inspector of a prop: its shape and dimensions (lab-bench B-R13). */
+function PropPanel({ prop, onChange, onRotate, onRemove }: { prop: Prop; onChange: (patch: Partial<Omit<Prop, "id">>) => void; onRotate: () => void; onRemove: () => void }) {
+  const t = useTranslations("bench");
+  // The key makes a field start again from the stored value when the shape or the size changes.
+  const k = (n: string, v: number) => `${prop.id}-${prop.shape}-${n}-${v}`;
+  return (
+    <>
+      <div className={styles.itemHead}>
+        <Icon name={PROP_ICON[prop.shape]} size={18} />
+        <div>
+          <strong className="mono">{prop.id}</strong>
+          <span>{t(`prop.${prop.shape}`)}</span>
+        </div>
+      </div>
+      <Segmented
+        label={t("prop.shape")}
+        value={prop.shape}
+        onChange={(shape) => onChange({ shape })}
+        options={PROP_SHAPES.map((s) => ({ value: s, label: t(`prop.${s}`), icon: PROP_ICON[s] }))}
+      />
+      <div className={styles.fields}>
+        {prop.shape === "box" ? (
+          <>
+            <Dim key={k("w", prop.w)} label={t("prop.width")} value={prop.w} onCommit={(w) => onChange({ w })} />
+            <Dim key={k("d", prop.d)} label={t("prop.depth")} value={prop.d} onCommit={(d) => onChange({ d })} />
+            <Dim key={k("h", prop.h)} label={t("prop.height")} value={prop.h} onCommit={(h) => onChange({ h })} />
+          </>
+        ) : (
+          <>
+            <Dim key={k("w", prop.w)} label={t("prop.diameter")} value={prop.w} onCommit={(w) => onChange({ w })} />
+            {prop.shape === "cylinder" && <Dim key={k("h", prop.h)} label={t("prop.height")} value={prop.h} onCommit={(h) => onChange({ h })} />}
+          </>
+        )}
+      </div>
+      <p className={styles.note}>{t("prop.limits", { min: PROP_MIN, max: PROP_MAX })}</p>
+      <div className={styles.row}>
+        <Button size="sm" icon="restart" onClick={onRotate}>
+          {t("rotate")}
+        </Button>
+        <Button size="sm" variant="danger" icon="trash" onClick={onRemove}>
+          {t("remove")}
+        </Button>
+      </div>
+    </>
   );
 }
 

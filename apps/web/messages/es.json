@@ -782,7 +782,8 @@
       "controllers": "PLC, robots y ordenadores",
       "inputs": "Entradas",
       "outputs": "Salidas",
-      "sensors": "Sensores"
+      "sensors": "Sensores",
+      "props": "Piezas"
     },
     "canvas": "Banco 3D: arrastra para orbitar, rueda para acercar, arrastra un elemento para moverlo",
     "emptyTitle": "Un banco vacío",
@@ -800,6 +801,17 @@
       "orbitHow": "Botón derecho o Mayús + arrastrar",
       "zoom": "Zoom",
       "zoomHow": "Rueda del ratón"
+    },
+    "prop": {
+      "shape": "Forma",
+      "box": "Caja",
+      "cylinder": "Cilindro",
+      "sphere": "Esfera",
+      "width": "Ancho (mm)",
+      "depth": "Fondo (mm)",
+      "height": "Alto (mm)",
+      "diameter": "Diámetro (mm)",
+      "limits": "Cada dimensión va de {min} a {max} mm. Una pieza no tiene pines: representa algo real, como una caja o una botella."
     },
     "rotate": "Girar 90°",
     "remove": "Quitar",

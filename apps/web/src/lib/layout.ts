@@ -12,6 +12,8 @@ export const CELL = `${SOURCES}/system.neuron`;
 export const LAYOUT = `${SOURCES}/system.layout.json`;
 export const BENCH = `${SOURCES}/system.bench.json`;
 export const PARTS = `${SOURCES}/system.parts.json`;
+/** Shape and size of the props on the bench (lab-bench B-R13); their positions are in `BENCH`. */
+export const PROPS = `${SOURCES}/system.props.json`;
 
 /** The folder of a device. */
 export const deviceDir = (id: string) => id;
