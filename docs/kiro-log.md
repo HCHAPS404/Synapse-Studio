@@ -1791,3 +1791,7 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Change:** the library has a "Props" group (Box, Cylinder, Sphere). The user picks the shape and each dimension in the inspector (5 to 200 mm). A prop is placed, moved, rotated and removed like a part. Shape and size are in `sources/system.props.json`; the position stays in `system.bench.json`. A prop has no pins, so the diagram and the simulator do not see it.
 - **Results:** 161 web tests, typecheck and lint green. In the browser a 60 × 120 mm cylinder and a 100 × 40 × 30 mm box survived a reload.
 - **Open:** picking a prop with the arm (gripper signal) is the next step; the arm's motion is still in beta.
+## 2026-12-04 · UI audit and first fixes (Martin)
+- **Kiro features:** scripted browser tours of the landing, projects, editor, lab, assistant and login in dark and light.
+- **Fixed:** the footer divider was wider than the content; an empty lab bench framed only 44 x 28 cm of the 160 x 80 cm table, so the table edges were not visible; the assistant header said "Assistant > Assistant"; the empty-bench card covered the middle of the table (now at the bottom).
+- **Seen, not fixed:** the editor tab bar shows "Code" instead of the file name and the editor has a stray mark at the top right in light mode; the login left panel is mostly empty; the Next dev server preloads the not-found stylesheet on every page; the library list is long with no collapsible groups.
