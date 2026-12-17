@@ -86,7 +86,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   const [scratchPins, setScratchPins] = useState<PinChoices>(EMPTY_PINS);
   const [simNs, setSimNs] = useState(0);
   // Rail (Files / Devices) and panel sizes, as in the Figma IDE workspace (3C).
-  const [rail, setRail] = useState<"files" | "devices">("files");
+  const [rail, setRail] = useState<"files" | "devices">(projectId ? "files" : "devices");
   const [sideW, setSideW] = useState(260);
   const [propsW, setPropsW] = useState(280);
   const [bottomH, setBottomH] = useState(200);
@@ -318,6 +318,9 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
   // A device with no board (PLC, robot, host computer) has a module to edit and run too.
   const canEdit = board ? !!chip : !!(project && activeFile?.endsWith(".neuron"));
   const canRun = !!board || canEdit;
+  // Any other file of a project (manifest, lab JSON) opens as plain text; the lab's own files are read only.
+  const textFile = !board && !!project && !!activeFile && !activeFile.endsWith(".neuron");
+  const generated = textFile && /(^|\/)(system\.[a-z]+\.json|[a-z0-9_]+\.pins\.json)$/.test(activeFile ?? "");
 
   const run = async () => {
     if (!canRun) return;
@@ -454,7 +457,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
       <Splitter axis="y" value={bottomH} min={80} max={520} invert onChange={setBottomH} label={t("splitter.bottom")} style={{ bottom: STATUS + bottomH - 3, left: RAIL }} />
 
       <aside className={styles.side} aria-label={project ? tx("title") : t("side.boards")}>
-        <PanelHeader title={project ? (rail === "devices" ? tx("devices") : tx("title")) : t("side.boards")} />
+        <PanelHeader title={projectId ? (rail === "devices" ? tx("devices") : tx("title")) : rail === "devices" ? t("side.boards") : t("side.scratchFiles")} />
         <div className={styles.sideBody}>
         {missing && (
           <div className={styles.missing}>
@@ -486,7 +489,24 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
             />
           </>
         )}
-        {!projectId && (
+        {projectId && !missing && !(project && targets) && <p className={styles.muted}>{t("loading")}</p>}
+        {!projectId && rail === "files" && (
+          <>
+            <ul className={styles.tree}>
+              <li>
+                <button className={styles.treeItem} aria-current="true" onClick={() => setTab("code")}>
+                  <strong>{t("side.scratchFile")}</strong>
+                </button>
+              </li>
+            </ul>
+            <p className={styles.muted}>{t("side.scratchHint")}</p>
+            <p className={styles.muted}>{t("side.pickBoard")}</p>
+            <Link href="/projects" className={styles.systemLink}>
+              {t("side.scratchProjects")}
+            </Link>
+          </>
+        )}
+        {!projectId && rail === "devices" && (
           <>
         <span className={styles.searchWrap}>
           <Icon name="search" size={14} />
@@ -551,6 +571,7 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
             {board && (
               <Badge dot={`var(--color-device-${board.kind === "fpga" ? "fpga" : "mcu"})`}>{friendlyName(board.name)}</Badge>
             )}
+            {generated && <Badge>{t("run.generated")}</Badge>}
             {playback ? (
               <Button size="sm" variant="danger" icon="stop" onClick={stop}>
                 {t("run.stop")}
@@ -582,6 +603,19 @@ export function Workbench({ projectId = null }: { projectId?: string | null }) {
               hide={details ? undefined : EXPERT_NOTES}
               reveal={reveal}
               ariaLabel={t("run.editor", { file })}
+            />
+          )}
+          {textFile && activeFile && (
+            <CodeEditor
+              file={activeFile}
+              value={code}
+              plain
+              readOnly={generated}
+              onChange={(text) => {
+                if (project && project.files[activeFile] !== text) updateProject(writeFile(project, activeFile, text));
+              }}
+              onDiagnostics={setDiagnostics}
+              ariaLabel={t("run.editor", { file: activeFile })}
             />
           )}
           {board && chip && tab === "pins" && (

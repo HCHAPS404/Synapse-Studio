@@ -22,7 +22,12 @@
       "group": {
         "mcu": "Microcontroladores",
         "fpga": "Placas FPGA"
-      }
+      },
+      "scratchFiles": "Borrador",
+      "scratchFile": "Programa de borrador",
+      "scratchHint": "El borrador guarda un programa en este navegador. Crea un proyecto para tener varios archivos, varios dispositivos y un sistema.",
+      "scratchProjects": "Ir a Proyectos",
+      "pickBoard": "Elige una placa en Dispositivos."
     },
     "tabs": {
       "label": "Área de edición",
@@ -212,7 +217,8 @@
       "format": "Formatear (Mayús+Alt+F)",
       "changed": "{name} cambió {count} veces",
       "ranFor": "Se simularon {seconds} s.",
-      "moved": "A los {seconds} s: mover {kind} a {target}"
+      "moved": "A los {seconds} s: mover {kind} a {target}",
+      "generated": "Generado, solo lectura"
     },
     "splitter": {
       "side": "Cambiar el ancho del explorador",

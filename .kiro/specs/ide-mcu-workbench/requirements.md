@@ -45,6 +45,7 @@ boards appear without UI changes.
 | W-R9 | UI strings through `next-intl`, English default, Spanish secondary | no hard-coded strings outside `messages/en.json` |
 | W-R10 | Desktop (Qt) and web share one UI code base | see design decision D-1 |
 
+| W-R11 | (2026-12-04, Martin) The activity rail always acts: in a project, Files shows the file tree and Devices the devices; without a project, Files shows the scratch program and Devices the board list. Every project file opens in the editor: Neuron files with checks, other files (the manifest, the lab JSON) as plain text, and the files the lab generates (system.*.json, *.pins.json) read only with a visible note. A panel never repeats its title | in a lab-created project every file of the tree shows its text; Files and Devices change the panel with and without a project |
 ## Out of scope for this spec
 
 PLC, FPGA and robot workbenches (later specs); Android (G8, remote control only, as in

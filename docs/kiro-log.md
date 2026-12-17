@@ -1795,3 +1795,8 @@ Format: date, plan task, Kiro features used, what was produced, lessons.
 - **Kiro features:** scripted browser tours of the landing, projects, editor, lab, assistant and login in dark and light.
 - **Fixed:** the footer divider was wider than the content; an empty lab bench framed only 44 x 28 cm of the 160 x 80 cm table, so the table edges were not visible; the assistant header said "Assistant > Assistant"; the empty-bench card covered the middle of the table (now at the bottom).
 - **Seen, not fixed:** the editor tab bar shows "Code" instead of the file name and the editor has a stray mark at the top right in light mode; the login left panel is mostly empty; the Next dev server preloads the not-found stylesheet on every page; the library list is long with no collapsible groups.
+## 2026-12-04 · Editor rail and plain-text files (Martin)
+- **Kiro features:** spec-first (ide-mcu-workbench W-R11, task W14) and a scripted tour: a project made in the lab, opened in the editor, every file clicked.
+- **Change:** the Files and Devices rail now works without a project; 
+euron.toml and the lab's JSON files open as text in the editor (the JSON is read only); the duplicate panel titles are gone.
+- **Results:** 161 web tests, typecheck and lint green.

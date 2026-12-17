@@ -22,7 +22,12 @@
       "group": {
         "mcu": "Microcontrollers",
         "fpga": "FPGA boards"
-      }
+      },
+      "scratchFiles": "Scratch pad",
+      "scratchFile": "Scratch program",
+      "scratchHint": "The scratch pad keeps one program in this browser. Create a project to have several files, several devices and a system.",
+      "scratchProjects": "Go to Projects",
+      "pickBoard": "Pick a board in Devices."
     },
     "tabs": {
       "label": "Editor area",
@@ -212,7 +217,8 @@
       "format": "Format (Shift+Alt+F)",
       "changed": "{name} changed {count} times",
       "ranFor": "Simulated {seconds} s.",
-      "moved": "At {seconds} s: move {kind} to {target}"
+      "moved": "At {seconds} s: move {kind} to {target}",
+      "generated": "Generated, read only"
     },
     "splitter": {
       "side": "Resize the explorer",

@@ -70,3 +70,12 @@ shows what `targets/` contains. Completing them is combine-phase work with Hell.
   imported but used later by their workbenches.
 - Open: whether the optimized models are committed to the repo or stored with Git LFS
   (decide with Hell at upload).
+- [x] W14 Rail and plain-text files (W-R11): the Files/Devices rail works without a project, every project file opens in the editor (plain text, generated JSON read only), duplicate panel titles removed
+
+## Results of W14 (2026-12-04)
+
+- **Found:** without a project the rail buttons changed their pressed state but the panel always showed the boards; opening 
+euron.toml or any system.*.json left a black, empty editor (the editor only drew .neuron files); the panel showed "Explorer" and "Devices" twice.
+- **Done:** the rail picks the panel in both modes; CodeEditor has a plain mode (no Neuron checks, clears the Problems list); the lab's JSON files are read only with a "Generated, read only" badge.
+- **Checked in the browser:** a lab-created project opened in the editor, each file opened and showed its text, going back to rduino.neuron restored the Neuron colours; without a project Files and Devices switch the panel.
+- **Open:** the status bar and the Properties panel say "Select a pin or a board" on text files; the editor has no file-name tab yet (next, with the code bar).

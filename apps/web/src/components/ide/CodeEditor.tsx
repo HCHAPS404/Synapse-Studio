@@ -81,9 +81,14 @@ export function CodeEditor({
   context,
   reveal,
   hide,
+  plain,
+  readOnly,
 }: {
   /** Diagnostic codes not marked in the editor (expert notes in simple mode). */
   hide?: ReadonlySet<string>;
+  /** A text file that is not Neuron (manifest, generated JSON): no Neuron checks. */
+  plain?: boolean;
+  readOnly?: boolean;
   /** Jump to a line (from the Problems panel); `n` changes on every request. */
   reveal?: { line: number; col: number; n: number } | null;
   /** Other files of the package, checked together with this one. */
@@ -120,6 +125,11 @@ export function CodeEditor({
       const monaco = monacoRef.current;
       const model = editorRef.current?.getModel();
       if (!monaco || !model) return;
+      if (plain) {
+        monaco.editor.setModelMarkers(model, "neuron", []);
+        report.current([]);
+        return;
+      }
       const all = { ...(contextRef.current ?? {}), [file]: text };
       void checkFiles(all).then((r) => {
         const diags = r.ok ? r.diagnostics : (r.diagnostics ?? []);
@@ -150,7 +160,7 @@ export function CodeEditor({
         report.current(diags);
       });
     },
-    [file],
+    [file, plain],
   );
 
   useEffect(() => {
@@ -173,7 +183,7 @@ export function CodeEditor({
     registerNeuron(monaco);
     registerProviders(monaco);
     const model = editor.getModel();
-    if (model) monaco.editor.setModelLanguage(model, NEURON_ID);
+    if (model && !plain) monaco.editor.setModelLanguage(model, NEURON_ID);
     runCheck(editor.getValue());
   };
 
@@ -189,6 +199,7 @@ export function CodeEditor({
       onMount={onMount}
       options={{
         ariaLabel,
+        readOnly,
         fontSize: 13.5,
         lineHeight: 22,
         padding: { top: 10 },

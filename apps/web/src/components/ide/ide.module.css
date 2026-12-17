@@ -601,3 +601,12 @@ button.statusItem:hover:not(:disabled) {
   background: var(--color-accent-default);
   opacity: 0.6;
 }
+/* The panel header already names the list; screen readers keep the heading. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -210,7 +210,7 @@ export function Explorer({
       {show === "files" && (
         <>
       <div className={styles.explorerBar}>
-        <h2 className={styles.heading}>{t("title")}</h2>
+        <h2 className={styles.srOnly}>{t("title")}</h2>
         <span style={{ flex: 1 }} />
         <button onClick={newFile} title={t("newFile")} aria-label={t("newFile")}>
           <Icon name="plus" size={14} />
@@ -241,7 +241,7 @@ export function Explorer({
       {show === "devices" && (
         <>
 
-      <h2 className={styles.heading}>{t("devices")}</h2>
+      <h2 className={styles.srOnly}>{t("devices")}</h2>
       <Link href={`/lab?project=${encodeURIComponent(project.id)}`} className={styles.systemLink}>
         ⧉ {t("openSystem")}
       </Link>
