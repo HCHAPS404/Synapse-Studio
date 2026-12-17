@@ -662,9 +662,18 @@
   gap: var(--space-8);
   padding-top: var(--space-16);
   padding-bottom: var(--space-24);
-  border-top: var(--border-width) solid var(--color-border-subtle);
+  position: relative;
   color: var(--color-text-tertiary);
   font-size: 12px;
+}
+/* The divider follows the content width, not the padded box. */
+.footerBottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--space-24);
+  right: var(--space-24);
+  border-top: var(--border-width) solid var(--color-border-subtle);
 }
 .api {
   display: inline-flex;

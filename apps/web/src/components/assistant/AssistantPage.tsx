@@ -155,7 +155,7 @@ export function AssistantPage({ projectId }: { projectId: string | null }) {
   const editorHref = project ? `/ide?project=${encodeURIComponent(project.id)}` : null;
   const crumbs = project
     ? [{ label: tx("projects"), href: "/projects" }, { label: project.name, href: editorHref ?? undefined }, { label: t("title") }]
-    : [{ label: t("title") }];
+    : undefined; // the nav already says "Assistant"
 
   const prompt = (
     <div className={styles.prompt} data-disabled={mode === "classic" || !connected || undefined}>

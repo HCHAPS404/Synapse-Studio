@@ -58,7 +58,8 @@ function rotate(v: Vector3, deg: number): Vector3 {
 type Box = [number, number, number, number];
 
 /** What the camera frames when the bench is empty: the middle of the table. */
-const EMPTY_VIEW: Box = [-0.22, -0.14, 0.22, 0.14];
+// An empty bench shows the whole table, so its edges and size read at once.
+const EMPTY_VIEW: Box = [-TABLE.w / 2, -TABLE.d / 2, TABLE.w / 2, TABLE.d / 2];
 
 /**
  * Orbit controls that pause while an item is dragged. Each new `fitKey` frames `box`
